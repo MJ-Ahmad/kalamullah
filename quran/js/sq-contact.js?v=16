@@ -1,0 +1,155 @@
+/* سورة قرآن — صفحة «اتصل بنا» */
+(function () {
+  'use strict';
+  var d = document, f = d.getElementById('cform');
+  if (!f) return;
+  var API = '/contact-send.php', DRAFT = 'sq_contact_draft';
+  var $ = function (id) { return d.getElementById(id); };
+  var cc = $('cCc'), wa = $('cWa'), msg = $('cMsg'), count = $('cCount'), status = $('cStatus'), btn = $('cSend');
+  var token = '', tokenAt = 0, tsSite = '', tsId = null;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* رمز النموذج من الخادم + مسألة «إثبات العمل» تُحلّ في الخلفية */
+  var pow = null, powAns = null, powRun = null;
+  function getToken() {
+    return fetch(API, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.t) { token = j.t; tokenAt = Date.now(); pow = j.pow || null; powAns = null; powRun = pow ? solve(pow) : Promise.resolve(null); }
+      if (j && j.ts && !tsSite) { tsSite = j.ts; loadTurnstile(); }
+      return token;
+    }).catch(function () { return ''; });
+  }
+  function freshToken() { return (token && Date.now() - tokenAt < 2.5 * 3600 * 1000) ? Promise.resolve(token) : getToken(); }
+  // SHA-256 مدمجة (تعمل داخل Worker، أو على دفعات إن لم يتوفر)
+  var SHA = 'function sha(m){var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];var H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];var l=m.length,n=((l+8)>>6)+1,W=new Array(n*16).fill(0),i,j;for(i=0;i<l;i++)W[i>>2]|=m.charCodeAt(i)<<(24-(i%4)*8);W[l>>2]|=0x80<<(24-(l%4)*8);W[n*16-1]=l*8;var w=new Array(64);for(i=0;i<n;i++){var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(j=0;j<64;j++){if(j<16)w[j]=W[i*16+j];else{var x=w[j-15],y=w[j-2];w[j]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+w[j-16]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+w[j-7])|0}var t1=(h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[j]+w[j])|0,t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}var o="";for(i=0;i<8;i++)o+=("00000000"+(H[i]>>>0).toString(16)).slice(-8);return o}'
+    + 'function run(p,from,to){for(var i=from;i<=to;i++)if(sha(p.s+i)===p.c)return i;return -1}';
+  function solve(p) {
+    return new Promise(function (res) {
+      try {
+        var url = URL.createObjectURL(new Blob([SHA + ';onmessage=function(e){postMessage(run(e.data,0,e.data.m))}'], { type: 'text/javascript' }));
+        var wk = new Worker(url);
+        wk.onmessage = function (e) { powAns = e.data; wk.terminate(); URL.revokeObjectURL(url); res(e.data); };
+        wk.onerror = function () { wk.terminate(); inline(); };
+        wk.postMessage(p);
+      } catch (e) { inline(); }
+      function inline() { // احتياط بلا Worker: دفعات صغيرة حتى لا تتجمد الصفحة
+        var run = new Function(SHA + ';return run')(), i = 0;
+        (function step() { var r = run(p, i, Math.min(i + 4000, p.m)); if (r > -1) { powAns = r; return res(r); } i += 4001; if (i > p.m) return res(-1); setTimeout(step, 0); })();
+      }
+    });
+  }
+  getToken();
+
+  /* إشارات التفاعل البشري: كتابة ولصق حقيقيان (isTrusted) ومدة الكتابة */
+  var ki = 0, t1 = 0;
+  ['keydown', 'input', 'paste'].forEach(function (ev) {
+    f.addEventListener(ev, function (e) { if (e.isTrusted && e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.name !== 'website') { ki++; if (!t1) t1 = Date.now(); } }, true);
+  });
+
+  /* الدولة: من آخر اختيار، أو من المنطقة الزمنية للجهاز */
+  function syncCountry() { var o = cc.options[cc.selectedIndex]; $('cCountry').value = o ? (o.getAttribute('data-name') || '') : ''; }
+  (function () {
+    var saved = ls('sq_cc'), tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var opts = cc.options, pick = -1;
+    for (var i = 0; i < opts.length; i++) {
+      if (saved && opts[i].value + '|' + opts[i].getAttribute('data-name') === saved) { pick = i; break; }
+      if (pick < 0 && tz && (' ' + (opts[i].getAttribute('data-tz') || '') + ' ').indexOf(' ' + tz + ' ') > -1) pick = i;
+    }
+    if (pick > -1) cc.selectedIndex = pick;
+    syncCountry();
+  })();
+  cc.addEventListener('change', function () { syncCountry(); ls('sq_cc', cc.value + '|' + (cc.options[cc.selectedIndex].getAttribute('data-name') || '')); wa.placeholder = cc.value === 'x' ? '+xx xxx xxx xxx' : '9xx xxx xxx'; clearErr('wa'); });
+
+  /* الموضوع: حقل رابط الصفحة يظهر مع «ملاحظة على خطأ» */
+  var pageField = $('pageField'), pageIn = $('cPage');
+  function topicNow() { var t = f.querySelector('input[name="topic"]:checked'); return t ? t.value : 'other'; }
+  function syncTopic() { pageField.hidden = topicNow() !== 'error'; }
+  f.addEventListener('change', function (e) { if (e.target.name === 'topic') { syncTopic(); saveDraft(); } });
+  try {
+    var q = new URLSearchParams(location.search), ref = q.get('page') || '';
+    if (!ref && d.referrer && new URL(d.referrer).host === location.host && !/contact\.html/.test(d.referrer)) ref = d.referrer;
+    if (ref) pageIn.value = ref.slice(0, 300);
+    var tp = q.get('topic'); if (tp) { var r = f.querySelector('input[name="topic"][value="' + tp.replace(/[^a-z]/g, '') + '"]'); if (r) r.checked = true; }
+  } catch (e) {}
+
+  /* المسودة تُحفظ في المتصفح حتى لا تضيع الرسالة */
+  var fields = ['name', 'wa', 'email', 'message', 'page'];
+  function saveDraft() {
+    var o = { topic: topicNow() };
+    fields.forEach(function (k) { o[k] = f.elements[k].value; });
+    ls(DRAFT, JSON.stringify(o));
+  }
+  (function () {
+    var o = null; try { o = JSON.parse(ls(DRAFT) || 'null'); } catch (e) {}
+    if (!o) return;
+    fields.forEach(function (k) { if (o[k] && !f.elements[k].value) f.elements[k].value = o[k]; });
+    if (o.topic) { var r = f.querySelector('input[name="topic"][value="' + o.topic + '"]'); if (r) r.checked = true; }
+  })();
+  syncTopic();
+  var t0; f.addEventListener('input', function (e) { clearErr(e.target.name); clearTimeout(t0); t0 = setTimeout(saveDraft, 400); if (e.target === msg) countUp(); });
+  function countUp() { count.textContent = msg.value.length + ' / 5000'; }
+  countUp();
+
+  /* التحقق */
+  var errEl = { name: 'eName', wa: 'eWa', email: 'eEmail', message: 'eMsg' };
+  function setErr(k, t) { var b = f.querySelector('[data-f="' + k + '"]'); if (b) b.classList.add('bad'); if (errEl[k]) $(errEl[k]).textContent = t; var el = k === 'wa' ? wa : f.elements[k]; if (el) el.setAttribute('aria-invalid', 'true'); }
+  function clearErr(k) { if (!k) return; var b = f.querySelector('[data-f="' + k + '"]'); if (b) b.classList.remove('bad'); if (errEl[k]) $(errEl[k]).textContent = ''; var el = k === 'wa' ? wa : f.elements[k]; if (el && el.removeAttribute) el.removeAttribute('aria-invalid'); }
+  function latin(s) { return s.replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }); }
+  function check() {
+    var bad = [];
+    if (f.elements.name.value.trim().length < 2) { setErr('name', 'اكتب اسمك.'); bad.push(f.elements.name); }
+    var w = latin(wa.value), digits = w.replace(/\D/g, ''), intl = /^\s*(\+|00)/.test(w);
+    if (digits.length < 6 || digits.length > 16) { setErr('wa', 'اكتب رقم واتساب صحيحاً.'); bad.push(wa); }
+    else if (!intl && (!cc.value || cc.value === 'x')) { setErr('wa', cc.value === 'x' ? 'اكتب الرقم كاملاً مع رمز الدولة، مثل +44…' : 'اختر الدولة أولاً.'); bad.push(cc.value === 'x' ? wa : cc); }
+    var em = f.elements.email.value.trim();
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { setErr('email', 'البريد الإلكتروني غير صحيح.'); bad.push(f.elements.email); }
+    if (msg.value.trim().length < 10) { setErr('message', 'الرسالة قصيرة جداً، اكتب 10 أحرف على الأقل.'); bad.push(msg); }
+    if (bad.length) bad[0].focus();
+    return !bad.length;
+  }
+
+  /* الإرسال */
+  function say(t, cls) { status.textContent = t || ''; status.className = 'fstatus' + (cls ? ' ' + cls : ''); }
+  function busy(on) { btn.classList.toggle('is-busy', on); btn.disabled = on; btn.querySelector('.send__txt').textContent = on ? 'جارٍ الإرسال…' : 'إرسال الرسالة'; }
+  function send(retry) {
+    return freshToken().then(function (t) {
+      if (!t) throw new Error('net');
+      return (powRun || Promise.resolve(null)).then(function (ans) {
+      var fd = new FormData(f); fd.set('t', t);
+      if (ans !== null && ans !== undefined) fd.set('pn', String(ans));
+      fd.set('ki', String(ki)); fd.set('tt', String(t1 ? Date.now() - t1 : 0));
+      return fetch(API, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); });
+      });
+    }).then(function (j) {
+      if (j.ok) return done(j.ref);
+      if (j.renew && !retry) { token = ''; if (tsId !== null && window.turnstile) window.turnstile.reset(tsId); return getToken().then(function () { return new Promise(function (r) { setTimeout(r, 3300); }); }).then(function () { return send(true); }); }
+      if (j.fields) Object.keys(j.fields).forEach(function (k) { setErr(k, j.fields[k]); });
+      say(j.error || 'تعذّر الإرسال، أعد المحاولة.', 'bad'); busy(false);
+    }).catch(function () { say('تعذّر الاتصال بالخادم. تحقّق من الإنترنت ثم أعد المحاولة، ورسالتك محفوظة.', 'bad'); busy(false); });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); say('');
+    if (!check()) return;
+    busy(true); send(false);
+  });
+  function done(ref) {
+    ls(DRAFT, null); token = ''; ki = 0; t1 = 0;
+    $('cRef').textContent = '#' + ref;
+    f.hidden = true; var box = $('cDone'); box.hidden = false; box.focus();
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    getToken();
+  }
+  $('cAgain').addEventListener('click', function () {
+    msg.value = ''; pageIn.value = ''; countUp(); busy(false); say('');  // الاسم والرقم والبريد تبقى كما هي
+    var r = f.querySelector('input[name="topic"][value="suggest"]'); if (r) r.checked = true; syncTopic(); syncCountry();
+    $('cDone').hidden = true; f.hidden = false; msg.focus();
+  });
+
+  /* نسخ البريد */
+  var cp = $('cCopy');
+  if (cp) cp.addEventListener('click', function () {
+    var t = cp.getAttribute('data-copy'), lab = cp.querySelector('span');
+    var ok = function () { lab.textContent = 'تم النسخ'; setTimeout(function () { lab.textContent = 'نسخ'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); else ok();
+  });
+})();

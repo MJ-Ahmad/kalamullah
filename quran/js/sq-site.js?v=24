@@ -1,0 +1,192 @@
+/* سورة قرآن — سكربت الهيكل الموحّد لكل الصفحات: الوضع الليلي، الألوان، القوائم، أزرار القنوات */
+/* من main.js: منع نسخ الموقع على نطاقات أخرى، وتصحيح الشرطات المكررة في الرابط */
+(function () {
+  var L = window.location, H = 'surahquran' + '.' + 'com';
+  if (L.hostname !== H && L.hostname !== 'www.' + H && !/^(localhost|127\.|\[::1\])/.test(L.hostname)) { L.href = 'https://' + H + L.pathname; return; }
+  var u = L.pathname + L.search, c = u.replace(/\/{2,}/g, '/');
+  if (c !== u) L.replace(L.origin + c);
+})();
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement;
+  /* الهيكل ظاهر؟ (في صفحات القالب القديم يبقى مخفياً حتى يُفعَّل التصميم الجديد) */
+  var hd = d.querySelector('.hd.sqs');
+  if (!hd || getComputedStyle(hd).display === 'none') return;
+  root.classList.add('sq-shell');
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* الوضع الليلي/النهاري — نفس مفتاح باقي صفحات الموقع */
+  var themeBtn = d.getElementById('themeBtn');
+  function applyTheme(t) {
+    if (t === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    d.body.classList.toggle('simple-dark-mode', t === 'dark');
+    var m = d.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#070b16' : '#04091e';
+    if (themeBtn) { themeBtn.setAttribute('aria-pressed', t === 'dark'); themeBtn.setAttribute('aria-label', t === 'dark' ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي'); }
+  }
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    store('theme', t);
+    if (d.startViewTransition && d.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.startViewTransition(function () { applyTheme(t); });
+    else applyTheme(t);
+  });
+
+  /* ألوان الموقع: زر في الهيدر ونافذة صغيرة */
+  var pal = d.getElementById('palette'), palBtn = d.getElementById('palBtn');
+  if (pal && palBtn) {
+    var mark = function () { var cur = root.dataset.palette || 'night'; [].forEach.call(pal.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.p === cur); b.setAttribute('aria-pressed', b.dataset.p === cur); }); };
+    var show = function (on) { pal.hidden = !on; palBtn.setAttribute('aria-expanded', on); };
+    palBtn.addEventListener('click', function (e) { e.stopPropagation(); show(pal.hidden); });
+    pal.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-p]'); if (!b) return;
+      if (b.dataset.p === 'night') delete root.dataset.palette; else root.dataset.palette = b.dataset.p;
+      store('sq_palette', b.dataset.p === 'night' ? '' : b.dataset.p); mark();
+    });
+    d.addEventListener('click', function (e) { if (!pal.hidden && !pal.contains(e.target)) show(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pal.hidden) { show(false); palBtn.focus(); } });
+    mark();
+  }
+
+  /* قائمة الجوال */
+  var drawer = d.getElementById('drawer'), menuBtn = d.getElementById('menuBtn'), lastFocus;
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('is-open', open); drawer.setAttribute('aria-hidden', !open);
+    if ('inert' in drawer) drawer.inert = !open;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', open);
+    d.body.style.overflow = open ? 'hidden' : '';
+    if (open) { lastFocus = d.activeElement; var c = d.getElementById('menuClose'); if (c) c.focus(); } else if (lastFocus) lastFocus.focus();
+  }
+  if (drawer) {
+    if ('inert' in drawer) drawer.inert = true;
+    if (menuBtn) menuBtn.addEventListener('click', function () { setDrawer(true); });
+    drawer.addEventListener('click', function (e) { if (e.target.closest('[data-close]') || e.target.closest('#menuClose') || e.target.closest('a')) setDrawer(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
+  }
+
+  /* قوائم سطح المكتب: لمس/لوحة مفاتيح */
+  [].forEach.call(d.querySelectorAll('.has-sub > .nav__btn'), function (b) {
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () { var li = b.parentNode, on = li.classList.toggle('is-open'); b.setAttribute('aria-expanded', on); });
+  });
+
+  d.addEventListener('click', function (e) { [].forEach.call(d.querySelectorAll('.has-sub.is-open'), function (li) { if (!li.contains(e.target)) { li.classList.remove('is-open'); li.firstElementChild.setAttribute('aria-expanded', 'false'); } }); });
+
+  /* ظل الهيدر عند التمرير */
+  if (hd) { var onS = function () { hd.classList.toggle('is-scrolled', scrollY > 8); }; addEventListener('scroll', onS, { passive: true }); onS(); }
+
+  /* Google Analytics 4 — بعد التحميل */
+  addEventListener('load', function () {
+    setTimeout(function () {
+      if (d.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return; // main.js حمّله في صفحات القالب القديم
+      var s = d.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6MK0DFDZ7F'; d.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', 'G-6MK0DFDZ7F');
+    }, 1200);
+  });
+
+  /* أدوات القراءة في صفحات السور (نسخ ومشاركة وتفسير واستماع وتظليل وأكمل من حيث توقفت) */
+  if (d.querySelector('div[style*="original-hafs"] label') || (/^\/(?:(shouba|alsosi|aldoori|qumbul|albazzi|warsh|qaloon)\/\d{1,3}|quran-search\/chapter-\d{1,2})\.html$/.test(location.pathname) && d.querySelector('.posts-list .quran, .sqq .quran'))) { var rd = d.createElement('script'); rd.src = '/js/sq-reader.js?v=10'; rd.defer = true; d.head.appendChild(rd); }
+
+  /* السنة في الفوتر */
+  [].forEach.call(d.querySelectorAll('.sq-year'), function (e) { e.textContent = new Date().getFullYear(); });
+})();
+
+/* ===== قنواتنا: أزرار تيليغرام وواتساب العائمة + بطاقة «تابعنا» (من main.js بتصميم جديد) ===== */
+(function () {
+  'use strict';
+  var d = document, now = Date.now();
+  if (!d.documentElement.classList.contains('sq-shell')) return;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function svg(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + p + '"/></svg>'; }
+  var TG = 'M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z';
+  var WA = 'M20.5 3.5A11 11 0 0 0 3.2 16.7L2 22l5.4-1.4A11 11 0 0 0 20.5 3.5zM12 20a8.9 8.9 0 0 1-4.6-1.3l-.3-.2-3.2.8.9-3.1-.2-.3A9 9 0 1 1 12 20zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z';
+  var YT = 'M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z';
+  var FB = 'M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z';
+  var IG = 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5h.01';
+  var REL = ' target="_blank" rel="nofollow noopener noreferrer"';
+
+  // 1) أزرار عائمة لقناتي تيليغرام وواتساب؛ تُخفى 3 أيام إذا أغلقها الزائر
+  var bk = 'social_bubble_dismissed', bv = +get(bk) || (get(bk) ? now : 0);
+  if (!bv || now - bv > 3 * 864e5) {
+    var w = d.createElement('div'); w.className = 'sqb sqs'; w.setAttribute('role', 'complementary'); w.setAttribute('aria-label', 'قنواتنا على وسائل التواصل');
+    w.innerHTML = '<a class="sqb__b sqb__b--tg" href="https://t.me/+WH6339De7VWXnSTa"' + REL + ' aria-label="قناتنا على تيليغرام" title="قناتنا على تيليغرام">' + svg(TG) + '</a>'
+      + '<a class="sqb__b sqb__b--wa" href="https://whatsapp.com/channel/0029Va5MToh7Noa3Lp0KeE3I"' + REL + ' aria-label="قناتنا على واتساب" title="قناتنا على واتساب">' + svg(WA) + '</a>'
+      + '<button type="button" class="sqb__x" aria-label="إخفاء أزرار القنوات">×</button>';
+    w.querySelector('.sqb__x').addEventListener('click', function () { set(bk, String(Date.now())); w.classList.add('is-out'); setTimeout(function () { w.remove(); }, 300); });
+    d.body.appendChild(w);
+  }
+
+  // 2) بطاقة «تابعنا» بعد 50 ثانية من التصفح، مرة كل يوم على الأكثر
+  var mk = 'messageClosed', mv = get(mk), mt = +mv || (mv ? now : 0);
+  if (!mt || now - mt > 864e5) setTimeout(function () {
+    if (d.visibilityState !== 'visible' || d.querySelector('.drawer.is-open')) return;
+    var c = d.createElement('div'); c.className = 'sqf sqs'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'تابعنا');
+    c.innerHTML = '<button type="button" class="sqf__x" aria-label="إغلاق">×</button><b>تابعنا ليصلك كل جديد</b><p>تلاوات وآيات وفوائد يومية على منصّاتنا</p><div class="sqf__l">'
+      + [['YouTube', 'https://www.youtube.com/@qu2an', YT, 'yt'], ['واتساب', 'https://whatsapp.com/channel/0029Va5MToh7Noa3Lp0KeE3I', WA, 'wa'], ['تيليغرام', 'https://t.me/+WH6339De7VWXnSTa', TG, 'tg'],
+         ['Facebook', 'https://www.facebook.com/qu2an', FB, 'fb'], ['Instagram', 'https://www.instagram.com/qu2an/', IG, 'ig']]
+        .map(function (x) { return '<a class="sqf__a sqf__a--' + x[3] + '" href="' + x[1] + '"' + REL + ' aria-label="' + x[0] + '" title="' + x[0] + '">' + svg(x[2]) + '</a>'; }).join('') + '</div>';
+    function close() { set(mk, String(Date.now())); c.classList.remove('is-in'); setTimeout(function () { c.remove(); }, 300); d.removeEventListener('keydown', esc); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    c.querySelector('.sqf__x').addEventListener('click', close);
+    [].forEach.call(c.querySelectorAll('.sqf__a'), function (a) { a.addEventListener('click', function () { set(mk, String(Date.now())); }); });
+    d.addEventListener('keydown', esc);
+    d.body.appendChild(c); requestAnimationFrame(function () { c.classList.add('is-in'); });
+  }, 50000);
+})();
+
+/* صفحات السور المحوّلة: الانتقال للسورة التالية/السابقة بسحب الشاشة على الجوال (كما في صفحات المصحف)،
+   وتحميل السورة التالية مسبقاً في وقت الفراغ لتُفتح فوراً */
+(function () {
+  var d = document, nav = d.querySelector('.sqs-nav');
+  if (!nav) return;
+  var nx = nav.querySelector('a[rel="next"]'), pv = nav.querySelector('a[rel="prev"]');
+  // تحميل مسبق خفيف للسورة التالية بعد اكتمال الصفحة (مرة واحدة، لا يعمل مع توفير البيانات)
+  var cn = navigator.connection;
+  if (nx && !(cn && (cn.saveData || /2g/.test(cn.effectiveType || '')))) {
+    var pre = function () { var l = d.createElement('link'); l.rel = 'prefetch'; l.href = nx.href; d.head.appendChild(l); };
+    if ('requestIdleCallback' in window) addEventListener('load', function () { requestIdleCallback(pre, { timeout: 4000 }); });
+    else addEventListener('load', function () { setTimeout(pre, 2500); });
+  }
+  if (!('ontouchstart' in window) || !(nx || pv)) return;
+  // مؤشر صغير على حافة الشاشة أثناء السحب
+  var ind = d.createElement('div'); ind.className = 'sqsw'; ind.setAttribute('aria-hidden', 'true'); d.body.appendChild(ind);
+  var x0 = 0, y0 = 0, t0 = 0, dir = '', on = false;
+  function target(dx) { return dx > 0 ? nx : pv; } // سحب لليمين = التالية (كتقليب صفحة المصحف)
+  function show(dx) {
+    var a = target(dx); if (!a) { hide(); return; }
+    var p = Math.min(1, Math.abs(dx) / 110);
+    ind.textContent = (dx > 0 ? '‹ ' : '') + (a.querySelector('b') ? a.querySelector('b').textContent : '') + (dx > 0 ? '' : ' ›');
+    ind.className = 'sqsw is-on ' + (dx > 0 ? 'sqsw--l' : 'sqsw--r') + (p >= 1 ? ' is-go' : '');
+    ind.style.opacity = String(.35 + p * .65);
+  }
+  function hide() { ind.className = 'sqsw'; ind.style.opacity = ''; }
+  d.addEventListener('touchstart', function (e) {
+    on = false; dir = '';
+    if (e.touches.length !== 1) return;
+    var el = e.target; // لا نتدخل في عناصر تُمرَّر أفقياً أو حقول الكتابة أو قائمة الجوال
+    for (; el && el !== d.body; el = el.parentElement) {
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable || el.classList.contains('drawer')) return;
+      if (el.scrollWidth > el.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
+    }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); on = true;
+  }, { passive: true });
+  d.addEventListener('touchmove', function (e) {
+    if (!on) return;
+    var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (!dir) { if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return; dir = Math.abs(dx) > Math.abs(dy) * 1.8 ? 'h' : 'v'; }
+    if (dir !== 'h') { on = false; hide(); return; }
+    var sel = window.getSelection && String(window.getSelection()); if (sel) { on = false; hide(); return; } // تحديد نص: لا انتقال
+    show(dx);
+  }, { passive: true });
+  d.addEventListener('touchend', function (e) {
+    if (!on || dir !== 'h') { hide(); return; }
+    on = false;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0, a = target(dx);
+    if (a && Math.abs(dx) >= 110 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - t0 < 900) {
+      ind.className += ' is-go'; location.href = a.href;
+    } else hide();
+  }, { passive: true });
+  d.addEventListener('touchcancel', function () { on = false; hide(); }, { passive: true });
+})();

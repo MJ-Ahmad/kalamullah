@@ -1,0 +1,20 @@
+/* سورة قرآن — الصفحات العامة: إبراز القسم الحالي في المحتويات، ومسح التفضيلات */
+(function () {
+  'use strict';
+  var d = document, toc = d.querySelector('.toc');
+  if (toc && 'IntersectionObserver' in window) {
+    var links = {}; [].forEach.call(toc.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { for (var k in links) links[k].classList.remove('on'); links[e.target.id].classList.add('on'); } });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    for (var id in links) { var s = d.getElementById(id); if (s) io.observe(s); }
+  }
+  var cb = d.getElementById('clearPrefs');
+  if (cb) cb.addEventListener('click', function () {
+    ['theme', 'sq_palette', 'sq_cc', 'sq_contact_draft'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    document.cookie = 'sq_design=; path=/; max-age=0';
+    delete d.documentElement.dataset.theme; delete d.documentElement.dataset.palette; d.body.classList.remove('simple-dark-mode');
+    cb.querySelector('span').textContent = 'مُسحت تفضيلاتك من هذا المتصفح';
+    cb.disabled = true;
+  });
+})();

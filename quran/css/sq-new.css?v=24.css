@@ -1,0 +1,387 @@
+/* =====================================================================
+   سورة قرآن — «سكينة» لصفحات القالب القديم (السور والآيات والأقسام) — الإصدار 5
+   المبدأ: محتوى الصفحة والقائمة الجانبية يبقيان بتصميمهما القديم كما هو تماماً
+   (لا تغيير في المسافات ولا الأحجام ولا الخطوط ولا ترتيب العناصر)؛ نغيّر الألوان فقط:
+   البرتقالي القديم ← لون الموقع المختار (ذهبي، شامي، زمردي، زجاجي، عنبري).
+   الهيدر والفوتر: الهيكل الموحّد من css/sq-site.css (يُحمَّل قبل هذا الملف).
+   قاعدة ثابتة: لا يمسّ النص القرآني ولا العنوان ولا H1.
+   ===================================================================== */
+
+html[data-sq="new"] { --accent-deep: color-mix(in srgb, var(--accent) 78%, #000); }
+html[data-sq="new"][data-palette="asli"] { --accent-deep: #f7631b; }
+/* الوضع الليلي في القالب القديم (صنف على body) */
+html[data-sq="new"] body.simple-dark-mode { --bg: #070b16; --surface: #0e1525; --surface-2: #131c30; --ink: #e9e6de; --muted: #9aa2b5; --line: #1d2740; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px -18px rgba(0, 0, 0, .8); }
+
+/* ---------- الترويسة وشريط الوصف: نفس التصميم القديم بألوان الموقع ---------- */
+html[data-sq="new"] .cta-one-area .overlay-bg { background-color: color-mix(in srgb, var(--accent-deep) 88%, transparent) !important; }
+
+/* ---------- ألوان المحتوى والقائمة الجانبية (مولَّدة من main.css: كل موضع برتقالي فقط) ---------- */
+html[data-sq="new"] .generic-banner:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .genric-btn.primary:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .genric-btn.primary:hover:not(.sqs *) { color: var(--accent-ink) !important; border-color: var(--accent) !important; }
+html[data-sq="new"] .genric-btn.primary-border:not(.sqs *) { color: var(--accent-ink) !important; border-color: var(--accent) !important; }
+html[data-sq="new"] .genric-btn.primary-border:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .generic-blockquote:not(.sqs *) { border-right-color: var(--accent) !important; }
+html[data-sq="new"] .ordered-list li:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .ordered-list-alpha li:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .ordered-list-roman li:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .single-input-primary:focus:not(.sqs *) { border-color: var(--accent) !important; }
+html[data-sq="new"] .default-switch input+label:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .default-select .nice-select .list .option.selected:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .default-select .nice-select .list .option:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .form-select .nice-select .list .option.selected:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .form-select .nice-select .list .option:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .top-head-btn:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .primary-btn:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .primary-btn.white:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .primary-btn.white:hover span:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .banner-content .primary-btn:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .banner-content .primary-btn:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .single-feature:hover .title:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .single-feature:hover .desc-wrap a:not(.sqs *) { color: var(--accent-ink) !important; }
+@media (max-width: 991px) { html[data-sq="new"] .single-feature .title:not(.sqs *) { background-color: var(--accent-deep) !important; } }
+html[data-sq="new"] .single-popular-carusel .details h4:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .search-course-area .details-content .single-detials span:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .single-carusel .detials h4:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .single-blog:hover h5:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .single-blog .details-btn:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .cta-two-area:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .accordion>dt>a.active:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .toggle>dt>a.active:not(.sqs *) { color: var(--accent-ink) !important; border-color: var(--accent) !important; }
+html[data-sq="new"] .courses-page .primary-btn:hover:not(.sqs *) { border-color: var(--accent) !important; color: var(--accent-ink) !important; }
+html[data-sq="new"] .right-contents .course-list li .primary-btn:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .right-contents .comments-area .desc h5:hover a:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .right-contents .comments-area .btn-reply:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .right-contents .star .checked:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .right-contents .avg-review span:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .left-contents ul li .or:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .event-page-lists .primary-btn:hover:not(.sqs *) { color: var(--accent-ink) !important; border-color: var(--accent) !important; }
+html[data-sq="new"] .event-details-area .social-nav .navs a:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .gallery-area .single-imgs .overlay-bg:not(.sqs *) { background-color: color-mix(in srgb, var(--accent) 85%, transparent) !important; }
+html[data-sq="new"] .top-category-widget-area .single-cat-widget:hover .overlay-bg:not(.sqs *) { background-color: color-mix(in srgb, var(--accent) 85%, transparent) !important; }
+html[data-sq="new"] .post-content-area .single-post .meta-details .tags li a:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .post-content-area .single-post .user-name a:hover:not(.sqs *), html[data-sq="new"] .post-content-area .single-post .date a:hover:not(.sqs *), html[data-sq="new"] .post-content-area .single-post .view a:hover:not(.sqs *), html[data-sq="new"] .post-content-area .single-post .comments a:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .post-content-area .single-post .primary-btn:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .posts-list .posts-title h3:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .blog-pagination .page-item.active .page-link:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .blog-pagination .page-link:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .search-widget form.search-form input[type=text]:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .search-widget form.search-form button:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .user-info-widget .social-links li a:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .widget-wrap .popular-post-widget .popular-title:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .popular-post-widget .single-post-list .details h6:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .widget-wrap .post-category-widget .category-title:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .post-category-widget .cat-list li:hover:not(.sqs *) { border-color: var(--accent) !important; }
+html[data-sq="new"] .widget-wrap .post-category-widget .cat-list li:hover p:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .widget-wrap .newsletter-widget .newsletter-title:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .newsletter-widget .bbtns:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .tag-cloud-widget .tagcloud-title:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .tag-cloud-widget ul li:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .single-post-area .social-links li a:hover:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .comments-area .btn-reply:hover:not(.sqs *) { background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .comment-form .primary-btn:hover:not(.sqs *) { border-color: var(--accent) !important; color: var(--accent-ink) !important; }
+html[data-sq="new"] .contact-page-area .form-area .genric-btn:hover:not(.sqs *) { border-color: var(--accent) !important; color: var(--accent-ink) !important; }
+html[data-sq="new"] .contact-page-area .address-wrap .single-contact-address .lnr:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .ordered-en-list li:not(.sqs *) { color: var(--accent-ink) !important; }
+html[data-sq="new"] .button:hover:not(.sqs *) { border-color: var(--accent) !important; color: var(--accent-ink) !important; }
+html[data-sq="new"] .buttor:hover:not(.sqs *) { border-color: var(--accent) !important; color: var(--accent-ink) !important; }
+
+/* روابط المحتوى والقائمة الجانبية بلون الموقع بدل الأزرق (اللون فقط) */
+html[data-sq="new"] .post-content-area a:not(.sqs *):not(.genric-btn):not(.primary-btn) { color: var(--accent-ink); }
+html[data-sq="new"] .post-content-area a:not(.sqs *):not(.genric-btn):not(.primary-btn):hover { color: var(--accent-deep); }
+/* شريط تقدّم القراءة وزر العودة للأعلى */
+html[data-sq="new"] .sq-progress { background: linear-gradient(90deg, var(--accent-2), var(--accent)) !important; }
+html[data-sq="new"] .sq-top { background: var(--accent-deep) !important; color: #fff !important; }
+
+/* ---------- الهيكل الموحّد (هيدر وفوتر الرئيسية) ---------- */
+/* حين يكون في الصفحة: يختفي الهيدر والفوتر القديمان وأزرار main.js المكررة */
+html[data-sq="new"] body:has(.hd.sqs) #header, html[data-sq="new"] body:has(.hd.sqs) #mobile-nav, html[data-sq="new"] body:has(.hd.sqs) #mobile-nav-toggle,
+html[data-sq="new"] body:has(.hd.sqs) #mobile-body-overly, html[data-sq="new"] body:has(.hd.sqs) .sq-theme-btn, html[data-sq="new"] body:has(.hd.sqs) #floating-message,
+html[data-sq="new"] body:has(.hd.sqs) [aria-label="روابط قنواتنا على وسائل التواصل"], html[data-sq="new"] body:has(.ft.sqs) .footer-area { display: none !important; }
+/* الهيدر القديم كان عائماً فوق الترويسة؛ الموحّد كذلك: الترويسة تبدأ تحته فتبقى مسافاتها القديمة كما هي */
+html[data-sq="new"] body:has(.hd.sqs) .banner-area { margin-top: -68px; }
+@media (max-width: 640px) { html[data-sq="new"] body:has(.hd.sqs) .banner-area { margin-top: -60px; } }
+
+/* ---------- سطر معلومات السورة: نص متصل كما كان، بلا خلفية، بروابط واضحة ---------- */
+html[data-sq="new"] .sqinfo { margin: 12px 0 6px; color: var(--muted); line-height: 2; }
+html[data-sq="new"] .sqinfo a:not(.sqs *) { color: var(--accent-ink); font-weight: 600; }
+html[data-sq="new"] .sqinfo a:not(.sqs *):hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- قوائم «صفحات مهمة» (التفسير، الترجمة، القراءة) بتصميم «روابط مفيدة» في الرئيسية ---------- */
+html[data-sq="new"] .section-top-border .single-defination { position: relative; height: 100%; margin-bottom: 18px; padding: 16px 18px 8px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 55%); overflow: hidden; }
+html[data-sq="new"] .section-top-border .single-defination::before { content: ""; position: absolute; inset: 0 18px auto; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .7; }
+html[data-sq="new"] .section-top-border .single-defination h4 { margin: 0 0 6px !important; font-size: 16.5px; font-weight: 700; color: var(--ink); }
+html[data-sq="new"] .section-top-border .single-defination ul { margin: 0 !important; padding: 0; list-style: none; }
+html[data-sq="new"] .section-top-border .single-defination li { margin: 0; padding: 0; list-style: none; }
+html[data-sq="new"] .section-top-border .single-defination li + li { border-top: 1px dashed var(--line); }
+html[data-sq="new"] .section-top-border .single-defination li a:not(.sqs *):not(.genric-btn):not(.primary-btn) { display: flex; align-items: center; gap: 9px; padding: 8px 2px; font-size: 14.5px; color: var(--ink); transition: color .2s, padding .2s; }
+html[data-sq="new"] .section-top-border .single-defination li a:not(.sqs *)::before { content: ""; width: 6px; height: 6px; flex: none; transform: rotate(45deg); border-radius: 1.5px; background: var(--accent); opacity: .55; }
+html[data-sq="new"] .section-top-border .single-defination li a:not(.sqs *):not(.genric-btn):not(.primary-btn):hover { color: var(--accent-ink); padding-inline-start: 6px; }
+html[data-sq="new"] body.simple-dark-mode .section-top-border .single-defination:not(#z#z) { background: #0e1525 !important; border-color: #1d2740 !important; }
+html[data-sq="new"] body.simple-dark-mode .section-top-border .single-defination li a:not(#z#z) { color: #e4e7ec !important; }
+
+/* القوائم الثلاث أعرض: عمودان، والثالثة بعرض كامل وروابطها في عمودين */
+@media (min-width: 768px) {
+  html[data-sq="new"] .section-top-border > .row:has(.single-defination) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+  html[data-sq="new"] .section-top-border > .row:has(.single-defination) > [class*="col-"] { max-width: none; width: auto; flex: none; padding: 0; }
+  html[data-sq="new"] .section-top-border > .row:has(.single-defination) > [class*="col-"]:nth-child(3) { grid-column: 1 / -1; }
+  html[data-sq="new"] .section-top-border > .row:has(.single-defination) > [class*="col-"]:nth-child(3) ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  html[data-sq="new"] .section-top-border > .row:has(.single-defination) > [class*="col-"]:nth-child(3) li + li { border-top: 0; }
+  html[data-sq="new"] .section-top-border > .row:has(.single-defination) > [class*="col-"]:nth-child(3) li { border-bottom: 1px dashed var(--line); }
+}
+
+/* ---------- صور القرّاء: بحجمها الأصلي والاسم تحتها، وإطار ملوّن فوق حافة الصورة نفسها (يغطي الحافة البيضاء) ---------- */
+html[data-sq="new"] a.genric-btn.info.circle, html[data-sq="new"] a.genric-btn.info.circle:hover { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ink) !important; }
+html[data-sq="new"] a.genric-btn.info.circle { padding: 0 10px; margin-bottom: 14px; font-size: 12.5px; font-weight: 600; line-height: 1.7; vertical-align: top; transition: transform .25s; }
+html[data-sq="new"] a.genric-btn.info.circle img { display: block; margin: 0 auto 6px; border-radius: 50% !important; outline: 6px solid var(--accent); outline-offset: -6px; box-shadow: 0 10px 22px -12px rgba(4, 9, 30, .55); transition: outline-color .25s, box-shadow .25s; }
+html[data-sq="new"] a.genric-btn.info.circle br { display: none; }
+html[data-sq="new"] a.genric-btn.info.circle:hover { transform: translateY(-4px); color: var(--accent-ink) !important; }
+html[data-sq="new"] a.genric-btn.info.circle:hover img { outline-color: var(--accent-2); box-shadow: 0 16px 28px -12px color-mix(in srgb, var(--accent) 70%, transparent); }
+html[data-sq="new"] body.simple-dark-mode a.genric-btn.info.circle:not(#z#z) { color: #e4e7ec !important; }
+
+/* ---------- جداول المحتوى (مثل جدول «فهرس القرآن الكريم»): نفس الأعمدة والصفوف، بزوايا مدوّرة ورأس فاتح بلون الموقع ---------- */
+html[data-sq="new"] .posts-list table:not(.sqs *) { border-collapse: separate !important; border-spacing: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+html[data-sq="new"] .posts-list table:not(.sqs *) th, html[data-sq="new"] .posts-list table:not(.sqs *) td { border: 0 !important; border-top: 1px solid var(--line) !important; border-inline-start: 1px solid var(--line) !important; }
+html[data-sq="new"] .posts-list table:not(.sqs *) tr > :first-child { border-inline-start: 0 !important; }
+html[data-sq="new"] .posts-list table:not(.sqs *) tr:first-child > * { border-top: 0 !important; }
+html[data-sq="new"] .posts-list table:not(.sqs *) tr:first-child th { background: color-mix(in srgb, var(--accent) 16%, var(--surface)) !important; color: var(--ink) !important; font-weight: 700; }
+html[data-sq="new"] .posts-list table:not(.sqs *) tr:nth-child(even) { background: var(--surface-2) !important; }
+html[data-sq="new"] .posts-list table:not(.sqs *) tr:nth-child(odd):not(:first-child) { background: var(--surface) !important; }
+html[data-sq="new"] .posts-list table:not(.sqs *) tr:not(:first-child):hover { background: color-mix(in srgb, var(--accent) 9%, var(--surface)) !important; }
+html[data-sq="new"] .posts-list table:not(.sqs *) tr:not(:first-child) th { color: var(--accent-ink) !important; }
+html[data-sq="new"] body.simple-dark-mode .posts-list table:not(#z#z) { background: #0e1525 !important; border-color: #1d2740 !important; }
+html[data-sq="new"] body.simple-dark-mode .posts-list table tr:first-child th:not(#z#z) { background: #1b2234 !important; color: #e9e6de !important; }
+html[data-sq="new"] body.simple-dark-mode .posts-list table tr:nth-child(even):not(#z#z) { background: #131c30 !important; }
+html[data-sq="new"] body.simple-dark-mode .posts-list table tr:nth-child(odd):not(:first-child):not(#z#z) { background: #0e1525 !important; }
+
+/* ---------- عناوين أقسام المحتوى (سور أخرى، القرّاء، صفحات مهمة) بنفس الشكل ---------- */
+html[data-sq="new"] a#mp3 > h4, html[data-sq="new"] .section-top-border > h4#mp3, html[data-sq="new"] .section-top-border > h5 { position: relative; margin: 26px 0 14px !important; padding-inline-start: 14px; font-size: 19px !important; font-weight: 700; color: var(--ink) !important; line-height: 1.5; }
+html[data-sq="new"] a#mp3 > h4::before, html[data-sq="new"] .section-top-border > h4#mp3::before, html[data-sq="new"] .section-top-border > h5::before { content: ""; position: absolute; inset-inline-start: 0; top: .2em; bottom: .2em; width: 4px; border-radius: 4px; background: linear-gradient(var(--accent), var(--accent-2)); }
+html[data-sq="new"] .sqother h4.sqother__t { font-family: inherit; }
+
+/* ---------- «صفحات مهمة» على الجوال: مسافة بين القوائم دائماً ---------- */
+@media (max-width: 767px) {
+  html[data-sq="new"] .section-top-border > .row:has(.single-defination) > [class*="col-"] { margin-bottom: 16px; }
+  html[data-sq="new"] .section-top-border .single-defination { height: auto; margin-bottom: 0; }
+}
+
+/* ---------- القائمة الجانبية: لمسات تجميل ---------- */
+html[data-sq="new"] .widget-wrap { border-radius: 22px; }
+html[data-sq="new"] .widget-wrap .popular-title:not(.sqs *), html[data-sq="new"] .widget-wrap .category-title:not(.sqs *), html[data-sq="new"] .widget-wrap .tagcloud-title:not(.sqs *) { background: linear-gradient(135deg, var(--accent-deep), var(--accent)) !important; color: #fff !important; box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--accent) 80%, #000); letter-spacing: 0; }
+html[data-sq="new"] .user-info-widget h4 { margin-top: 10px; }
+/* قرّاء مميزون: صور دائرية بإطار، وصف كامل قابل للضغط */
+html[data-sq="new"] .popular-post-list > div { padding: 2px 6px; border-radius: 14px; transition: background .2s; }
+html[data-sq="new"] .popular-post-list > div:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+html[data-sq="new"] .popular-post-list .aaa img { width: 58px !important; height: 58px; max-width: none; border-radius: 50% !important; object-fit: cover; outline: 3px solid var(--accent); outline-offset: -3px; }
+html[data-sq="new"] .popular-post-list .details h6 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+html[data-sq="new"] .popular-post-list .details p { font-size: 12.5px; color: var(--muted); margin: 0; }
+/* اخترنا لكم */
+html[data-sq="new"] .cat-list li { border-bottom: 1px dashed var(--line) !important; padding: 0 !important; }
+html[data-sq="new"] .cat-list li a:not(.sqs *) { padding: 9px 6px; border-radius: 10px; transition: background .2s, padding .2s; }
+html[data-sq="new"] .cat-list li a:not(.sqs *):hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); padding-inline-start: 10px; }
+html[data-sq="new"] .cat-list li a p:last-child { font-size: 12px; padding: 1px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted) !important; }
+html[data-sq="new"] body.simple-dark-mode .cat-list li a p:last-child:not(#z#z) { background: #131c30 !important; }
+
+/* ---------- القائمة الجانبية: البحث بشكله القديم، وزر البحث بدرجة أعمق من لون المربع والرمز في منتصفه ---------- */
+html[data-sq="new"] .widget-wrap .search-widget form.search-form { display: flex; align-items: stretch; }
+html[data-sq="new"] .widget-wrap .search-widget form.search-form input[type=text]:not(.sqs *) { flex: 1; min-width: 0; float: none; width: auto; background-color: var(--accent-deep) !important; }
+html[data-sq="new"] .widget-wrap .search-widget form.search-form button:not(.sqs *) { flex: none; float: none; width: 22%; display: flex; align-items: center; justify-content: center; padding: 0 !important; background: color-mix(in srgb, var(--accent-deep) 62%, #000) !important; color: #fff !important; transition: background .2s; }
+html[data-sq="new"] .widget-wrap .search-widget form.search-form button:not(.sqs *):hover { background: color-mix(in srgb, var(--accent-deep) 48%, #000) !important; }
+html[data-sq="new"] .widget-wrap .search-widget form.search-form button .lnr { margin: 0 !important; font-size: 18px; line-height: 1; font-weight: 700; }
+
+/* ---------- القائمة الجانبية: «سور للقراءة» شبكة من عمودين ببطاقات متساوية ---------- */
+html[data-sq="new"] .tag-cloud-widget ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; }
+html[data-sq="new"] .tag-cloud-widget ul li { display: block; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+html[data-sq="new"] .tag-cloud-widget ul li a:not(.sqs *) { position: relative; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; font-size: 14px !important; font-weight: 600; line-height: 1.4; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--surface)), var(--surface)); border: 1px solid var(--line); color: var(--ink) !important; transition: border-color .2s, transform .2s, box-shadow .2s; }
+html[data-sq="new"] .tag-cloud-widget ul li a:not(.sqs *)::before { content: ""; width: 7px; height: 7px; flex: none; transform: rotate(45deg); border-radius: 2px; background: var(--accent); opacity: .7; }
+html[data-sq="new"] .tag-cloud-widget ul li a:not(.sqs *):hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-ink) !important; transform: translateY(-1px); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--accent) 70%, #000); }
+html[data-sq="new"] body.simple-dark-mode .tag-cloud-widget ul li a:not(#z#z) { background: #131c30 !important; border-color: #1d2740 !important; color: #e4e7ec !important; }
+
+/* ---------- الترويسة العلوية: خلفيتك كما هي بشفافية الأصل، ولونها يتبع لون الموقع، والعنوان أبيض ناصع. مسار الصفحة بلا تغيير ---------- */
+html[data-sq="new"] .about-content h1 { color: #fff !important; text-shadow: 0 2px 22px rgba(0, 0, 0, .45); letter-spacing: 0; }
+html[data-sq="new"] .banner-area > .container, html[data-sq="new"] .banner-area .about-content { position: relative; z-index: 2; }
+
+html[data-sq="new"] .tag-cloud-widget ul li:hover:not(#z), html[data-sq="new"] .tag-cloud-widget ul li:not(#z) { background: transparent !important; }
+/* ===================== صفحة «فهرس القرآن الكريم» (fahras.html) ===================== */
+/* زر الترويسة: بحجمه الأصلي، بزوايا مدوّرة ونص أبيض */
+html[data-sq="new"] .banner-area .primary-btn:not(.sqs *) { background-color: var(--accent-deep) !important; color: #fff !important; border-radius: 33px !important; }
+html[data-sq="new"] .banner-area .primary-btn:not(.sqs *):hover { background-color: #fff !important; color: var(--accent-ink) !important; }
+/* «دعاء ختم القرآن الكريم» */
+html[data-sq="new"] .posts-list p:has(> a[href*="Dua-khatmul"]) { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; max-width: 100%; margin: 22px auto 8px; padding: 12px 26px; border-radius: 999px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--accent-2) 14%, var(--surface))); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--accent) 80%, #000); font-size: 22px !important; }
+html[data-sq="new"] .posts-list p:has(> a[href*="Dua-khatmul"]) > a { font-size: 17px; font-weight: 700; color: var(--accent-ink) !important; }
+/* «يمكنك أيضا تحميل المصاحف التالية» */
+html[data-sq="new"] .posts-list .single-defination:has(.unordered-list):not(.section-top-border *) { margin: 20px 0; padding: 4px 20px 10px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--surface)), var(--surface) 60%); }
+html[data-sq="new"] .posts-list .single-defination:has(.unordered-list):not(.section-top-border *) > br { display: none; }
+html[data-sq="new"] .posts-list .single-defination:has(.unordered-list):not(.section-top-border *) h4 { margin: 14px 0 6px !important; font-size: 17px; font-weight: 700; }
+html[data-sq="new"] .posts-list .unordered-list:not(.section-top-border *) { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+html[data-sq="new"] .posts-list .unordered-list:not(.section-top-border *) li { list-style: none; margin: 0; padding: 0; border-bottom: 1px dashed var(--line); }
+html[data-sq="new"] .posts-list .unordered-list:not(.section-top-border *) li::before { display: none !important; }
+html[data-sq="new"] .posts-list .unordered-list:not(.section-top-border *) li a:not(.sqs *) { display: flex; align-items: center; gap: 9px; padding: 9px 2px; color: var(--ink) !important; font-size: 14.5px; }
+html[data-sq="new"] .posts-list .unordered-list:not(.section-top-border *) li a:not(.sqs *)::before { content: "PDF"; flex: none; font-size: 10px; font-weight: 800; padding: 2px 5px; border-radius: 5px; background: var(--accent); color: var(--on-accent, #fff); }
+html[data-sq="new"] .posts-list .unordered-list:not(.section-top-border *) li a:not(.sqs *):hover { color: var(--accent-ink) !important; }
+@media (max-width: 640px) { html[data-sq="new"] .posts-list .unordered-list:not(.section-top-border *) { grid-template-columns: 1fr; } }
+/* الآية والحديث في إطار واحد (يضيفه إصلاح «تنسيق الصفحات الرئيسية») */
+html[data-sq="new"] .sqquote { position: relative; margin: 26px 0 10px; padding: 26px 24px 18px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface) 70%); box-shadow: 0 18px 36px -28px color-mix(in srgb, var(--accent) 80%, #000); text-align: center; }
+html[data-sq="new"] .sqquote::before { content: ""; position: absolute; top: -1px; left: 50%; width: 90px; height: 3px; transform: translateX(-50%); border-radius: 0 0 3px 3px; background: var(--accent); }
+html[data-sq="new"] .sqquote__aya { margin: 0 0 14px !important; font-size: 21px !important; line-height: 1.9 !important; font-weight: 700; color: var(--ink) !important; }
+html[data-sq="new"] .sqquote__t::before { content: "\FD3F "; color: var(--accent); }
+html[data-sq="new"] .sqquote__t::after { content: " \FD3E"; color: var(--accent); }
+html[data-sq="new"] .sqquote__ref { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+html[data-sq="new"] .sqquote__hd { position: relative; margin: 0 !important; padding-top: 16px; border-top: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--line)); font-size: 15px !important; line-height: 2 !important; color: color-mix(in srgb, var(--ink) 80%, var(--surface)) !important; text-align: justify; text-align-last: center; }
+html[data-sq="new"] .sqquote__hd::before { content: "حديث شريف"; position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 0 12px; font-size: 12px; font-weight: 700; line-height: 22px; color: var(--accent-ink); background: var(--surface); border-radius: 999px; }
+@media (max-width: 520px) { html[data-sq="new"] .sqquote { padding: 22px 16px 14px; } html[data-sq="new"] .sqquote__aya { font-size: 18px !important; } }
+/* زر «تحميل المصحف الشريف» في شريط «الحمد والشكر لله» */
+html[data-sq="new"] .cta-one-area .primary-btn.wh:not(.sqs *) { border-radius: 33px !important; background: #fff !important; color: #1f2533 !important; padding: 0 30px; font-weight: 700; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .55); }
+html[data-sq="new"] .cta-one-area .primary-btn.wh:not(.sqs *):hover { background: var(--accent-deep) !important; color: #fff !important; }
+
+/* ===================== صفحة «تحميل القرآن الكريم مكتوب» (116.html) ===================== */
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) h3, html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) h4 { overflow-wrap: anywhere; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .feature-img img { border-radius: 18px; box-shadow: 0 18px 36px -24px rgba(4, 9, 30, .55); }
+/* أيقونتا وورد و PDF: بطاقتان مع اسم الملف */
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .title.text-center { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 14px 0 18px; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .title.text-center > a { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 150px; padding: 16px 10px 12px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface)); font-size: 14px; font-weight: 700; color: var(--ink) !important; transition: transform .2s, box-shadow .2s, border-color .2s; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .title.text-center > a img { max-width: 72px !important; height: auto; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .title.text-center > a[href$=".docx"]::after { content: "تحميل ملف وورد"; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .title.text-center > a[href$=".pdf"]::after { content: "تحميل ملف PDF"; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .title.text-center > a:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 14px 26px -16px color-mix(in srgb, var(--accent) 80%, #000); color: var(--accent-ink) !important; }
+/* صندوق «تحميل القرآن الكريم بالرسم العثماني» */
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form { margin: 22px 0; padding: 22px 22px 18px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 70%); text-align: center; line-height: 2; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form h4 { margin-bottom: 10px; font-size: 19px; font-weight: 700; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form p { margin: 0 0 4px; color: var(--muted); }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form .lnr { display: none; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form > a:has(img) { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 12px 6px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 22px -16px rgba(4, 9, 30, .5); transition: transform .2s, border-color .2s; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form > a:has(img):hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form > a:has(img) img { width: 60px !important; height: auto; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form > a:not(:has(img)) { display: inline-block; margin: 4px 0 10px; padding: 4px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); font-weight: 700; line-height: 1.9; color: var(--accent-ink) !important; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form > a:not(:has(img))::before { content: "⬇ "; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .comment-form > a:not(:has(img)):hover { background: var(--accent-deep); color: #fff !important; }
+/* «التعريف برواية حفص» */
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .quotes { margin: 22px 0; padding: 20px 24px; border: 0; border-inline-start: 4px solid var(--accent); border-radius: 16px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); font-style: normal; font-size: 15px; line-height: 2.05; color: var(--ink); }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .quotes::first-line { font-size: 19px; font-weight: 700; color: var(--accent-ink); }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .row.mt-30.mb-30 img { border-radius: 16px; box-shadow: 0 14px 28px -20px rgba(4, 9, 30, .6); }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .row.mt-30.mb-30 p { line-height: 2; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .row.mt-30.mb-30 p > a { display: inline-block; padding: 0 14px; border-radius: 999px; background: var(--accent-deep); color: #fff !important; font-weight: 700; line-height: 1.9; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) .row.mt-30.mb-30 p > a::before { content: "⬇ "; }
+html[data-sq="new"] .posts-list:has(img[src*="ghilafquran"]) #doaa h4 { text-align: center; color: var(--accent-ink); }
+
+/* ===================== صفحة «القرآن الكريم pdf» (quran-pdf.html) ===================== */
+html[data-sq="new"] .event-page-lists .row.align-items-center { align-items: stretch !important; }
+html[data-sq="new"] .event-page-lists .row.align-items-center > .col-lg-6 { padding-bottom: 30px; }
+html[data-sq="new"] .event-page-lists .single-carusel { height: 100%; margin: 0; padding: 18px 10px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 16px 34px -28px rgba(4, 9, 30, .55); transition: transform .25s, box-shadow .25s, border-color .25s; }
+html[data-sq="new"] .event-page-lists .single-carusel:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 22px 38px -24px color-mix(in srgb, var(--accent) 70%, #000); }
+html[data-sq="new"] .event-page-lists .single-carusel .thumb img { border-radius: 14px; box-shadow: 0 12px 24px -16px rgba(4, 9, 30, .6); }
+html[data-sq="new"] .event-page-lists .single-carusel .detials > p:first-child { display: inline-block; margin-bottom: 8px; padding: 1px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent-ink); font-size: 12.5px; font-weight: 700; }
+html[data-sq="new"] .event-page-lists .single-carusel .detials h4 { margin-bottom: 8px; font-size: 17px; line-height: 1.6; color: var(--ink); transition: color .2s; }
+html[data-sq="new"] .event-page-lists .single-carusel .detials a:hover h4 { color: var(--accent-ink); }
+html[data-sq="new"] .event-page-lists .single-carusel .detials > p:last-child { margin: 0; font-size: 14px; line-height: 1.9; color: var(--muted); }
+html[data-sq="new"] .event-page-lists .primary-btn.mx-auto:not(.sqs *) { width: auto !important; flex: 0 0 auto; padding: 0 34px; border-radius: 33px !important; background: var(--accent-deep) !important; color: #fff !important; font-weight: 700; box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--accent) 80%, #000); }
+html[data-sq="new"] .event-page-lists .primary-btn.mx-auto:not(.sqs *):hover { filter: brightness(1.08); }
+
+/* ===================== صفحة «صفحات القرآن» (pages.html) ===================== */
+html[data-sq="new"] table.pages { width: 100%; margin: 0 0 24px; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 18px !important; overflow: hidden; background: var(--surface); box-shadow: 0 14px 30px -26px rgba(4, 9, 30, .55); caption-side: top; line-height: 1.2; }
+html[data-sq="new"] table.pages caption { padding: 4px 4px 10px; background: transparent; text-align: center; font-family: inherit !important; color: var(--ink) !important; }
+html[data-sq="new"] table.pages caption .datepicker-title { display: inline-block; margin: 0 10px; font-size: 16.5px; font-weight: 800; color: var(--accent-ink); }
+html[data-sq="new"] table.pages caption a { display: inline-block; padding: 0 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: var(--surface); font-size: 12.5px; font-weight: 700; line-height: 24px; color: var(--accent-ink) !important; }
+html[data-sq="new"] table.pages caption a:hover { background: var(--accent-deep); color: #fff !important; }
+html[data-sq="new"] table.pages caption .datepicker-prev { float: right; }
+html[data-sq="new"] table.pages caption .datepicker-next { float: left; }
+html[data-sq="new"] table.pages td { padding: 0 !important; border: 0 !important; border-inline-start: 1px solid var(--line) !important; border-top: 1px solid var(--line) !important; text-align: center; }
+html[data-sq="new"] table.pages tr:first-child td { border-top: 0 !important; }
+html[data-sq="new"] table.pages td:first-child { border-inline-start: 0 !important; }
+html[data-sq="new"] table.pages tbody tr:nth-of-type(even) { background: color-mix(in srgb, var(--accent) 4%, var(--surface)) !important; }
+html[data-sq="new"] table.pages td a { display: block; padding: 8px 0; color: var(--ink) !important; transition: background .15s, color .15s; }
+html[data-sq="new"] table.pages td, html[data-sq="new"] table.pages td:hover { background: transparent !important; }
+html[data-sq="new"] table.pages td a:hover { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent-ink) !important; }
+html[data-sq="new"] table.pages td.today a { font-weight: 700; color: var(--accent-ink) !important; }
+@media (max-width: 520px) { html[data-sq="new"] table.pages { font-size: 19px !important; } html[data-sq="new"] table.pages caption .datepicker-title { font-size: 15px; margin: 0 4px; } html[data-sq="new"] table.pages caption a { padding: 0 9px; } }
+
+/* ---------- الوضع الليلي لهذه الصفحات ---------- */
+html[data-sq="new"] body.simple-dark-mode .sqquote:not(#z#z), html[data-sq="new"] body.simple-dark-mode .event-page-lists .single-carusel:not(#z#z), html[data-sq="new"] body.simple-dark-mode .posts-list .comment-form:not(#z#z), html[data-sq="new"] body.simple-dark-mode .posts-list .title.text-center > a:not(#z#z), html[data-sq="new"] body.simple-dark-mode table.pages:not(#z#z), html[data-sq="new"] body.simple-dark-mode .posts-list .single-defination:has(.unordered-list):not(.section-top-border *):not(#z#z) { background: #0e1525 !important; border-color: #1d2740 !important; }
+html[data-sq="new"] body.simple-dark-mode .sqquote__hd::before { background: #0e1525; }
+html[data-sq="new"] body.simple-dark-mode .posts-list .quotes:not(#z#z) { background: #131c30 !important; border-color: #1d2740 !important; }
+html[data-sq="new"] body.simple-dark-mode table.pages tbody tr:nth-of-type(even):not(#z#z) { background: #111a2c !important; }
+html[data-sq="new"] body.simple-dark-mode .sqquote__aya:not(#z#z), html[data-sq="new"] body.simple-dark-mode table.pages td a:not(#z#z), html[data-sq="new"] body.simple-dark-mode .event-page-lists .single-carusel .detials h4:not(#z#z), html[data-sq="new"] body.simple-dark-mode .posts-list .quotes:not(#z#z) { color: #e4e7ec !important; }
+html[data-sq="new"] body.simple-dark-mode table.pages td:not(#z#z), html[data-sq="new"] body.simple-dark-mode table.pages tr td:not(#z#z) { border-color: #1d2740 !important; }
+
+/* ===================== صفحات السور بالروايات (shouba، alsosi، aldoori، qumbul، albazzi) ===================== */
+/* نص السورة: محاذاة مستوية للسور الطويلة (كصفحات حفص)، والخط والحجم كما هما */
+html[data-sq="new"] .posts-list .quran { text-align: justify; text-align-last: center; }
+html[data-sq="new"] .posts-list .quran > p { text-align: center; text-align-last: center; }
+html[data-sq="new"] .posts-list .quran > p > img { display: inline-block; margin: 0 auto; }
+html[data-sq="new"] .posts-list .quran .sqriw-t { margin: 0; font: inherit; color: inherit; text-align: center; }
+/* أرقام الآيات تُلفّ بـ label كما في حفص فتأخذ لونها، ولفظ الجلالة و«رب» و«الرحمن» بلون مميز */
+html[data-sq="new"] .posts-list .quran.sqriw label { display: inline; margin: 0; color: #0da755; }
+html[data-sq="new"] .posts-list .quran .sqgl { color: #b3261e; }
+html[data-sq="new"] body.simple-dark-mode .posts-list .quran .sqgl { color: #ff8a80; }
+/* «صفحات مهمة» في هذه الروايات: الصور الزخرفية بين العنوان والقائمة تترك فراغاً، فتُخفى في التصميم الجديد */
+html[data-sq="new"] .section-top-border .single-defination > a.image.avatar { display: none; }
+/* فهرس الرواية: أسماء السور أوضح (في فهرس حفص لها حجم خاص في الصفحة نفسها) */
+html[data-sq="new"] .posts-list table tr:has(> th:first-child) > td:nth-child(2):not([style]) > a[href$=".html"] { font-size: 17px; font-weight: 700; }
+html[data-sq="new"] .section-top-border .single-defination .unordered-list li { padding: 0 !important; margin: 0 !important; }
+html[data-sq="new"] .section-top-border .single-defination .unordered-list li::before { display: none !important; }
+/* ===== ورش وقالون: قسم القراء بشكل قسم القراء في صفحات حفص (صورة دائرية بحجمها والاسم تحتها) ===== */
+html[data-sq="new"] .section-top-border .miscellaneous-area { padding: 0 !important; }
+html[data-sq="new"] .section-top-border .miscellaneous-area > .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: 0; }
+html[data-sq="new"] .section-top-border .miscellaneous-area > .row > [class*="col-"] { display: contents; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .new-hits-area { display: contents; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .single-new-item { display: block !important; width: 140px; margin: 0 0 16px; padding: 0 6px; text-align: center; visibility: visible !important; animation: none !important; transition: transform .25s; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .single-new-item:hover { transform: translateY(-4px); }
+html[data-sq="new"] .section-top-border .miscellaneous-area .first-part { display: block !important; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .thumbnail { margin: 0 0 6px; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .thumbnail img { display: block; width: 120px !important; height: 120px !important; max-width: none; margin: 0 auto; object-fit: cover; border-radius: 50% !important; outline: 6px solid var(--accent); outline-offset: -6px; box-shadow: 0 10px 22px -12px rgba(4, 9, 30, .55); transition: outline-color .25s; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .single-new-item:hover .thumbnail img { outline-color: var(--accent-2); }
+html[data-sq="new"] .section-top-border .miscellaneous-area .content- h6 { margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.7; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .content- h6 a { color: var(--ink) !important; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .single-new-item:hover .content- h6 a { color: var(--accent-ink) !important; }
+html[data-sq="new"] .section-top-border .miscellaneous-area .content- p { margin: 0; font-size: 11.5px; color: var(--muted); }
+html[data-sq="new"] body.simple-dark-mode .section-top-border .miscellaneous-area .content- h6 a:not(#z#z) { color: #e4e7ec !important; }
+@media (max-width: 520px) { html[data-sq="new"] .section-top-border .miscellaneous-area .single-new-item { width: 33.33%; padding: 0 3px; } html[data-sq="new"] .section-top-border .miscellaneous-area .thumbnail img { width: 96px !important; height: 96px !important; } }
+/* ===== «قراءة سورة ... بالروايات القرآنية»: بطاقة بعد «السابق / التالي» ===== */
+html[data-sq="new"] .sqriwl { margin: 22px 0; padding: 18px 20px 12px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 70%); }
+html[data-sq="new"] .sqriwl > h4 { position: relative; margin: 0 0 12px !important; padding-inline-start: 14px; font-size: 18px !important; font-weight: 700; color: var(--ink) !important; }
+html[data-sq="new"] .sqriwl > h4::before { content: ""; position: absolute; inset-inline-start: 0; top: .2em; bottom: .2em; width: 4px; border-radius: 4px; background: linear-gradient(var(--accent), var(--accent-2)); }
+html[data-sq="new"] .sqriwl ul { margin: 0 !important; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+html[data-sq="new"] .sqriwl li { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 9px 12px !important; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--muted); transition: border-color .2s, background .2s; }
+html[data-sq="new"] .sqriwl li::before { display: none !important; }
+html[data-sq="new"] .sqriwl li:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+html[data-sq="new"] .sqriwl li a { font-weight: 700; color: var(--ink) !important; }
+html[data-sq="new"] .sqriwl li:hover a { color: var(--accent-ink) !important; }
+html[data-sq="new"] .sqriwl li > span:last-child { flex: none; font-size: 12px; padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent-ink); }
+html[data-sq="new"] .sqriwl li:first-child { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+@media (max-width: 640px) { html[data-sq="new"] .sqriwl ul { grid-template-columns: 1fr; } html[data-sq="new"] .sqriwl { padding: 16px 14px 10px; } }
+html[data-sq="new"] body.simple-dark-mode .sqriwl:not(#z#z), html[data-sq="new"] body.simple-dark-mode .sqriwl li:not(#z#z) { background: #0e1525 !important; border-color: #1d2740 !important; }
+html[data-sq="new"] body.simple-dark-mode .sqriwl li a:not(#z#z) { color: #e4e7ec !important; }
+/* ===================== صفحات الأجزاء (quran-search/chapter-N) ===================== */
+html[data-sq="new"] .single-post.row > .sqjnav { flex: 0 0 100%; max-width: 100%; margin-top: 10px; }
+/* اسم السورة داخل نص الجزء: فاصل واضح بين السور */
+html[data-sq="new"] .posts-list .quran > a[href^="/"] { display: block; width: fit-content; min-width: 220px; max-width: 100%; margin: 18px auto 8px; padding: 2px 22px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); text-align: center; text-align-last: center; color: var(--ink) !important; }
+html[data-sq="new"] .posts-list .quran > a[href^="/"]:hover { border-color: var(--accent); color: var(--accent-ink) !important; }
+html[data-sq="new"] .posts-list .quran > h2, html[data-sq="new"] .posts-list .quran > h3 { text-align: center; text-align-last: center; }
+html[data-sq="new"] .posts-list .quran > b { display: block; text-align: center; text-align-last: center; }
+html[data-sq="new"] body.simple-dark-mode .posts-list .quran > a[href^="/"]:not(#z#z) { background: #131c30; border-color: #1d2740; color: #e4e7ec !important; }
+/* قائمة الأجزاء الثلاثين: شبكة أزرار، والجزء الحالي مميّز */
+html[data-sq="new"] .comments-area:has(a.sqjz) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+html[data-sq="new"] .comments-area:has(a.sqjz) > a:first-child { grid-column: 1 / -1; }
+html[data-sq="new"] .comments-area a.sqjz:not(.sqs *) { display: flex; align-items: center; justify-content: center; min-width: 0; width: auto !important; margin: 0 !important; padding: 8px 4px !important; white-space: nowrap; border-radius: 12px; border: 1px solid var(--line) !important; background: var(--surface) !important; color: var(--ink) !important; font-size: 13.5px; font-weight: 600; line-height: 1.4; text-align: center; transition: border-color .2s, background .2s; }
+html[data-sq="new"] .comments-area a.sqjz:not(.sqs *):hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important; background: color-mix(in srgb, var(--accent) 10%, var(--surface)) !important; color: var(--accent-ink) !important; }
+html[data-sq="new"] .comments-area a.sqjz.is-cur:not(.sqs *) { border-color: transparent !important; background: var(--accent-deep) !important; color: #fff !important; }
+@media (max-width: 640px) { html[data-sq="new"] .comments-area:has(a.sqjz) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } html[data-sq="new"] .comments-area a.sqjz:not(.sqs *) { font-size: 12.5px; } }
+html[data-sq="new"] body.simple-dark-mode .comments-area a.sqjz:not(.is-cur):not(#z#z) { background: #131c30 !important; border-color: #1d2740 !important; color: #e4e7ec !important; }
+/* أسماء الأجزاء: بطاقات بدل جدول من عمودين */
+html[data-sq="new"] .posts-list .content table.table:has(a[href^="chapter-"]):not(.sqs *) { display: block; border: 0; background: transparent; overflow: visible; }
+html[data-sq="new"] .posts-list .content table.table:has(a[href^="chapter-"]):not(.sqs *) tbody { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html[data-sq="new"] .posts-list .content table.table:has(a[href^="chapter-"]):not(.sqs *) tr { display: contents; }
+html[data-sq="new"] .posts-list .content table.table:has(a[href^="chapter-"]):not(.sqs *) td { display: flex; flex-direction: column; justify-content: center; line-height: 0; width: auto !important; padding: 0 !important; border: 0 !important; background: transparent !important; font-size: 0; }
+html[data-sq="new"] .posts-list .content table.table:has(a[href^="chapter-"]) td a { display: block; line-height: 1.5; padding: 11px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) !important; font-size: 14.5px; font-weight: 700; text-align: center; transition: transform .2s, border-color .2s, background .2s; }
+html[data-sq="new"] .posts-list .content table.table:has(a[href^="chapter-"]) td a:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); color: var(--accent-ink) !important; }
+@media (max-width: 640px) { html[data-sq="new"] .posts-list .content table.table:has(a[href^="chapter-"]):not(.sqs *) tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* أجزاء mp3: أزرار صغيرة */
+html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]):not(.sqs *) { display: block; border: 0; background: transparent; overflow: visible; }
+html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]):not(.sqs *) tbody { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]):not(.sqs *) tr { display: contents; }
+html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]):not(.sqs *) td { display: block; padding: 0 !important; border: 0 !important; background: transparent !important; }
+html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]) td a { display: block; padding: 7px 4px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); color: var(--accent-ink) !important; font-size: 13px; font-weight: 700; }
+html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]) td a::before { content: "♪ "; }
+html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]) td a:hover { background: var(--accent-deep); color: #fff !important; }
+@media (max-width: 640px) { html[data-sq="new"] .posts-list .content table:has(a[href*="juz-mp3-"]):not(.sqs *) tbody { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html[data-sq="new"] body.simple-dark-mode .posts-list .content table.table:has(a[href^="chapter-"]) td a:not(#z#z) { background: #131c30 !important; border-color: #1d2740 !important; color: #e4e7ec !important; }
