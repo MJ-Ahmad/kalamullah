@@ -1,0 +1,77 @@
+<rss version="2.0">
+<channel>
+<title>القرآن الكريم</title>
+<link>/quran-search</link>
+<description></description>
+<language>ar-dz</language>
+<image>
+<title>القرآن الكريم</title>
+<url>/quran-search/images/logo.jpg</url>
+<link>/quran-search</link>
+<width>100</width>
+<height>100</height>
+</image>
+<copyright>Copyright 2026</copyright>
+
+<item>
+<title>النبأ</title>
+<link>/quran-search/aya-30-sora-78.html</link>
+<description>  <![CDATA[ فَذُوقُوا فَلَن نَّزِيدَكُمْ إِلَّا عَذَاباً .]]>  </description>
+</item>
+
+<item>
+<title>الذاريات</title>
+<link>/quran-search/aya-9-sora-51.html</link>
+<description>  <![CDATA[ يُؤْفَكُ عَنْهُ مَنْ أُفِكَ .]]>  </description>
+</item>
+
+<item>
+<title>الحجر</title>
+<link>/quran-search/aya-81-sora-15.html</link>
+<description>  <![CDATA[ وَآتَيْنَاهُمْ آيَاتِنَا فَكَانُواْ عَنْهَا مُعْرِضِينَ .]]>  </description>
+</item>
+
+<item>
+<title>القمر</title>
+<link>/quran-search/aya-10-sora-54.html</link>
+<description>  <![CDATA[ فَدَعَا رَبَّهُ أَنِّي مَغْلُوبٌ فَانتَصِرْ .]]>  </description>
+</item>
+
+<item>
+<title>المؤمنون</title>
+<link>/quran-search/aya-58-sora-23.html</link>
+<description>  <![CDATA[ وَالَّذِينَ هُم بِآيَاتِ رَبِّهِمْ يُؤْمِنُونَ .]]>  </description>
+</item>
+
+<item>
+<title>آل عمران</title>
+<link>/quran-search/aya-132-sora-3.html</link>
+<description>  <![CDATA[ وَأَطِيعُواْ اللّهَ وَالرَّسُولَ لَعَلَّكُمْ تُرْحَمُونَ .]]>  </description>
+</item>
+
+<item>
+<title>البلد</title>
+<link>/quran-search/aya-1-sora-90.html</link>
+<description>  <![CDATA[ لَا أُقْسِمُ بِهَذَا الْبَلَدِ .]]>  </description>
+</item>
+
+<item>
+<title>طه</title>
+<link>/quran-search/aya-78-sora-20.html</link>
+<description>  <![CDATA[ فَأَتْبَعَهُمْ فِرْعَوْنُ بِجُنُودِهِ فَغَشِيَهُم مِّنَ الْيَمِّ مَا غَشِيَهُمْ .]]>  </description>
+</item>
+
+<item>
+<title>البقرة</title>
+<link>/quran-search/aya-135-sora-2.html</link>
+<description>  <![CDATA[ وَقَالُواْ كُونُواْ هُوداً أَوْ نَصَارَى تَهْتَدُواْ قُلْ بَلْ مِلَّةَ إِبْرَاهِيمَ حَنِيفاً وَمَا كَانَ مِنَ الْمُشْرِكِينَ .]]>  </description>
+</item>
+
+<item>
+<title>فاطر</title>
+<link>/quran-search/aya-2-sora-35.html</link>
+<description>  <![CDATA[ مَا يَفْتَحِ اللَّهُ لِلنَّاسِ مِن رَّحْمَةٍ فَلَا مُمْسِكَ لَهَا وَمَا يُمْسِكْ فَلَا مُرْسِلَ لَهُ مِن بَعْدِهِ وَهُوَ الْعَزِيزُ الْحَكِيمُ .]]>  </description>
+</item>
+
+</channel>
+</rss>

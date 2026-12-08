@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang=bn dir=ltr class=no-js>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel=icon href="../img/favicon.png" type=image/png>
+<meta name=theme-color content=#1a3a2a>
+<title>কুরআনে অনুসন্ধান</title>
+<meta name=description content="সম্পূর্ণ কুরআনের পাঠ্যে অনুসন্ধান করুন, অথবা প্রতিটি উদ্ভূত শব্দ রূপ খুঁজতে বিশেষায়িত আরবি মূল অনুসন্ধান ব্যবহার করুন।">
+<link rel=canonical href="search-bn.html" />
+<link rel=stylesheet href="../css/bootstrap.css">
+<link rel=stylesheet href="../css/main.css">
+
+
+
+
+<noscript></noscript>
+
+<style>
+:root{--qs-green:#0f2e20;--qs-teal:#1d6a5a;--qs-gold:#c8973a;--qs-gold-l:#e6b75a;--qs-ivory:#fdf8f0;--qs-ink:#1c1c1a;--qs-muted:#6b6456;--qs-border:#e2d9c8;}
+*{box-sizing:border-box;}
+body{background:var(--qs-ivory);font-family:Inter,sans-serif;margin:0;}
+.qs-hero{background:radial-gradient(140% 120% at 20% -10%,#1d4a37,#0f2e20 55%,#0a2018);padding:132px 20px 64px;text-align:center;position:relative;overflow:hidden;}
+.qs-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 42px,rgba(230,183,90,.045) 42px 43px),repeating-linear-gradient(45deg,transparent 0 42px,rgba(230,183,90,.045) 42px 43px);pointer-events:none;}
+.qs-hero-crest{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;opacity:.55;}
+.qs-hero-crest span{height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--qs-gold-l));}
+.qs-hero-crest span:last-child{background:linear-gradient(90deg,var(--qs-gold-l),transparent);}
+.qs-hero-crest i{width:6px;height:6px;border-radius:50%;background:var(--qs-gold-l);flex-shrink:0;}
+.qs-hero::after{content:"";position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(230,183,90,.12),transparent 70%);pointer-events:none;}
+.qs-hero h1{color:#fff;font-size:28px;font-weight:900;margin:0 0 22px;font-family:"Scheherazade New",serif;position:relative;text-shadow:0 2px 12px rgba(0,0,0,.25);}
+.qs-search-box{max-width:640px;margin:0 auto;position:relative;}
+.qs-search-form{display:flex;align-items:center;background:#fff;border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 14px 38px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.06);transition:box-shadow .25s ease,transform .2s ease;}
+.qs-search-form:focus-within{box-shadow:0 16px 44px rgba(0,0,0,.32),0 0 0 3px rgba(230,183,90,.4);transform:translateY(-1px);}
+[dir="ltr"] .qs-search-form{padding:6px 8px 6px 6px;}
+.qs-search-icon{width:22px;height:22px;flex-shrink:0;color:var(--qs-muted);margin:0 10px;}
+.qs-search-input{flex:1;border:none;outline:none;background:transparent;font-family:"Scheherazade New",serif;font-size:19px;padding:10px 4px;color:var(--qs-ink);}
+.qs-search-btn{background:linear-gradient(135deg,var(--qs-teal),#2d8a72);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:filter .15s ease,transform .12s ease;}
+.qs-search-btn:hover{filter:brightness(1.08);}
+.qs-search-btn:active{transform:scale(.96);}
+.qs-mode-row{display:flex;justify-content:center;gap:10px;margin-top:14px;}
+.qs-mode-link{font-size:12px;color:rgba(255,255,255,.65);text-decoration:none;padding:7px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;cursor:pointer;font-family:inherit;transition:all .18s ease;}
+.qs-mode-link:hover{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.06);}
+.qs-mode-link.active{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);}
+.qs-mode-badge{background:var(--qs-gold);color:#1c1c1a;font-size:9.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-inline-start:5px;}
+.qs-reciter-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;}
+.qs-reciter-label{font-size:11.5px;color:rgba(255,255,255,.7);font-weight:700;}
+.qs-reciter-select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;font-size:12px;font-family:inherit;}
+.qs-reciter-select option{color:#1c1c1a;}
+.qs-section{margin:0 auto;}
+.qs-network-card{background:#fff;border:1px solid var(--qs-border);border-radius:16px;padding:20px;margin:24px 0;overflow:hidden;}
+/* حجز مساحة ثابتة مسبقاً بنفس أبعاد لوحة الرسم (640×480) قبل تحميل
+   الشبكة فعلياً على الحاسوب — يمنع انزياح المحتوى (CLS) تماماً */
+#qsNetworkSvgWrap{aspect-ratio:640/480;margin:0 auto;}
+.qs-network-title{font-size:13px;font-weight:800;color:var(--qs-muted);margin-bottom:8px;text-align:center;}
+
+/* ================================================================
+   سلسلة الكلمات — تصميم عمودي بديل كامل للجوال (لا مجرّد تصغير للشجرة
+   الدائرية، بل أسلوب مختلف تماماً مصمَّم خصيصاً للشاشة الضيّقة): الجذر
+   في الأعلى كوسام متوهّج، وخيط متدرّج ينساب منه لأسفل، وكل صيغة تتفرّع
+   عنه كبطاقة أنيقة بحجم نص طبيعي ثابت لا يتقلّص أبداً مهما ضاقت الشاشة
+   ================================================================ */
+.qs-cascade{position:relative;padding:8px 4px 4px;min-height:380px;}
+.qs-cascade-root-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:6px;position:relative;z-index:2;}
+@keyframes qsCascadeRootGlow{0%,100%{box-shadow:0 0 0 0 rgba(29,106,90,.35),0 6px 20px rgba(15,46,32,.25);}50%{box-shadow:0 0 0 10px rgba(29,106,90,0),0 6px 20px rgba(15,46,32,.25);}}
+.qs-cascade-root{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a8a72,var(--qs-teal) 75%);display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Scheherazade New",serif;font-size:24px;animation:qsCascadeRootGlow 3.4s ease-in-out infinite;border:3px solid var(--qs-ivory);}
+.qs-cascade-root-label{font-size:10px;color:var(--qs-muted);font-weight:700;margin-top:8px;letter-spacing:.3px;}
+.qs-cascade-spine{position:absolute;top:80px;bottom:14px;right:calc(50% - .5px);width:2px;background:linear-gradient(to bottom,var(--qs-teal),var(--qs-border) 85%,transparent);opacity:.55;z-index:0;}
+[dir="ltr"] .qs-cascade-spine{right:auto;left:calc(50% - .5px);}
+.qs-cascade-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;}
+@keyframes qsCascadeIn{from{opacity:0;transform:translateY(10px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes qsCascadeDotPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(.8);}}
+.qs-cascade-item{display:flex;align-items:center;gap:10px;animation:qsCascadeIn .5s cubic-bezier(.34,1.56,.64,1) both;}
+.qs-cascade-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;animation:qsCascadeDotPulse 2.4s ease-in-out infinite;}
+.qs-cascade-card{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--qs-border);border-radius:12px;padding:11px 15px;transition:transform .15s ease,box-shadow .15s ease;}
+.qs-cascade-card:active{transform:scale(.98);}
+.qs-cascade-word{font-family:"Scheherazade New",serif;font-size:19px;color:var(--qs-ink);}
+.qs-cascade-count{font-size:10.5px;font-weight:800;color:#fff;padding:3px 10px;border-radius:999px;flex-shrink:0;}
+@media(min-width:521px){.qs-cascade{display:none!important;}}
+@media(max-width:520px){#qsNetworkSvgWrap{display:none!important;}}
+
+@keyframes qsSunPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+@keyframes qsNodeBreathe2{0%,100%{opacity:1;filter:brightness(1);}50%{opacity:.9;filter:brightness(1.15);}}
+@keyframes qsNodeImpact{0%{transform:scale(1);}4%{transform:scale(1.4);}14%{transform:scale(1);}100%{transform:scale(1);}}
+@keyframes qsVeinDraw{to{stroke-dashoffset:0;}}
+@keyframes qsVeinFlow{from{offset-distance:0%;}to{offset-distance:100%;}}
+@keyframes qsRootSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes qsCounterSpin{from{transform:rotate(0deg);}to{transform:rotate(-360deg);}}
+@keyframes qsHaloPulse{0%,100%{opacity:.16;transform:scale(1);}50%{opacity:.32;transform:scale(1.12);}}
+@keyframes qsStarTwinkle{0%,100%{opacity:.15;}50%{opacity:.85;}}
+.qs-star-twinkle{animation-name:qsStarTwinkle;animation-timing-function:ease-in-out;animation-iteration-count:infinite;}
+@media(prefers-reduced-motion:reduce){.qs-star-twinkle{animation:none!important;}}
+.qs-orbit-sun{transform-box:fill-box;transform-origin:center;animation:qsSunPulse 3s ease-in-out infinite;}
+@keyframes qsRootRipple{0%{transform:scale(1);opacity:.65;}100%{transform:scale(2.6);opacity:0;}}
+.qs-root-ripple{transform-box:fill-box;transform-origin:center;animation:qsRootRipple 3.2s ease-out infinite;pointer-events:none;}
+@media(prefers-reduced-motion:reduce){.qs-root-ripple{display:none;}}
+.qs-root-system{cursor:pointer;}
+.qs-vein{animation:qsVeinDraw 1.1s ease-out forwards;opacity:.7;transition:opacity .2s ease,stroke-width .2s ease;}
+.qs-vein-pulse{opacity:.95;}
+/* هالة توهّج ناعمة خلف كل عقدة — دائرة أكبر شفّافة بنفس لون الكوكب،
+   تتنفّس ببطء، فتمنح إحساساً بضياء حقيقي حول كل كلمة لا شكلاً مسطّحاً */
+.qs-node-halo{filter:blur(6px);opacity:.2;animation:qsHaloPulse 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;pointer-events:none;}
+.qs-root-system:hover .qs-node-halo,.qs-root-system:focus-within .qs-node-halo{opacity:.45;}
+/* التوقّف عند التمرير: يُجمِّد نبضة الضوء في مكانها ويُضيء العرق والعقدة
+   معاً بلحظة واحدة — تفاعل حقيقي بالفأرة، لا مجرّد زخرفة بلا استجابة */
+.qs-root-system:hover .qs-vein-pulse,.qs-root-system:focus-within .qs-vein-pulse{animation-play-state:paused!important;}
+.qs-root-system:hover .qs-vein,.qs-root-system:focus-within .qs-vein{opacity:1;stroke-width:2.6;}
+.qs-root-node{transform-box:fill-box;transform-origin:center;transition:filter .15s ease;}
+.qs-root-system:hover .qs-root-node,.qs-root-system:focus-within .qs-root-node{filter:brightness(1.3) saturate(1.3);animation-play-state:paused;}
+.qs-orbit-label{font-family:"Scheherazade New",serif;pointer-events:none;transition:font-size .15s ease;}
+.qs-root-system:hover .qs-orbit-label,.qs-root-system:focus-within .qs-orbit-label{font-weight:700;}
+@media(prefers-reduced-motion:reduce){.qs-orbit-sun,.qs-root-node,.qs-vein-pulse,.qs-node-halo{animation:none!important;}.qs-vein{animation:none!important;stroke-dashoffset:0!important;}}
+.qs-net-info-panel{margin-top:14px;padding-top:14px;border-top:1px solid var(--qs-border);min-height:44px;}
+.qs-net-info-hint{font-size:11.5px;color:var(--qs-muted);text-align:center;margin:0;}
+.qs-net-info-word{font-family:"Scheherazade New",serif;font-size:22px;color:var(--qs-ink);text-align:center;margin-bottom:8px;}
+.qs-net-info-empty{font-size:11.5px;color:var(--qs-muted);text-align:center;margin:0;}
+.qs-net-meanings-btn{display:block;width:100%;background:var(--qs-ivory);border:1px solid var(--qs-border);border-radius:10px;padding:10px;font-size:12.5px;font-weight:700;color:var(--qs-teal);cursor:pointer;transition:all .15s ease;}
+.qs-net-meanings-btn:hover{background:#fff;border-color:var(--qs-teal);}
+.qs-net-meanings-btn:disabled{opacity:.6;cursor:default;}
+.qs-net-meanings-list{list-style:none;margin:0;padding:0;}
+.qs-net-meanings-item{display:flex;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--qs-border);}
+.qs-net-meanings-item:last-child{border-bottom:none;}
+.qs-net-meanings-word{font-family:"Scheherazade New",serif;font-size:19px;color:var(--qs-teal);font-weight:700;flex-shrink:0;min-width:70px;}
+.qs-net-meanings-text{font-size:12.5px;color:var(--qs-ink);line-height:1.6;}
+.qs-jump-card{background:linear-gradient(135deg,var(--qs-gold),var(--qs-gold-l));border-radius:16px;padding:20px 24px;margin:24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;}
+.qs-jump-text{color:#1c1c1a;font-size:13px;font-weight:800;}
+.qs-jump-arrow{color:#1c1c1a;font-size:20px;}
+.qs-surah-jump-card{background:linear-gradient(135deg,var(--qs-teal),#2a8a76);}
+.qs-surah-jump-card .qs-jump-text,.qs-surah-jump-card .qs-jump-arrow{color:#fff;}
+.qs-surah-jump-icon{font-size:24px;flex-shrink:0;}
+.qs-surah-jump-card .qs-jump-text b{font-family:"Scheherazade New",serif;font-size:19px;font-weight:700;}
+.qs-root-stats{display:flex;gap:10px;margin:24px 0;background:linear-gradient(120deg,#2e1f52,#5a3f9e);border-radius:16px;padding:18px 22px;}
+.qs-auto-root-note{background:#fff4e0;border:1px solid var(--qs-gold);color:#7a5a2a;font-size:12px;font-weight:700;padding:12px 16px;border-radius:12px;margin-bottom:14px;text-align:center;}
+.qs-root-stat{flex:1;text-align:center;}
+.qs-root-stat-num{font-size:22px;font-weight:900;color:#fff;}
+.qs-root-stat-label{font-size:10.5px;color:rgba(255,255,255,.65);font-weight:700;margin-top:2px;}
+.qs-count-line{font-size:12.5px;color:var(--qs-muted);margin:24px 0 16px;font-weight:700;}
+@keyframes qsResultIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.qs-result{background:#fff;border:1px solid var(--qs-border);border-inline-start:3px solid var(--qs-border);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(15,46,32,.04);transition:box-shadow .2s ease,border-color .2s ease;animation:qsResultIn .45s ease-out both;}
+.qs-result:nth-of-type(1){animation-delay:.03s;} .qs-result:nth-of-type(2){animation-delay:.07s;} .qs-result:nth-of-type(3){animation-delay:.11s;}
+.qs-result:nth-of-type(4){animation-delay:.15s;} .qs-result:nth-of-type(5){animation-delay:.19s;} .qs-result:nth-of-type(6){animation-delay:.23s;}
+.qs-result:nth-of-type(n+7){animation-delay:.26s;}
+@media(prefers-reduced-motion:reduce){.qs-result{animation:none!important;}}
+.qs-result:hover{box-shadow:0 4px 14px rgba(15,46,32,.08);border-color:#d8cbb0;border-inline-start-color:var(--qs-gold-l);}
+.qs-result-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;}
+.qs-result-actions{display:flex;align-items:center;gap:10px;}
+.qs-play-btn{width:30px;height:30px;border-radius:50%;background:var(--qs-ivory);border:1px solid var(--qs-border);display:flex;align-items:center;justify-content:center;color:var(--qs-teal);cursor:pointer;padding:0;transition:background .15s ease;}
+.qs-play-btn:hover{background:#f0e8d5;}
+.qs-play-btn.playing{background:var(--qs-teal);color:#fff;border-color:var(--qs-teal);}
+.qs-cite-link{color:var(--qs-teal);font-weight:700;font-size:16px;text-decoration:none;font-family:Inter,sans-serif;white-space:nowrap;}
+.qs-cite-link:hover{text-decoration:underline;}
+.qs-result-ref{display:inline-flex;align-items:center;gap:6px;background:var(--qs-teal);color:#fff;font-size:11px;font-weight:800;padding:5px 15px;border-radius:999px;text-decoration:none;transition:background .15s ease;}
+.qs-result-ref:hover{background:#154f42;}
+.qs-cite-sura-link{color:var(--qs-teal);text-decoration:none;font-weight:800;}
+.qs-cite-sura-link:hover{text-decoration:underline;}
+.qs-similar-badge{font-size:10.5px;color:#7a5a2a;background:#fff4e0;border:1px solid #e6b75a;padding:4px 11px;border-radius:999px;text-decoration:none;font-weight:700;transition:background .15s ease;}
+.qs-similar-badge:hover{background:#ffe9bd;}
+.qs-phonetic-badge{font-size:10.5px;color:#1d6a5a;background:#e1f5ee;border:1px solid #5dcaa5;padding:4px 11px;border-radius:999px;font-weight:700;}
+.qs-result-text{font-family:"Scheherazade New",serif;font-size:23px;line-height:2.2;color:var(--qs-ink);margin:0 0 6px;text-align:justify;text-align-last:right;}
+.qs-result-text-lang{font-family:Inter,sans-serif;font-size:16px;line-height:1.85;color:var(--qs-ink);margin:0 0 6px;}
+.qs-result-match{background:rgba(200,151,58,.25);color:#4a3410;padding:2px 5px;border-radius:5px;font-weight:800;box-shadow:0 0 0 1px rgba(200,151,58,.3);}
+
+/* معلومة الكلمة تحت الآية: معنى + إنجليزي (+ إعراب/صرف في الجذر) —
+   بطاقة مُنظَّمة بخلفية مميَّزة، خط أوضح بكثير، تسميات صريحة لكل نوع */
+.qs-word-info{margin-top:16px;padding:16px 18px;background:linear-gradient(135deg,var(--qs-ivory),#faf3e2);border-radius:12px;border:1px solid var(--qs-border);border-inline-start:3px solid var(--qs-gold-l);}
+.qs-word-info-row{display:flex;flex-direction:column;gap:6px;}
+.qs-word-info-ar{color:var(--qs-ink);font-weight:700;font-size:15.5px;line-height:1.6;}
+.qs-word-info-ar::before{content:"📖 ";}
+.qs-word-info-en{color:var(--qs-teal);font-size:13.5px;font-style:italic;}
+.qs-word-info-en::before{content:"EN  ";font-style:normal;font-weight:800;font-size:10px;color:var(--qs-muted);}
+.qs-word-info-tag{font-size:13px;color:var(--qs-ink);line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px dashed var(--qs-border);}
+.qs-word-info-tag b{display:inline-block;color:#fff;background:var(--qs-teal);font-weight:800;font-size:10px;padding:2px 9px;border-radius:999px;margin-inline-end:8px;letter-spacing:.2px;}
+
+/* تبويبات معنى/إعراب/صرف — تخدم لوحة معلومات شجرة الجذر التفاعلية حصراً
+   (لا نظام لمس الكلمات في نتائج البحث، أُزيل عمداً لتبسيط الأداء) */
+.qs-word-tab-empty{font-size:11.5px;color:var(--qs-muted);text-align:center;margin:0;}
+.qs-word-tabs{display:flex;gap:6px;margin-top:10px;border-top:1px solid var(--qs-border);padding-top:10px;}
+.qs-word-tab{flex:1;background:var(--qs-ivory);border:1px solid var(--qs-border);border-radius:8px;padding:6px 8px;font-size:11px;font-weight:700;color:var(--qs-muted);cursor:pointer;transition:all .15s ease;}
+.qs-word-tab:hover{background:#fff;}
+.qs-word-tab.active{background:var(--qs-teal);color:#fff;border-color:var(--qs-teal);}
+.qs-word-tab-content{margin-top:10px;min-height:24px;}
+.qs-word-tab-text{font-size:12.5px;color:var(--qs-ink);line-height:1.7;margin:0;}
+.qs-empty{text-align:center;padding:60px 20px;color:var(--qs-muted);}
+.qs-empty-compact{padding:36px 20px 8px;}
+.qs-empty-compact .qs-empty-icon{margin-bottom:8px;font-size:34px;}
+.qs-vod-card{display:block;text-decoration:none;background:linear-gradient(155deg,var(--qs-green,#0f2e20),#173d2c);border-radius:18px;padding:26px 28px;margin:24px 0;text-align:center;position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;}
+.qs-vod-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(15,46,32,.25);}
+.qs-vod-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 36px,rgba(230,183,90,.05) 36px 37px);pointer-events:none;}
+.qs-vod-label{color:var(--qs-gold-l);font-size:11.5px;font-weight:800;margin-bottom:14px;position:relative;}
+.qs-vod-text{font-family:"Scheherazade New",serif;font-size:23px;line-height:2;color:#fff;margin:0 0 12px;position:relative;}
+.qs-vod-ref{color:rgba(255,255,255,.6);font-size:11.5px;font-weight:700;position:relative;}
+.qs-tips-title{font-size:13px;font-weight:800;color:var(--qs-muted);text-align:center;margin:32px 0 14px;}
+.qs-tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:8px;}
+.qs-tip-card{background:#fff;border:1px solid var(--qs-border);border-radius:12px;padding:14px 16px;text-align:center;}
+.qs-tip-card b{display:block;font-size:11.5px;color:var(--qs-teal);margin-bottom:6px;}
+.qs-tip-card span{font-family:"Scheherazade New",serif;font-size:16px;color:var(--qs-ink);}
+.qs-surah-browse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;}
+.qs-surah-browse-card{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--qs-border);border-radius:10px;padding:9px 11px;text-decoration:none;transition:border-color .15s ease,transform .15s ease;}
+.qs-surah-browse-card:hover{border-color:var(--qs-teal);transform:translateY(-1px);}
+.qs-surah-browse-card .num{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--qs-teal);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.qs-surah-browse-card .name{font-family:"Scheherazade New",serif;font-size:15px;color:var(--qs-ink);}
+.simple-dark-mode .qs-tip-card,.simple-dark-mode .qs-surah-browse-card{background:#1e1e1e!important;border-color:rgba(224,224,224,.18)!important;}
+.simple-dark-mode .qs-tip-card span,.simple-dark-mode .qs-surah-browse-card .name{color:#e0e0e0!important;}
+.simple-dark-mode .qs-tip-card b{color:#ffcc80!important;}
+.qs-root-hint{max-width:440px;margin:14px auto 0;background:var(--qs-ivory);border:1px solid var(--qs-gold-l);border-radius:12px;padding:14px 18px;font-size:12.5px;line-height:1.85;color:var(--qs-ink);}
+.qs-empty-icon{font-size:44px;margin-bottom:14px;opacity:.4;}
+.qs-pager{all:unset;display:flex!important;justify-content:center!important;gap:9px!important;margin:28px auto 0!important;flex-wrap:wrap!important;align-items:center!important;max-width:760px!important;width:100%!important;box-sizing:border-box!important;}
+.qs-pager a,.qs-pager a:visited,
+html body .qs-pager a,html body .qs-pager a:visited{all:unset;box-sizing:border-box!important;min-width:38px!important;height:38px!important;padding:0 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:10px!important;font-size:12.5px!important;font-weight:800!important;text-decoration:none!important;border:1px solid var(--qs-border)!important;color:var(--qs-teal)!important;background:#fff!important;cursor:pointer!important;transition:all .18s ease!important;box-shadow:0 1px 2px rgba(15,46,32,.05)!important;font-family:Inter,sans-serif!important;}
+html body .qs-pager a:hover:not(.disabled),.qs-pager a:hover:not(.disabled){background:var(--qs-ivory)!important;border-color:var(--qs-teal)!important;transform:translateY(-1px);box-shadow:0 3px 8px rgba(15,46,32,.1)!important;}
+html body .qs-pager a.active,.qs-pager a.active{background:linear-gradient(135deg,var(--qs-teal),#2d8a72)!important;color:#fff!important;border-color:var(--qs-teal)!important;box-shadow:0 3px 10px rgba(29,106,90,.35)!important;}
+.qs-pager a.disabled{opacity:.3!important;pointer-events:none!important;box-shadow:none!important;}
+.qs-pager-nav{font-size:17px!important;font-weight:400!important;}
+.qs-pager-dots{min-width:20px;display:flex!important;align-items:center!important;justify-content:center!important;color:var(--qs-muted)!important;font-weight:700!important;}
+.simple-dark-mode .qs-pager a,.simple-dark-mode .qs-pager a:visited{background:#1e1e1e!important;color:#ffcc80!important;border-color:rgba(224,224,224,.18)!important;box-shadow:0 0 16px rgba(255,204,117,.15)!important;}
+.simple-dark-mode .qs-pager a:hover:not(.disabled){background:#2a2a2a!important;}
+.simple-dark-mode .qs-pager a.active{background:linear-gradient(135deg,#8b4513,#ffcc80)!important;color:#1a1206!important;border-color:#ffcc80!important;}
+@media(max-width:600px){
+  .qs-hero{padding:80px 14px 46px;}
+  .qs-hero h1{font-size:22px;margin-bottom:18px;}
+  .qs-search-input{font-size:16px;padding:9px 2px;}
+  .qs-search-icon{margin:0 6px;width:19px;height:19px;}
+  .qs-search-btn{padding:11px 18px;font-size:12px;}
+  .qs-mode-row{gap:7px;}
+  .qs-mode-link{font-size:11px;padding:6px 12px;}
+  .qs-reciter-row{flex-wrap:wrap;}
+  .qs-result{padding:16px 16px;}
+  .qs-result-text{font-size:20px;line-height:2.05;}
+  .qs-result-text-lang{font-size:14.5px;}
+  .qs-root-stats{flex-wrap:wrap;padding:16px 18px;}
+  .qs-root-stat-num{font-size:22px;}
+  .qs-network-card{padding:16px 12px;}
+  .qs-net-info-word{font-size:19px;}
+  .qs-net-meanings-word{font-size:17px;min-width:56px;}
+  .qs-net-meanings-text{font-size:12px;}
+  .qs-word-info-tag{font-size:12px;}
+  .qs-jump-card{padding:16px 18px;flex-wrap:wrap;}
+  .qs-jump-text{font-size:12px;}
+  .qs-surah-jump-card .qs-jump-text b{font-size:17px;}
+  .qs-similar-badge,.qs-phonetic-badge{font-size:10px;padding:3px 9px;}
+}
+@media(max-width:380px){
+  .qs-hero h1{font-size:19px;}
+  .qs-search-input{font-size:15px;}
+  .qs-result-text{font-size:18px;}
+  .qs-mode-link{font-size:10px;padding:5px 10px;}
+}
+
+/* ================================================================
+   توافق مع نظام أوضاع الموقع (.simple-dark-mode) — القاعدة العامة في
+   main.js تُفرِغ الخلفيات الصلبة وتُلوِّن كل نص بلون فاتح موحَّد، فيما
+   تستثني a/b/strong/span (تبقى بألوانها كما كُتبت) — هذه الطبقة تُعطي
+   كل عنصر مُتأثِّر بديلاً متناغماً بنفس اصطلاح الموقع (خلفية #1e1e1e،
+   لون ذهبي #ffcc80 للتمييز)، بلا مساس بأي جزء آخر من الملف
+   ================================================================ */
+.simple-dark-mode .qs-search-form{background:#1e1e1e!important;box-shadow:0 14px 38px rgba(0,0,0,.5),0 0 0 1px rgba(255,204,117,.12)!important;}
+.simple-dark-mode .qs-search-form:focus-within{box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 0 3px rgba(255,204,117,.4)!important;}
+.simple-dark-mode .qs-search-icon,.simple-dark-mode .qs-search-input{color:#e0e0e0!important;}
+.simple-dark-mode .qs-network-card,
+.simple-dark-mode .qs-cascade-card,
+.simple-dark-mode .qs-result,
+.simple-dark-mode .qs-word-info,
+.simple-dark-mode .qs-root-hint{background:#1e1e1e!important;border-color:rgba(224,224,224,.18)!important;box-shadow:0 0 16px rgba(255,204,117,.15)!important;}
+.simple-dark-mode .qs-result:hover{border-inline-start-color:#ffcc80!important;}
+.simple-dark-mode .qs-net-meanings-btn,
+.simple-dark-mode .qs-word-tab,
+.simple-dark-mode .qs-play-btn{background:#2a2a2a!important;color:#ffcc80!important;border-color:rgba(224,224,224,.18)!important;}
+.simple-dark-mode .qs-net-meanings-btn:hover,
+.simple-dark-mode .qs-word-tab:hover{background:#333!important;}
+.simple-dark-mode .qs-cite-link,
+.simple-dark-mode .qs-cite-sura-link,
+.simple-dark-mode .qs-phonetic-badge{color:#ffcc80!important;}
+.simple-dark-mode .qs-phonetic-badge{background:#2a2a2a!important;border-color:#ffcc80!important;}
+.simple-dark-mode .qs-result-ref{background:#8b4513!important;color:#ffe9c7!important;}
+.simple-dark-mode .qs-result-match{background:rgba(255,204,117,.28)!important;color:#ffe9c7!important;box-shadow:0 0 0 1px rgba(255,204,117,.4)!important;}
+.simple-dark-mode .qs-similar-badge,
+.simple-dark-mode .qs-auto-root-note{background:#2a2a2a!important;color:#ffcc80!important;border-color:#8b4513!important;}
+.simple-dark-mode .qs-mode-link{border-color:rgba(255,204,117,.35)!important;}
+.simple-dark-mode .qs-mode-link:hover{border-color:#ffcc80!important;background:rgba(255,204,117,.1)!important;}
+/* سلسلة الكلمات (نسخة الجوال البديلة عن المجرّة) عناصر HTML عادية
+   بألوان نصّ داكنة مقصودة لبطاقات بيضاء أصلاً — بلا هذا الإصلاح تصبح
+   الكلمات سوداء على خلفية سوداء (غير مرئية تماماً) في الوضع الداكن */
+.simple-dark-mode .qs-cascade-word{color:#e0e0e0!important;}
+.simple-dark-mode .qs-cascade-root-label{color:#a8a8a8!important;}
+.simple-dark-mode .qs-net-meanings-text{color:#e0e0e0!important;}
+.simple-dark-mode .qs-net-meanings-word{color:#ffcc80!important;}
+/* المجرّة الكونية (شجرة الكلمات على الحاسوب) مُصمَّمة داكنة أصلاً بألوانها
+   الخاصة داخل SVG نفسه (لا CSS خارجي) — لا تتأثّر بالقاعدة العامة إطلاقاً،
+   فتبقى بلا أي تغيير في كل الأوضاع، وهذا هو المطلوب بالضبط */
+
+/* ⚠️ الأساس الغائب: خلفية الصفحة نفسها لم تكن تتحوَّل للوضع الداكن إطلاقاً
+   — نفس الفجوة الجذرية المُتكرِّرة في كل الملفات غير المُراجَعة مؤخّراً */
+.simple-dark-mode{background:#141416!important;}
+.simple-dark-mode body{background:#141416!important;color:#e0e0e0!important;}
+
+/* نصّ نتيجة البحث نفسه (عربي وبقية اللغات) — أهمّ نصّ في الصفحة بأكملها،
+   كان بلون الوضع الفاتح الثابت بلا أي معالجة إطلاقاً */
+.simple-dark-mode .qs-result-text,
+.simple-dark-mode .qs-result-text-lang,
+.simple-dark-mode .qs-net-info-word{color:#e0e0e0!important;}
+
+/* تسميات الأقسام والحالات الفارغة (رمادي مكتوم ثابت) */
+.simple-dark-mode .qs-count-line,
+.simple-dark-mode .qs-empty,
+.simple-dark-mode .qs-net-info-empty,
+.simple-dark-mode .qs-net-info-hint,
+.simple-dark-mode .qs-network-title,
+.simple-dark-mode .qs-tips-title,
+.simple-dark-mode .qs-word-tab-empty{color:#a8987a!important;}
+
+/* لوحة معلومات الكلمة (الجذر/المعنى/الوسوم) */
+.simple-dark-mode .qs-word-info-ar,
+.simple-dark-mode .qs-word-info-tag,
+.simple-dark-mode .qs-word-tab-text{color:#e0e0e0!important;}
+.simple-dark-mode .qs-word-info-tag{border-top-color:rgba(224,224,224,.18)!important;}
+.simple-dark-mode .qs-word-info-en{color:#ffcc80!important;}
+</style>
+
+
+<link rel="stylesheet" href="../css/sq-polish.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="سورة قرآن"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="কুরআনে অনুসন্ধান"><meta property="og:description" content="সম্পূর্ণ কুরআনের পাঠ্যে অনুসন্ধান করুন, অথবা প্রতিটি উদ্ভূত শব্দ রূপ খুঁজতে বিশেষায়িত আরবি মূল অনুসন্ধান ব্যবহার করুন।"><meta property="og:url" content="/search-bn.html"><meta property="og:image" content="/img/icon/apple-touch-icon.png"><meta name="twitter:card" content="summary">
+
+</head>
+<body style="text-align:left;"><script>if(localStorage.getItem('theme')=='dark')document.body.className+=' simple-dark-mode'</script>
+
+<header id=header role=banner>
+<div class="container main-menu">
+<div class="row align-items-center justify-content-between d-flex">
+<div id=logo><a href="quran-bn.html" aria-label="الصفحة الرئيسية — القرآن الكريم"><img loading=lazy width="150" height="40" src="../img/logo2.svg" alt="الصفحة الرئيسية — القرآن الكريم" /></a></div>
+<nav id=nav-menu-container>
+<ul class=nav-menu>
+<li><a href="Bengali/index.html">পবিত্র কুরআন</a></li>
+<li><a href="99-Names-of-Allah-bn.html">আল্লাহর ৯৯ নাম</a></li>
+<li><a href="quran-bn.html">পড়ুন পবিত্র কুরআন</a></li>
+<li><a href="quran-mp3-bn.html">পবিত্র কুরআন MP3</a></li>
+<li><a href="quran-pdf-bn.html">পবিত্র কুরআন PDF</a></li>
+<li class=menu-has-children><a href=#>আরও</a><ul>
+<li><a href="hifz-bn.html">মুখস্থ করুন পবিত্র কুরআন</a></li><li><a href="quran-quiz-bn.html">কুইজ পবিত্র কুরআন</a></li><li><a href="verse-of-the-day-bn.html">দিনের আয়াত</a></li><li><a href="mushaf-page-1-bn.html">পবিত্র কুরআন পৃষ্ঠা</a></li><li><a href="search-bn.html">পবিত্র কুরআন Search</a></li><li><a href="mutashabihat-bn.html">পবিত্র কুরআন Mutashabihat</a></li><li><a href="Bengali/index.html">পবিত্র কুরআন</a></li></ul></li>
+<li class=menu-has-children><a href=#>সূরা</a><ul>
+<li><a href="../index.html">পবিত্র কুরআন</a></li><li><a href="surah-1-bn.html">আল-ফাতিহা</a></li><li><a href="surah-2-bn.html">আল-বাকারা</a></li><li><a href="surah-3-bn.html">আল-ইমরান</a></li><li><a href="surah-4-bn.html">আন-নিসা</a></li><li><a href="surah-5-bn.html">আল-মায়িদা</a></li><li><a href="surah-6-bn.html">আল-আনআম</a></li><li><a href="surah-18-bn.html">আল-কাহফ</a></li><li><a href="surah-19-bn.html">মারইয়াম</a></li><li><a href="surah-20-bn.html">ত্ব-হা</a></li><li><a href="surah-36-bn.html">ইয়াসীন</a></li><li><a href="surah-55-bn.html">আর-রহমান</a></li><li><a href="surah-56-bn.html">আল-ওয়াকিয়া</a></li><li><a href="surah-67-bn.html">আল-মুলক</a></li><li><a href="surah-76-bn.html">আল-ইনসান</a></li><li><a href="surah-78-bn.html">আন-নাবা</a></li><li><a href="surah-87-bn.html">আল-আলা</a></li><li><a href="surah-88-bn.html">আল-গাশিয়া</a></li><li><a href="surah-93-bn.html">আদ-দুহা</a></li><li><a href="surah-112-bn.html">আল-ইখলাস</a></li><li><a href="surah-113-bn.html">আল-ফালাক</a></li><li><a href="surah-114-bn.html">আন-নাস</a></li></ul></li>
+<li class=menu-has-children><a href=#>&#127760; bn</a><ul>
+<li><a href="search-ar.html" >العربية</a></li><li><a href="search-en.html" >English</a></li><li><a href="search-id.html" >Bahasa Indonesia</a></li><li><a href="search-tr.html" >Türkçe</a></li><li><a href="search-ru.html" >Русский</a></li><li><a href="search-fa.html" >فارسی</a></li><li><a href="search-fr.html" >Français</a></li><li><a href="search-ur.html" >اردو</a></li><li><a href="search-bn.html" style="font-weight:bold;color:#218756;">বাংলা</a></li><li><a href="search-de.html" >Deutsch</a></li><li><a href="search-es.html" >Español</a></li><li><a href="search-zh.html" >中文</a></li><li><a href="search-hi.html" >हिन्दी</a></li><li><a href="search-pt.html" >Português</a></li><li><a href="search-it.html" >Italiano</a></li><li><a href="search-th.html" >ภาษาไทย</a></li><li><a href="search-pl.html" >Polski</a></li><li><a href="search-nl.html" >Nederlands</a></li><li><a href="search-sq.html" >Shqip</a></li><li><a href="search-sw.html" >Kiswahili</a></li><li><a href="search-uz.html" >O'zbek</a></li><li><a href="search-ta.html" >தமிழ்</a></li><li><a href="search-ms.html" >Melayu</a></li><li><a href="search-bs.html" >Bosanski</a></li><li><a href="search-so.html" >Soomaali</a></li><li><a href="search-az.html" >Azərbaycan</a></li><li><a href="search-ku.html" >کوردی</a></li><li><a href="search-ko.html" >한국어</a></li><li><a href="search-ja.html" >日本語</a></li><li><a href="search-sv.html" >Svenska</a></li><li><a href="search-da.html" >Dansk</a></li><li><a href="search-no.html" >Norsk</a></li><li><a href="search-ps.html" >پښتو</a></li><li><a href="search-ml.html" >മലയാളം</a></li><li><a href="search-si.html" >සිංහල</a></li><li><a href="search-ber.html" >Tamazight</a></li><li><a href="search-ha.html" >Hausa</a></li><li><a href="search-am.html" >አማርኛ</a></li><li><a href="search-bg.html" >Български</a></li><li><a href="search-tg.html" >Тоҷикӣ</a></li><li><a href="search-kk.html" >Қазақша</a></li><li><a href="search-fil.html" >Filipino</a></li><li><a href="search-sd.html" >سنڌي</a></li><li><a href="search-yo.html" >Yorùbá</a></li><li><a href="search-ff.html" >Fulfulde</a></li><li><a href="search-tt.html" >Татарча</a></li><li><a href="search-ug.html" >ئۇيغۇرچە</a></li><li><a href="search-ky.html" >Кыргызча</a></li><li><a href="search-pa.html" >ਪੰਜਾਬੀ</a></li><li><a href="search-jv.html" >Jawa</a></li><li><a href="search-te.html" >తెలుగు</a></li><li><a href="search-my.html" >မြန်မာ</a></li><li><a href="search-gu.html" >ગુજરાતી</a></li><li><a href="search-om.html" >Oromo</a></li><li><a href="search-mr.html" >मराठी</a></li><li><a href="search-vi.html" >Tiếng Việt</a></li><li><a href="search-mg.html" >Malagasy</a></li><li><a href="search-ce.html" >Нохчийн</a></li><li><a href="search-wo.html" >Wolof</a></li><li><a href="search-dv.html" >ދިވެހި</a></li><li><a href="search-kn.html" >ಕನ್ನಡ</a></li><li><a href="search-uk.html" >Українська</a></li><li><a href="search-el.html" >Ελληνικά</a></li><li><a href="search-ka.html" >ქართული</a></li><li><a href="search-km.html" >ខ្មែរ</a></li><li><a href="search-prs.html" >دری</a></li><li><a href="search-aa.html" >Qafar af</a></li><li><a href="search-mrw.html" >Maranao</a></li><li><a href="search-ne.html" >नेपाली</a></li></ul></li>
+</ul>
+</nav>
+</div>
+</div>
+</header>
+
+<div class="qs-hero">
+<div class="qs-hero-crest"><span></span><i></i><span></span></div>
+<h1>কুরআনে অনুসন্ধান</h1>
+<div class="qs-search-box">
+<form class="qs-search-form" action="search-bn.html" method="get">
+<input type="hidden" name="mode" value="text">
+<svg class="qs-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input type="text" name="q" class="qs-search-input" value="" placeholder="আপনার ভাষায় বা উচ্চারণে অনুসন্ধান করুন, যেমন Alhamdu lillaahi..." dir="rtl">
+<button type="submit" class="qs-search-btn">অনুসন্ধান</button>
+</form>
+<div class="qs-mode-row">
+<button type="button" data-mode="text" class="qs-mode-link active">পাঠ্য অনুসন্ধান</button>
+<button type="button" data-mode="exact" class="qs-mode-link">হুবহু শব্দ</button>
+<button type="button" data-mode="root" class="qs-mode-link">মূল অনুসন্ধান<span class="qs-mode-badge">বিশেষজ্ঞদের জন্য</span></button>
+</div>
+<div class="qs-reciter-row">
+<label for="qsReciterSelect" class="qs-reciter-label">🎧 ক্বারী</label>
+<select id="qsReciterSelect" class="qs-reciter-select" onchange="qsChangeReciter(this.value)">
+<option value="alafasy" selected>Mishary Rashid Alafasy</option>
+<option value="husary" >Mahmoud Khalil Al-Husary</option>
+<option value="sudais" >Abdurrahman As-Sudais</option>
+<option value="minshawi" >Mohamed Siddiq Al-Minshawi</option>
+<option value="abdulbasit" >Abdul Basit Abdul Samad</option>
+<option value="hudhaify" >Ali Al-Hudhaify</option>
+<option value="ajamy" >Ahmed ibn Ali al-Ajamy</option>
+<option value="shatri" >Abu Bakr Ash-Shaatree</option>
+<option value="ayyub" >Muhammad Ayyoub</option>
+<option value="basfar" >Abdullah Basfar</option>
+<option value="jhn" >Abdullah Al-Juhani</option>
+<option value="muaiqly" >Maher Al Muaiqly</option>
+</select>
+</div>
+</div>
+</div>
+<section class="post-content-area single-post-area" style="direction: ltr;">
+<div class=container>
+<div class=row>
+<div class="col-lg-8 posts-list">
+<div class="single-post row">
+<div class=col-lg-12>
+<div class=feature-img>
+<div class="qs-section">
+
+<div id="qsNetworkContainer">
+</div>
+
+<div id="qsResultsContainer">
+
+    <div class="qs-empty qs-empty-compact">
+  <div class="qs-empty-icon">📖</div>
+  <p>একটি শব্দ বা বাক্যাংশ লিখুন, অথবা 2:255-এর মতো সরাসরি আয়াত রেফারেন্স।</p>
+  </div>
+
+    <a href="Surah-3-ayah-146-lang-bn.html" class="qs-vod-card" target="_blank">
+  <div class="qs-vod-label">✨ Verse of the Day</div>
+  <p class="qs-vod-text" dir="rtl">وَكَأَيِّن مِّن نَّبِيٍّ قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ فَمَا وَهَنُوا لِمَا أَصَابَهُمْ فِي سَبِيلِ اللَّهِ وَمَا ضَعُفُوا وَمَا اسْتَكَانُوا ۗ وَاللَّهُ يُحِبُّ الصَّابِرِينَ</p>
+  <div class="qs-vod-ref">আল-ইমরান — 146</div>
+  </a>
+  
+    <div class="qs-tips-title">Try one of the three search styles</div>
+  <div class="qs-tips-grid">
+  <div class="qs-tip-card"><b>Text search</b><span>"the Merciful"</span></div>
+  <div class="qs-tip-card"><b>Exact word</b><span>"light" (whole word)</span></div>
+  <div class="qs-tip-card"><b>Jump to a verse</b><span>2:255</span></div>
+  </div>
+
+  <div class="qs-tips-title">Or browse the surahs directly</div>
+  <div class="qs-surah-browse-grid">
+    <a href="surah-1-bn.html" class="qs-surah-browse-card"><span class="num">1</span><span class="name">আল-ফাতিহা</span></a>
+    <a href="surah-2-bn.html" class="qs-surah-browse-card"><span class="num">2</span><span class="name">আল-বাকারা</span></a>
+    <a href="surah-3-bn.html" class="qs-surah-browse-card"><span class="num">3</span><span class="name">আল-ইমরান</span></a>
+    <a href="surah-4-bn.html" class="qs-surah-browse-card"><span class="num">4</span><span class="name">আন-নিসা</span></a>
+    <a href="surah-5-bn.html" class="qs-surah-browse-card"><span class="num">5</span><span class="name">আল-মায়িদা</span></a>
+    <a href="surah-6-bn.html" class="qs-surah-browse-card"><span class="num">6</span><span class="name">আল-আনআম</span></a>
+    <a href="surah-7-bn.html" class="qs-surah-browse-card"><span class="num">7</span><span class="name">আল-আরাফ</span></a>
+    <a href="surah-8-bn.html" class="qs-surah-browse-card"><span class="num">8</span><span class="name">আল-আনফাল</span></a>
+    <a href="surah-9-bn.html" class="qs-surah-browse-card"><span class="num">9</span><span class="name">আত-তওবা</span></a>
+    <a href="surah-10-bn.html" class="qs-surah-browse-card"><span class="num">10</span><span class="name">ইউনুস</span></a>
+    <a href="surah-11-bn.html" class="qs-surah-browse-card"><span class="num">11</span><span class="name">হুদ</span></a>
+    <a href="surah-12-bn.html" class="qs-surah-browse-card"><span class="num">12</span><span class="name">ইউসুফ</span></a>
+    <a href="surah-13-bn.html" class="qs-surah-browse-card"><span class="num">13</span><span class="name">আর-রাদ</span></a>
+    <a href="surah-14-bn.html" class="qs-surah-browse-card"><span class="num">14</span><span class="name">ইব্রাহীম</span></a>
+    <a href="surah-15-bn.html" class="qs-surah-browse-card"><span class="num">15</span><span class="name">আল-হিজর</span></a>
+    <a href="surah-16-bn.html" class="qs-surah-browse-card"><span class="num">16</span><span class="name">আন-নাহল</span></a>
+    <a href="surah-17-bn.html" class="qs-surah-browse-card"><span class="num">17</span><span class="name">আল-ইসরা</span></a>
+    <a href="surah-18-bn.html" class="qs-surah-browse-card"><span class="num">18</span><span class="name">আল-কাহফ</span></a>
+    <a href="surah-19-bn.html" class="qs-surah-browse-card"><span class="num">19</span><span class="name">মারইয়াম</span></a>
+    <a href="surah-20-bn.html" class="qs-surah-browse-card"><span class="num">20</span><span class="name">ত্ব-হা</span></a>
+    <a href="surah-21-bn.html" class="qs-surah-browse-card"><span class="num">21</span><span class="name">আল-আম্বিয়া</span></a>
+    <a href="surah-22-bn.html" class="qs-surah-browse-card"><span class="num">22</span><span class="name">আল-হাজ্জ</span></a>
+    <a href="surah-23-bn.html" class="qs-surah-browse-card"><span class="num">23</span><span class="name">আল-মুমিনুন</span></a>
+    <a href="surah-24-bn.html" class="qs-surah-browse-card"><span class="num">24</span><span class="name">আন-নূর</span></a>
+    <a href="surah-25-bn.html" class="qs-surah-browse-card"><span class="num">25</span><span class="name">আল-ফুরকান</span></a>
+    <a href="surah-26-bn.html" class="qs-surah-browse-card"><span class="num">26</span><span class="name">আশ-শুআরা</span></a>
+    <a href="surah-27-bn.html" class="qs-surah-browse-card"><span class="num">27</span><span class="name">আন-নামল</span></a>
+    <a href="surah-28-bn.html" class="qs-surah-browse-card"><span class="num">28</span><span class="name">আল-কাসাস</span></a>
+    <a href="surah-29-bn.html" class="qs-surah-browse-card"><span class="num">29</span><span class="name">আল-আঙ্কাবুত</span></a>
+    <a href="surah-30-bn.html" class="qs-surah-browse-card"><span class="num">30</span><span class="name">আর-রুম</span></a>
+    <a href="surah-31-bn.html" class="qs-surah-browse-card"><span class="num">31</span><span class="name">লুকমান</span></a>
+    <a href="surah-32-bn.html" class="qs-surah-browse-card"><span class="num">32</span><span class="name">আস-সাজদাহ</span></a>
+    <a href="surah-33-bn.html" class="qs-surah-browse-card"><span class="num">33</span><span class="name">আল-আহযাব</span></a>
+    <a href="surah-34-bn.html" class="qs-surah-browse-card"><span class="num">34</span><span class="name">সাবা</span></a>
+    <a href="surah-35-bn.html" class="qs-surah-browse-card"><span class="num">35</span><span class="name">ফাতির</span></a>
+    <a href="surah-36-bn.html" class="qs-surah-browse-card"><span class="num">36</span><span class="name">ইয়াসীন</span></a>
+    <a href="surah-37-bn.html" class="qs-surah-browse-card"><span class="num">37</span><span class="name">আস-সাফফাত</span></a>
+    <a href="surah-38-bn.html" class="qs-surah-browse-card"><span class="num">38</span><span class="name">সাদ</span></a>
+    <a href="surah-39-bn.html" class="qs-surah-browse-card"><span class="num">39</span><span class="name">আজ-জুমার</span></a>
+    <a href="surah-40-bn.html" class="qs-surah-browse-card"><span class="num">40</span><span class="name">গাফির</span></a>
+    <a href="surah-41-bn.html" class="qs-surah-browse-card"><span class="num">41</span><span class="name">ফুসসিলাত</span></a>
+    <a href="surah-42-bn.html" class="qs-surah-browse-card"><span class="num">42</span><span class="name">আশ-শুরা</span></a>
+    <a href="surah-43-bn.html" class="qs-surah-browse-card"><span class="num">43</span><span class="name">আজ-জুখরুফ</span></a>
+    <a href="surah-44-bn.html" class="qs-surah-browse-card"><span class="num">44</span><span class="name">আদ-দুখান</span></a>
+    <a href="surah-45-bn.html" class="qs-surah-browse-card"><span class="num">45</span><span class="name">আল-জাসিয়াহ</span></a>
+    <a href="surah-46-bn.html" class="qs-surah-browse-card"><span class="num">46</span><span class="name">আল-আহকাফ</span></a>
+    <a href="surah-47-bn.html" class="qs-surah-browse-card"><span class="num">47</span><span class="name">মুহাম্মদ</span></a>
+    <a href="surah-48-bn.html" class="qs-surah-browse-card"><span class="num">48</span><span class="name">আল-ফাতহ</span></a>
+    <a href="surah-49-bn.html" class="qs-surah-browse-card"><span class="num">49</span><span class="name">আল-হুজুরাত</span></a>
+    <a href="surah-50-bn.html" class="qs-surah-browse-card"><span class="num">50</span><span class="name">ক্বাফ</span></a>
+    <a href="surah-51-bn.html" class="qs-surah-browse-card"><span class="num">51</span><span class="name">আজ-জারিয়াত</span></a>
+    <a href="surah-52-bn.html" class="qs-surah-browse-card"><span class="num">52</span><span class="name">আত-তুর</span></a>
+    <a href="surah-53-bn.html" class="qs-surah-browse-card"><span class="num">53</span><span class="name">আন-নাজম</span></a>
+    <a href="surah-54-bn.html" class="qs-surah-browse-card"><span class="num">54</span><span class="name">আল-ক্বামার</span></a>
+    <a href="surah-55-bn.html" class="qs-surah-browse-card"><span class="num">55</span><span class="name">আর-রহমান</span></a>
+    <a href="surah-56-bn.html" class="qs-surah-browse-card"><span class="num">56</span><span class="name">আল-ওয়াকিয়া</span></a>
+    <a href="surah-57-bn.html" class="qs-surah-browse-card"><span class="num">57</span><span class="name">আল-হাদিদ</span></a>
+    <a href="surah-58-bn.html" class="qs-surah-browse-card"><span class="num">58</span><span class="name">আল-মুজাদালা</span></a>
+    <a href="surah-59-bn.html" class="qs-surah-browse-card"><span class="num">59</span><span class="name">আল-হাশর</span></a>
+    <a href="surah-60-bn.html" class="qs-surah-browse-card"><span class="num">60</span><span class="name">আল-মুমতাহিনা</span></a>
+    <a href="surah-61-bn.html" class="qs-surah-browse-card"><span class="num">61</span><span class="name">আস-সাফফ</span></a>
+    <a href="surah-62-bn.html" class="qs-surah-browse-card"><span class="num">62</span><span class="name">আল-জুমুআ</span></a>
+    <a href="surah-63-bn.html" class="qs-surah-browse-card"><span class="num">63</span><span class="name">আল-মুনাফিকুন</span></a>
+    <a href="surah-64-bn.html" class="qs-surah-browse-card"><span class="num">64</span><span class="name">আত-তাগাবুন</span></a>
+    <a href="surah-65-bn.html" class="qs-surah-browse-card"><span class="num">65</span><span class="name">আত-তালাক</span></a>
+    <a href="surah-66-bn.html" class="qs-surah-browse-card"><span class="num">66</span><span class="name">আত-তাহরীম</span></a>
+    <a href="surah-67-bn.html" class="qs-surah-browse-card"><span class="num">67</span><span class="name">আল-মুলক</span></a>
+    <a href="surah-68-bn.html" class="qs-surah-browse-card"><span class="num">68</span><span class="name">আল-কালাম</span></a>
+    <a href="surah-69-bn.html" class="qs-surah-browse-card"><span class="num">69</span><span class="name">আল-হাক্কা</span></a>
+    <a href="surah-70-bn.html" class="qs-surah-browse-card"><span class="num">70</span><span class="name">আল-মাআরিজ</span></a>
+    <a href="surah-71-bn.html" class="qs-surah-browse-card"><span class="num">71</span><span class="name">নূহ</span></a>
+    <a href="surah-72-bn.html" class="qs-surah-browse-card"><span class="num">72</span><span class="name">আল-জ্বিন</span></a>
+    <a href="surah-73-bn.html" class="qs-surah-browse-card"><span class="num">73</span><span class="name">আল-মুজ্জাম্মিল</span></a>
+    <a href="surah-74-bn.html" class="qs-surah-browse-card"><span class="num">74</span><span class="name">আল-মুদ্দাসসির</span></a>
+    <a href="surah-75-bn.html" class="qs-surah-browse-card"><span class="num">75</span><span class="name">আল-কিয়ামা</span></a>
+    <a href="surah-76-bn.html" class="qs-surah-browse-card"><span class="num">76</span><span class="name">আল-ইনসান</span></a>
+    <a href="surah-77-bn.html" class="qs-surah-browse-card"><span class="num">77</span><span class="name">আল-মুরসালাত</span></a>
+    <a href="surah-78-bn.html" class="qs-surah-browse-card"><span class="num">78</span><span class="name">আন-নাবা</span></a>
+    <a href="surah-79-bn.html" class="qs-surah-browse-card"><span class="num">79</span><span class="name">আন-নাযিয়াত</span></a>
+    <a href="surah-80-bn.html" class="qs-surah-browse-card"><span class="num">80</span><span class="name">আবাসা</span></a>
+    <a href="surah-81-bn.html" class="qs-surah-browse-card"><span class="num">81</span><span class="name">আত-তাকবীর</span></a>
+    <a href="surah-82-bn.html" class="qs-surah-browse-card"><span class="num">82</span><span class="name">আল-ইনফিতার</span></a>
+    <a href="surah-83-bn.html" class="qs-surah-browse-card"><span class="num">83</span><span class="name">আল-মুতাফফিফিন</span></a>
+    <a href="surah-84-bn.html" class="qs-surah-browse-card"><span class="num">84</span><span class="name">আল-ইনশিকাক</span></a>
+    <a href="surah-85-bn.html" class="qs-surah-browse-card"><span class="num">85</span><span class="name">আল-বুরুজ</span></a>
+    <a href="surah-86-bn.html" class="qs-surah-browse-card"><span class="num">86</span><span class="name">আত-তারিক</span></a>
+    <a href="surah-87-bn.html" class="qs-surah-browse-card"><span class="num">87</span><span class="name">আল-আলা</span></a>
+    <a href="surah-88-bn.html" class="qs-surah-browse-card"><span class="num">88</span><span class="name">আল-গাশিয়া</span></a>
+    <a href="surah-89-bn.html" class="qs-surah-browse-card"><span class="num">89</span><span class="name">আল-ফাজর</span></a>
+    <a href="surah-90-bn.html" class="qs-surah-browse-card"><span class="num">90</span><span class="name">আল-বালাদ</span></a>
+    <a href="surah-91-bn.html" class="qs-surah-browse-card"><span class="num">91</span><span class="name">আশ-শামস</span></a>
+    <a href="surah-92-bn.html" class="qs-surah-browse-card"><span class="num">92</span><span class="name">আল-লাইল</span></a>
+    <a href="surah-93-bn.html" class="qs-surah-browse-card"><span class="num">93</span><span class="name">আদ-দুহা</span></a>
+    <a href="surah-94-bn.html" class="qs-surah-browse-card"><span class="num">94</span><span class="name">আশ-শারহ</span></a>
+    <a href="surah-95-bn.html" class="qs-surah-browse-card"><span class="num">95</span><span class="name">আত-তিন</span></a>
+    <a href="surah-96-bn.html" class="qs-surah-browse-card"><span class="num">96</span><span class="name">আল-আলাক</span></a>
+    <a href="surah-97-bn.html" class="qs-surah-browse-card"><span class="num">97</span><span class="name">আল-কাদর</span></a>
+    <a href="surah-98-bn.html" class="qs-surah-browse-card"><span class="num">98</span><span class="name">আল-বাইয়্যিনাহ</span></a>
+    <a href="surah-99-bn.html" class="qs-surah-browse-card"><span class="num">99</span><span class="name">আজ-জালযালা</span></a>
+    <a href="surah-100-bn.html" class="qs-surah-browse-card"><span class="num">100</span><span class="name">আল-আদিয়াত</span></a>
+    <a href="surah-101-bn.html" class="qs-surah-browse-card"><span class="num">101</span><span class="name">আল-কারিয়াহ</span></a>
+    <a href="surah-102-bn.html" class="qs-surah-browse-card"><span class="num">102</span><span class="name">আত-তাকাসুর</span></a>
+    <a href="surah-103-bn.html" class="qs-surah-browse-card"><span class="num">103</span><span class="name">আল-আসর</span></a>
+    <a href="surah-104-bn.html" class="qs-surah-browse-card"><span class="num">104</span><span class="name">আল-হুমাজা</span></a>
+    <a href="surah-105-bn.html" class="qs-surah-browse-card"><span class="num">105</span><span class="name">আল-ফিল</span></a>
+    <a href="surah-106-bn.html" class="qs-surah-browse-card"><span class="num">106</span><span class="name">কুরাইশ</span></a>
+    <a href="surah-107-bn.html" class="qs-surah-browse-card"><span class="num">107</span><span class="name">আল-মাউন</span></a>
+    <a href="surah-108-bn.html" class="qs-surah-browse-card"><span class="num">108</span><span class="name">আল-কাওসার</span></a>
+    <a href="surah-109-bn.html" class="qs-surah-browse-card"><span class="num">109</span><span class="name">আল-কাফিরুন</span></a>
+    <a href="surah-110-bn.html" class="qs-surah-browse-card"><span class="num">110</span><span class="name">আন-নাসর</span></a>
+    <a href="surah-111-bn.html" class="qs-surah-browse-card"><span class="num">111</span><span class="name">আল-মাসাদ</span></a>
+    <a href="surah-112-bn.html" class="qs-surah-browse-card"><span class="num">112</span><span class="name">আল-ইখলাস</span></a>
+    <a href="surah-113-bn.html" class="qs-surah-browse-card"><span class="num">113</span><span class="name">আল-ফালাক</span></a>
+    <a href="surah-114-bn.html" class="qs-surah-browse-card"><span class="num">114</span><span class="name">আন-নাস</span></a>
+    </div>
+  
+  
+
+</div>
+
+</div>
+
+<br />
+<center>
+<a href="quran-bn.html"><p class="p4l">পবিত্র কুরআন</p></a>
+<br />
+Wednesday, December  2, 2026 <br />
+<p class="p5">আপনার নেক দোয়ায় আমাদের ভুলে যাবেন না</p>
+</center>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4 sidebar-widgets">
+<div class="widget-wrap">
+<div class="single-sidebar-widget search-widget">
+<form class="search-form" action="quran-search/search.html">
+<input placeholder="কুরআনে অনুসন্ধান করুন" type="text" id="search_box" name="search_word" class='search_box' value="">
+<button type="submit" title="কুরআনে অনুসন্ধান করুন"><span class="lnr lnr-magnifier"></span></button>
+</form>
+</div>
+<div class="single-sidebar-widget user-info-widget">
+<img loading="lazy" src="../img/blog/quran.png" alt="পবিত্র কুরআন">
+<a href="quran-bn.html"><p class="p4l">পবিত্র কুরআন</p></a>
+<p>পবিত্র মুসহাফ</p>
+</div>
+<div class="single-sidebar-widget popular-post-widget">
+<p class="popular-title p4">বিশিষ্ট ক্বারীগণ</p>
+<div class="popular-post-list">
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-al-ghamdi-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/14567fa0c053c4f29d6b0e606f232424.jpg" alt="সাদ আল-গামদি" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-al-ghamdi-bn.html"><p class="p6">সাদ আল-গামদি পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-abdulbasitm-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/c2c5579d6becfccbb4e98f6bcf008127.jpg" alt="আব্দুল বাসিত" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-abdulbasitm-bn.html"><p class="p6">আব্দুল বাসিত পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-alafasi-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/93088be16e324b36b2d98a12748366a6.jpg" alt="মিশারী রশিদ আল-আফাসি" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-alafasi-bn.html"><p class="p6">মিশারী রশিদ আল-আফাসি পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-al-hussary-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/ed51283cc159958f430a484d87606738.jpg" alt="মাহমুদ খলিল আল-হুসারি" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-al-hussary-bn.html"><p class="p6">মাহমুদ খলিল আল-হুসারি পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-al-minshawi-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/be0abd0f3297bf93ad7eda235c625155.jpg" alt="মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-al-minshawi-bn.html"><p class="p6">মুহাম্মদ সিদ্দিক আল-মিনশাওয়ি পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-alsudaes-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/839fa1a43d6988809d0796f619eba1c8.jpg" alt="আব্দুর রহমান আস-সুদাইস" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-alsudaes-bn.html"><p class="p6">আব্দুর রহমান আস-সুদাইস পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-al-shuraim-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/4175004b89851b4d92d9ba543deba383.jpg" alt="সাউদ আশ-শুরাইম" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-al-shuraim-bn.html"><p class="p6">সাউদ আশ-শুরাইম পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="reciter-maher-bn.html"><img loading="lazy" class="img-fluid" src="../img/external/265d3b30f8d48c7acfc92d27d31c72ee.jpg" alt="মাহির আল-মুআইকিলি" referrerpolicy="no-referrer"></a>
+</div>
+<div class="details">
+<a href="reciter-maher-bn.html"><p class="p6">মাহির আল-মুআইকিলি পবিত্র কুরআন mp3</p></a>
+<p>সম্পূর্ণ তিলাওয়াত — حفص عن عاصم</p>
+</div>
+</div>
+</div>
+</div>
+<div class="single-sidebar-widget post-category-widget">
+<p class="category-title p4">আপনার জন্য নির্বাচিত</p>
+<ul class="cat-list">
+<li><a href="mushaf-page-1-bn.html">পড়ুন পবিত্র কুরআন</a></li><li><a href="hifz-bn.html">মুখস্থ করুন পবিত্র কুরআন</a></li><li><a href="quran-pdf-bn.html">পবিত্র কুরআন pdf</a></li><li><a href="quran-mp3-bn.html">পবিত্র কুরআন mp3</a></li><li><a href="verse-of-the-day-bn.html">দিনের আয়াত</a></li><li><a href="quran-quiz-bn.html">কুইজ পবিত্র কুরআন</a></li><li><a href="surah-1-bn.html">আল-ফাতিহা</a></li><li><a href="reciter-al-ghamdi-bn.html">সাদ আল-গামদি পবিত্র কুরআন mp3</a></li></ul>
+</div>
+<div class="single-sidebar-widget tag-cloud-widget">
+<p class="tagcloud-title p4">পড়ার জন্য সূরাসমূহ</p>
+<ul>
+<li><a href="surah-1-bn.html">আল-ফাতিহা</a></li>
+<li><a href="surah-2-bn.html">আল-বাকারা</a></li>
+<li><a href="surah-3-bn.html">আল-ইমরান</a></li>
+<li><a href="surah-4-bn.html">আন-নিসা</a></li>
+<li><a href="surah-12-bn.html">ইউসুফ</a></li>
+<li><a href="surah-18-bn.html">আল-কাহফ</a></li>
+<li><a href="surah-19-bn.html">মারইয়াম</a></li>
+<li><a href="surah-20-bn.html">ত্ব-হা</a></li>
+<li><a href="surah-36-bn.html">ইয়াসীন</a></li>
+<li><a href="surah-44-bn.html">আদ-দুখান</a></li>
+<li><a href="surah-48-bn.html">আল-ফাতহ</a></li>
+<li><a href="surah-49-bn.html">আল-হুজুরাত</a></li>
+<li><a href="surah-55-bn.html">আর-রহমান</a></li>
+<li><a href="surah-56-bn.html">আল-ওয়াকিয়া</a></li>
+<li><a href="surah-57-bn.html">আল-হাদিদ</a></li>
+<li><a href="surah-67-bn.html">আল-মুলক</a></li>
+<li><a href="surah-78-bn.html">আন-নাবা</a></li>
+<li><a href="surah-89-bn.html">আল-ফাজর</a></li>
+<li><a href="surah-93-bn.html">আদ-দুহা</a></li>
+<li><a href="surah-97-bn.html">আল-কাদর</a></li>
+<li><a href="surah-109-bn.html">আল-কাফিরুন</a></li>
+<li><a href="surah-112-bn.html">আল-ইখলাস</a></li>
+<li><a href="surah-113-bn.html">আল-ফালাক</a></li>
+<li><a href="surah-114-bn.html">আন-নাস</a></li>
+<li><a href="surah-32-bn.html">আস-সাজদাহ</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="cta-one-area relative section-gap">
+<div class="container">
+<div class="overlay overlay-bg"></div>
+<div class="row justify-content-center">
+<div class="wrap">
+<b style="color:#fff!important;font-size:36px;font-weight:bold;position:relative">সকল প্রশংসা আল্লাহর জন্য ﷻ</b>
+<p>
+সূরাকুরআন ওয়েবসাইট প্রতিষ্ঠিত হয়েছে পবিত্র কিতাব ও পবিত্র সুন্নাহর সেবা, আল্লাহর দিকে দাওয়াত এবং কুরআন-সুন্নাহর মানহাজে দ্বীনি ইলম সহজলভ্য করার একটি বিনম্র প্রচেষ্টা হিসেবে। আমরা আল্লাহর প্রশংসা করি ও তাঁর অনুগ্রহের জন্য কৃতজ্ঞতা জ্ঞাপন করি, এবং তাঁর কাছে প্রার্থনা করি যেন তিনি আমাদের কাজ কবুল করেন এবং তা একমাত্র তাঁর সন্তুষ্টির জন্য নিষ্ঠাপূর্ণ করেন।<BR>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer-area section-gap">
+<div class="container">
+<div class="row">
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">গুরুত্বপূর্ণ পৃষ্ঠা</p>
+<ul>
+<li><a href="privacy.html">গোপনীয়তা নীতি</a></li>
+<li><a href="terms.html">ব্যবহারের শর্তাবলী</a></li>
+<li><a href="about.html">আমাদের সম্পর্কে</a></li>
+<li><a href="contact.html">যোগাযোগ করুন</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">সাইটের বিভাগ</p>
+<ul>
+<li><a href="mushaf-page-1-bn.html">পড়ুন পবিত্র কুরআন</a></li>
+<li><a href="hifz-bn.html">মুখস্থ করুন পবিত্র কুরআন</a></li>
+<li><a href="quran-pdf-bn.html">পবিত্র কুরআন pdf</a></li>
+<li><a href="quran-mp3-bn.html">পবিত্র কুরআন mp3</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">কুরআন সূচি</p>
+<ul>
+<li><a href="fahras.html">সূরা সূচি</a></li>
+<li><a href="quran-search/chapter.html">পারা সূচি</a></li>
+<li><a href="Ahzab-alquran.html">হিজব সূচি</a></li>
+<li><a href="pages.html">পৃষ্ঠা সূচি</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">আগ্রহের লিংক</p>
+<ul>
+<li><a href="Radio-Quran-Cairo.html">কুরআন রেডিও</a></li>
+<li><a href="Hadiths.html">নববী হাদিস</a></li>
+<li><a href="Tajweed/index.html">তাজবীদের নিয়ম</a></li>
+<li><a href="irabu-alquran.html">কুরআনের ব্যাকরণ বিশ্লেষণ</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-4 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">আমাদের সম্পর্কে</p>
+<p>সূরাকুরআন একটি ইসলামিক ওয়েবসাইট যা কিতাব ও সুন্নাহর মানহাজের উপর প্রতিষ্ঠিত, উসমানী রসমে একাধিক রেওয়ায়াতসহ কুরআন উপস্থাপন করে, বহু তাফসীর ও অর্থানুবাদসহ, পাশাপাশি বিশ্ব ইসলামী জগতের সবচেয়ে বিখ্যাত ক্বারীদের কণ্ঠে শোনা ও ডাউনলোড করার সুবিধাসহ।</p>
+</div>
+</div>
+</div>
+<div class="footer-bottom row align-items-center justify-content-between">
+<p class="footer-text m-0 col-lg-6 col-md-12">
+সকল অধিকার প্রতিটি মুসলিমের জন্য সংরক্ষিত &copy;2016 - 2026 <a href="" target="_blank">পবিত্র কুরআন</a></p>
+</div>
+</div>
+</footer>
+<link rel="stylesheet" href="../css/linearicons.css">
+<link rel="stylesheet" href="../css/font-awesome.min.css">
+<link rel="stylesheet" href="../page/fonts.css" type="text/css" charset="utf-8" />
+
+<script src="../js/vendor/jquery-3.7.1.min.js"></script>
+<script src="../js/superfish.min.js"></script>
+
+
+<script src="../js/main.js"></script><script src="../service-worker.js"></script>
+<link rel="stylesheet" href="templates/lite1/css/c-css.html" type="text/css" media="screen" />
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$("#reciter_ayates").change(function(){src="../$(this).val();var" a=$("#player");$("#mp3ppl").attr("src",src);a[0].pause();a[0].load();a[0].play()})});/*]]>*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){if(!$.fn.mediaelementplayer)return;$("audio").mediaelementplayer({features:["playpause","progress","current","duration","volume"],audioVolume:"horizontal",audioWidth:400,audioHeight:45});$("#reciter_ayates").on("change",function(a){player.pause();player.setSrc($(this).val());player.play();src="$(this).val()})});/*]].html">*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$(".sura_sel").change(function(){var b=$(this).val();var a="id="+b;$.ajax({type:"POST",url:"ajax_aya.php",data:a,cache:false,success:function(c){$(".aya_sel").html(c)}})})});/*]]>*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$("legend").click(function(){$(this).children("b").toggleClass("collapsed");$(this).nextAll("div.content").slideToggle(500)});$("fieldset.topleft1 legend").children("b").addClass("collapsed");$("fieldset.topleft1 legend").nextAll("div.content").hide();$("fieldset.topleft2 legend").children("b").addClass("collapsed");$("fieldset.topleft2 legend").nextAll("div.content").hide()});/*]]>*/</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63c8ed66bbebc21',t:'MTc5NjIzNzg1Mw=='};var l=window.parent.location,o;try{o=new url("../l.origin").origin}catch(e){try{o=new url("../new URL(l.href").origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63c8ed66bbebc21',a=document.createElement('script');a.src="o.html" url("../u,o").href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+<script>
+var QS_NETWORK = null;
+var QS_SEARCH_BASE = "/search-bn.html";
+var QS_MODE_INIT = "text";
+var QS_Q_INIT = "";
+var QS_AJAX_BASE = "/search.php?lang=bn";
+var QS_IS_AR = false;
+
+// شبكة التصريفات: جذر في المركز، صيغ مشتقّة حوله بترتيب دائري، بحجم
+// دائرة يعكس عدد ورود كل صيغة — بلا أي مكتبة خارجية، SVG خالص
+// (الشجرة أصبحت عنصراً بصرياً بحتاً بلا أي رابط تنقّل إطلاقاً)
+
+// ترميز رابط بحث موحَّد: يستخدم + للفراغ (كما في روابط PHP)، لا %20
+// (المُنتَج الافتراضي لـ encodeURIComponent) — لاتساق الروابط في كل الموقع
+function qsUrlEncode(s) {
+  return encodeURIComponent(s).replace(/%20/g, '+');
+}
+
+// تدرّج لوني من ذهبي فاتح جداً (نادر الورود) إلى كهرماني عميق غنيّ
+// (كثير الورود) — يُحسَب لونه بالاستيفاء الخطّي بين طرفَي التدرّج
+// شرائح لونية منفصلة حسب فئة العدد (لا تدرّج مستمر) — كل فئة تكرار لها
+// لون مميَّز خاص بها تماماً، فيسهل التمييز البصري السريع بين الفئات
+var QS_COLOR_TIERS = [
+  { max: 2,        color: '#8ec9e0' }, // أزرق جليدي: نادرة جداً — كوكب بعيد متجمّد
+  { max: 5,        color: '#e0674f' }, // أحمر مرجاني: قليلة — كوكب ناري
+  { max: 10,       color: '#e8983a' }, // برتقالي دافئ: متوسطة — عملاق غازي
+  { max: 25,       color: '#2ea86e' }, // أخضر زُمردي: شائعة — عالم حيوي نابض
+  { max: Infinity, color: '#f0c14b' }, // ذهبي مُضيء: شائعة جداً — أقرب الكواكب وأسطعها
+];
+function qsFreqColor(count) {
+  for (var i = 0; i < QS_COLOR_TIERS.length; i++) {
+    if (count <= QS_COLOR_TIERS[i].max) return QS_COLOR_TIERS[i].color;
+  }
+  return QS_COLOR_TIERS[QS_COLOR_TIERS.length - 1].color;
+}
+
+function qsRenderNetwork() {
+  if (!QS_NETWORK || !QS_NETWORK.forms || QS_NETWORK.forms.length < 2) return;
+  var wrap = document.getElementById('qsNetworkSvgWrap');
+  if (!wrap) return;
+
+  var forms = QS_NETWORK.forms.slice().sort(function (a, b) { return b.count - a.count; });
+  var n = forms.length;
+  var W = 640, H = 480;
+  var cx = W / 2, cy = H / 2;
+  var maxDist = Math.min(W, H) / 2 - 34;
+  var minDist = 96;
+  var maxCount = Math.max.apply(null, forms.map(function (f) { return f.count; }));
+  var minCount = Math.min.apply(null, forms.map(function (f) { return f.count; }));
+  var countSpan = Math.max(1, maxCount - minCount);
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var seed = 17;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  var starsHtml = '';
+  for (var s = 0; s < 46; s++) {
+    var twinkleDelay = (rnd() * 4).toFixed(2), twinkleDur = (2.5 + rnd() * 3).toFixed(1);
+    starsHtml += '<circle class="qs-star-twinkle" cx="' + (rnd() * W).toFixed(1) + '" cy="' + (rnd() * H).toFixed(1) + '" r="' + (0.5 + rnd()).toFixed(1) + '" fill="#fff" opacity="' + (0.12 + rnd() * 0.35).toFixed(2) + '" style="animation-delay:' + twinkleDelay + 's;animation-duration:' + twinkleDur + 's"/>';
+  }
+
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;margin:0 auto;overflow:visible;border-radius:18px;">';
+  svg += '<defs>'
+    + '<radialGradient id="qsCosmosBg" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#173d2c"/><stop offset="100%" stop-color="#0b2318"/></radialGradient>'
+    + '<radialGradient id="qsSunGradient" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e6b75a"/><stop offset="100%" stop-color="#c8973a"/></radialGradient>'
+    + '<filter id="qsNodeShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity="0.4"/></filter>'
+    + '<filter id="qsRootGlow" x="-100%" y="-100%" width="300%" height="300%"><feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#e6b75a" flood-opacity="0.55"/></filter>'
+    + '<filter id="qsVeinGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    + '</defs>';
+  svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="18" fill="url(#qsCosmosBg)"/>' + starsHtml;
+
+  // "جذور الضوء" — توزيع دوّار ذهبي (كبذور عبّاد الشمس، Phyllotaxis):
+  // جميل ومتناسق طبيعياً بلا تكدّس مهما كان حجم العقد، بلا ربط قسري بين
+  // الحجم والمسافة — الأولوية لظهور كل الكلمات بمنظر متّزن، لا أكثر
+  var maxNodeR = 12 + 13; // أكبر عقدة ممكنة (نسبة=1)، لضمان مسافة أدنى تكفيها دائماً مهما كبرت
+  var minDistSafe = 30 + maxNodeR + 26; // نصف قطر الجذر + أكبر عقدة + فسحة مريحة
+  var goldenAngle = 137.508 * Math.PI / 180;
+  var systemsHtml = '';
+  forms.forEach(function (f, i) {
+    var ratio = (f.count - minCount) / countSpan; // يُستخدَم لحجم/لون العقدة فقط، لا للمسافة إطلاقاً
+    var idx = i + 1;
+    var dist = minDistSafe + Math.sqrt(idx / n) * (maxDist - minDistSafe);
+    var angle = idx * goldenAngle;
+    var ex = cx + dist * Math.cos(angle), ey = cy + dist * Math.sin(angle);
+    var nx = -(ey - cy), ny = (ex - cx);
+    var nlen = Math.hypot(nx, ny) || 1;
+    var bend = 22 + ratio * 12;
+    var side = (i % 2 === 0) ? 1 : -1;
+    var midx = (cx + ex) / 2 + (nx / nlen) * bend * side;
+    var midy = (cy + ey) / 2 + (ny / nlen) * bend * side;
+    var veinD = 'M' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' Q' + midx.toFixed(1) + ',' + midy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
+    var color = qsFreqColor(f.count);
+    var nodeR = 12 + ratio * 13;
+    var fontSize = 16 + ratio * 7; // كلمات أكبر قليلاً كما طُلِب
+    var pathLen = Math.hypot(ex - cx, ey - cy) * 1.15;
+    var drawDelay = (i * 0.07).toFixed(2);
+    var flowPeriod = (2.6 + rnd() * 2.4).toFixed(1); // تنويع عضوي لطيف بين الأعراق بدل نمط رتيب واحد
+    var flowDelay = (-(i * 0.35)).toFixed(2);
+    var freqWord = QS_IS_AR ? (f.count + ' مرة') : (f.count + '×');
+    var pulseStyle = reduceMotion ? 'offset-path:path(\'' + veinD + '\');offset-distance:50%;' :
+      'offset-path:path(\'' + veinD + '\');offset-rotate:0deg;animation:qsVeinFlow ' + flowPeriod + 's linear ' + flowDelay + 's infinite;';
+    // نبضة العقدة الجميلة تتزامن تماماً مع لحظة وصول الضوء إليها — نفس
+    // مدّة وتأخير حركة النور نفسها، فتُضيء العقدة كلما وصلها الضوء فعلاً
+    var impactStyle = 'animation:qsNodeBreathe2 3.4s ease-in-out infinite,qsNodeImpact ' + flowPeriod + 's ease-out ' + flowDelay + 's infinite;';
+    // العودة للسرعة الزاوية الموحَّدة للجميع — تبقى المواضع النسبية بين
+    // كل الكواكب ثابتة دائماً فلا تتقاطع مساراتها أو تتداخل كلماتها أبداً
+    var spinPeriod = 95;
+    var spinDir = 'normal';
+    var spinDelay = 0;
+    var spinStyle = reduceMotion ? '' : 'animation:qsRootSpin ' + spinPeriod + 's linear ' + spinDelay + 's infinite ' + spinDir + ';transform-origin:' + cx + 'px ' + cy + 'px;';
+    // دوران عكسي محلّي بنفس مدّة واتجاه دوران المشهد كله — يُلغي أثره
+    // محلياً فتبقى الكلمة منتصبة مقروءة دائماً رغم دورانها المستمر
+    var counterStyle = reduceMotion ? '' : 'animation:qsCounterSpin ' + spinPeriod + 's linear ' + spinDelay + 's infinite ' + spinDir + ';transform-origin:' + ex.toFixed(1) + 'px ' + ey.toFixed(1) + 'px;';
+
+    // كل صيغة: عرق منحنٍ + نبضة ضوء سارية بداخله + هالة توهّج + عقدة
+    // الكلمة، كلها تدور معاً حول الجذر بإيقاعها المستقل الخاص بها وحدها
+    systemsHtml += '<g class="' + (reduceMotion ? '' : 'qs-node-spin') + '" style="' + spinStyle + '">' +
+      '<g class="qs-root-system" tabindex="0">' +
+        '<title>' + f.word + ' — ' + freqWord + (QS_IS_AR ? ' ورود في القرآن' : ' occurrences in the Quran') + '</title>' +
+        '<path d="' + veinD + '" class="qs-vein" stroke="' + color + '" fill="none" stroke-width="1.6" ' +
+          'stroke-dasharray="' + pathLen.toFixed(1) + '" stroke-dashoffset="' + pathLen.toFixed(1) + '" style="animation-delay:' + drawDelay + 's"/>' +
+        '<circle r="2" fill="' + color + '" class="qs-vein-pulse" opacity=".35" style="offset-path:path(\'' + veinD + '\');offset-rotate:0deg;animation:qsVeinFlow ' + flowPeriod + 's linear ' + (parseFloat(flowDelay) - flowPeriod * 0.09).toFixed(2) + 's infinite;"/>' +
+        '<circle r="2.6" fill="' + color + '" class="qs-vein-pulse" opacity=".6" style="offset-path:path(\'' + veinD + '\');offset-rotate:0deg;animation:qsVeinFlow ' + flowPeriod + 's linear ' + (parseFloat(flowDelay) - flowPeriod * 0.045).toFixed(2) + 's infinite;"/>' +
+        '<circle r="3.4" fill="' + color + '" class="qs-vein-pulse" filter="url(#qsVeinGlow)" style="' + pulseStyle + '"/>' +
+        '<g style="' + counterStyle + '">' +
+          '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="' + (nodeR * 1.8).toFixed(1) + '" fill="' + color + '" class="qs-node-halo"/>' +
+          '<g filter="url(#qsNodeShadow)">' +
+            '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="' + color + '" class="qs-root-node" style="' + impactStyle + '"/>' +
+            '<text x="' + ex.toFixed(1) + '" y="' + (ey + nodeR + fontSize + 2).toFixed(1) + '" text-anchor="middle" font-size="' + fontSize.toFixed(1) + '" fill="#fdf8f0" class="qs-orbit-label">' + f.word + '</text>' +
+            '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="' + (nodeR * 0.52).toFixed(1) + '" fill="rgba(15,46,32,.4)" stroke="#fff" stroke-width="1"/>' +
+            '<text x="' + ex.toFixed(1) + '" y="' + (ey + 3.5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Inter,sans-serif">' + f.count + '</text>' +
+          '</g>' +
+        '</g>' +
+      '</g>' +
+    '</g>';
+  });
+  svg += systemsHtml;
+
+  // موجات نبض دائرية تنبعث من الجذر بشكل دوري — كنبضات قلب حقيقية،
+  // تتّسع وتتلاشى، تُذكِّر العين أن الجذر هو مصدر الحياة لكل ما حوله
+  svg += '<circle cx="' + cx + '" cy="' + cy + '" r="30" fill="none" stroke="#e6b75a" stroke-width="2" class="qs-root-ripple" style="animation-delay:0s"/>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="30" fill="none" stroke="#e6b75a" stroke-width="2" class="qs-root-ripple" style="animation-delay:1.6s"/>';
+
+  svg += '<g filter="url(#qsRootGlow)">' +
+    '<title>' + (QS_IS_AR ? 'الجذر المشترك لكل هذه الصيغ' : 'The shared root of all these forms') + '</title>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="30" fill="url(#qsSunGradient)" class="qs-orbit-sun"/>' +
+    '<text x="' + cx + '" y="' + (cy + 8) + '" text-anchor="middle" font-size="21" fill="#0f2e20" font-weight="700" style="pointer-events:none">' + QS_NETWORK.root + '</text>' +
+  '</g>';
+  svg += '</svg>';
+
+  wrap.innerHTML = svg;
+  qsRenderNetworkCascade(forms);
+}
+
+// سلسلة الكلمات: تصميم عمودي مستقلّ كلياً، مبنيّ بنفس بيانات الشبكة
+// (forms المُرتَّبة تكراراً أصلاً) — لا حساب مضاعف، فقط عرض مختلف تماماً
+// يظهر حصراً على الجوال عبر وسائط CSS، بحجم خط طبيعي ثابت لا يتقلّص أبداً
+function qsRenderNetworkCascade(forms) {
+  var cascade = document.getElementById('qsNetworkCascade');
+  if (!cascade || !QS_NETWORK) return;
+  var itemsHtml = forms.map(function (f, i) {
+    var color = qsFreqColor(f.count);
+    var delay = (0.12 + i * 0.09).toFixed(2);
+    var freqWord = QS_IS_AR ? (f.count + ' مرة') : (f.count + 'x');
+    return '<li class="qs-cascade-item" style="animation-delay:' + delay + 's">' +
+      '<span class="qs-cascade-dot" style="background:' + color + ';animation-delay:' + delay + 's"></span>' +
+      '<span class="qs-cascade-card">' +
+        '<span class="qs-cascade-word">' + qsEsc(f.word) + '</span>' +
+        '<span class="qs-cascade-count" style="background:' + color + '">' + freqWord + '</span>' +
+      '</span>' +
+    '</li>';
+  }).join('');
+
+  cascade.innerHTML =
+    '<div class="qs-cascade-root-wrap">' +
+      '<div class="qs-cascade-root">' + qsEsc(QS_NETWORK.root) + '</div>' +
+      '<div class="qs-cascade-root-label">' + (QS_IS_AR ? 'الجذر المشترك' : 'Shared root') + '</div>' +
+    '</div>' +
+    '<div class="qs-cascade-spine"></div>' +
+    '<ul class="qs-cascade-list">' + itemsHtml + '</ul>';
+}
+document.addEventListener('DOMContentLoaded', qsRenderNetwork);
+
+// ================================================================
+// قائمة معاني الشجرة: تُحمَّل فقط عند ضغط الزائر على الزر صراحةً — أقصى
+// درجات الكسل الممكنة، صفر أثر على سرعة تحميل الصفحة أو حتى الشبكة
+// نفسها. النتائج مُصفَّاة أصلاً بلا تكرار (كل صيغة فريدة مرة واحدة)
+// ================================================================
+function qsLoadNetworkMeanings() {
+  if (!QS_NETWORK || !QS_NETWORK.root) return;
+  var btn = document.getElementById('qsNetMeaningsBtn');
+  var list = document.getElementById('qsNetMeaningsList');
+  if (!btn || !list) return;
+
+  btn.disabled = true;
+  btn.textContent = QS_IS_AR ? 'جارٍ التحميل...' : 'Loading...';
+
+  var url = QS_AJAX_BASE + '&ajax=network_meanings&root=' + qsUrlEncode(QS_NETWORK.root);
+  fetch(url)
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      btn.style.display = 'none';
+      var forms = (data && data.forms) ? data.forms : [];
+      if (forms.length === 0) {
+        list.innerHTML = '<p class="qs-net-info-empty">' + (QS_IS_AR ? 'لا تتوفّر معانٍ حالياً' : 'No meanings available yet') + '</p>';
+        return;
+      }
+      var html = '<ul class="qs-net-meanings-list">';
+      forms.forEach(function (f) {
+        html += '<li class="qs-net-meanings-item">'
+          + '<span class="qs-net-meanings-word">' + qsEsc(f.word) + '</span>'
+          + '<span class="qs-net-meanings-text">' + (f.meaning ? qsEsc(f.meaning) : (QS_IS_AR ? 'لا معنى مُسجَّل' : 'No meaning recorded')) + '</span>'
+          + '</li>';
+      });
+      html += '</ul>';
+      list.innerHTML = html;
+    })
+    .catch(function () {
+      btn.disabled = false;
+      btn.textContent = QS_IS_AR ? '⚠️ تعذّر التحميل، أعد المحاولة' : '⚠️ Failed to load, try again';
+    });
+}
+
+// ================================================================
+// تبسيط مقصود: أُزيلت هنا النافذة المنبثقة لمعلومات الكلمة بالكامل —
+// الكلمة المطابقة في نتائج البحث أصبحت تظليلاً بصرياً بسيطاً فقط، بلا
+// أي طلب شبكة أو تفاعل نقر مرتبط بها، بناءً على طلب صريح لتبسيط الأداء
+// (شجرة الجذر التفاعلية تبقى كما هي، فهي ميزة منفصلة تماماً)
+// ================================================================
+function qsEsc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ================================================================
+// بحث بلا تغيير الرابط إطلاقاً: الرابط الظاهر في المتصفّح يبقى ثابتاً
+// دائماً (search-{لغة}.html فقط)، بغضّ النظر عن عدد عمليات البحث أو
+// الصفحات المُتصفَّحة — يمنع تضخّم عدد الروابط المفهرَسة بلا داعٍ.
+// الحالة الحالية (وضع/استعلام/صفحة) تُحفَظ في متغيّرات JS فقط
+// ================================================================
+var QS_CURRENT_MODE = QS_MODE_INIT;
+var QS_CURRENT_Q = QS_Q_INIT;
+var QS_CURRENT_PAGE = 1;
+var qsSearchAbort = null;
+
+function qsRunSearch(mode, q, page) {
+  QS_CURRENT_MODE = mode;
+  QS_CURRENT_Q = q;
+  QS_CURRENT_PAGE = page;
+
+  // إبراز التبويب النشط فوراً (قبل وصول الرد) لشعور تفاعلي سريع
+  document.querySelectorAll('.qs-mode-link').forEach(function (a) {
+    a.classList.toggle('active', a.getAttribute('data-mode') === mode);
+  });
+  var input = document.querySelector('.qs-search-input');
+  if (input && input.value !== q) input.value = q;
+  var hiddenMode = document.querySelector('input[name="mode"]');
+  if (hiddenMode) hiddenMode.value = mode;
+
+  var resultsBox = document.getElementById('qsResultsContainer');
+  if (resultsBox) resultsBox.style.opacity = '0.5';
+
+  if (qsSearchAbort) qsSearchAbort.abort();
+  qsSearchAbort = new AbortController();
+
+  var url = QS_AJAX_BASE + '&ajax=results&mode=' + encodeURIComponent(mode) + '&q=' + qsUrlEncode(q) + '&page=' + page;
+  fetch(url, { signal: qsSearchAbort.signal })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var box = document.getElementById('qsResultsContainer');
+      if (box) { box.innerHTML = data.html; box.style.opacity = '1'; }
+
+      var netContainer = document.getElementById('qsNetworkContainer');
+      if (netContainer) {
+        if (data.has_network) {
+          netContainer.innerHTML = '<div class="qs-network-card">'
+            + '<div class="qs-network-title">' + qsEsc(data.network_title) + '</div>'
+            + '<div id="qsNetworkSvgWrap"></div>'
+            + '<div class="qs-cascade" id="qsNetworkCascade"></div>'
+            + '<div class="qs-net-info-panel" id="qsNetInfoPanel">'
+            + '<button type="button" class="qs-net-meanings-btn" id="qsNetMeaningsBtn" onclick="qsLoadNetworkMeanings()">' + (QS_IS_AR ? '📖 عرض معاني كل الصيغ' : '📖 Show meanings of all forms') + '</button>'
+            + '<div id="qsNetMeaningsList"></div>'
+            + '</div></div>';
+          QS_NETWORK = data.word_network;
+          qsRenderNetwork();
+        } else {
+          netContainer.innerHTML = '';
+          QS_NETWORK = null;
+        }
+      }
+    })
+    .catch(function (err) {
+      if (err.name === 'AbortError') return; // بحث أحدث ألغى هذا الطلب، لا خطأ حقيقي
+      var box = document.getElementById('qsResultsContainer');
+      if (box) box.style.opacity = '1';
+    });
+}
+
+// ضمان أخير قاطع لترقيم الصفحات: تطبيق التنسيق مباشرة عبر JS بأولوية
+// !important الفعلية (لا مجرّد CSS في الملف) — الأقوى مرتبة ممكنة في
+// المتصفّح، تتغلّب على أي تعارض مهما كان مصدره أو قوة تخصيصه
+function qsForcePagerStyle() {
+  var pager = document.querySelector('.qs-pager');
+  if (!pager) return;
+  var set = function (el, prop, val) { el.style.setProperty(prop, val, 'important'); };
+  set(pager, 'display', 'flex'); set(pager, 'justify-content', 'center'); set(pager, 'gap', '9px');
+  set(pager, 'flex-wrap', 'wrap'); set(pager, 'align-items', 'center'); set(pager, 'margin', '28px auto 0');
+  pager.querySelectorAll('a').forEach(function (a) {
+    var isActive = a.classList.contains('active');
+    var isDark = document.body.classList.contains('simple-dark-mode');
+    set(a, 'display', 'flex'); set(a, 'align-items', 'center'); set(a, 'justify-content', 'center');
+    set(a, 'min-width', '38px'); set(a, 'height', '38px'); set(a, 'padding', '0 8px');
+    set(a, 'border-radius', '10px'); set(a, 'text-decoration', 'none'); set(a, 'font-weight', '800');
+    set(a, 'font-size', '12.5px'); set(a, 'font-family', 'Inter,sans-serif');
+    set(a, 'background', isActive ? 'linear-gradient(135deg,#1d6a5a,#2d8a72)' : (isDark ? '#1e1e1e' : '#fff'));
+    set(a, 'color', isActive ? '#fff' : (isDark ? '#ffcc80' : '#1d6a5a'));
+    set(a, 'border', '1px solid ' + (isDark ? 'rgba(224,224,224,.18)' : '#e2d9c8'));
+  });
+}
+document.addEventListener('DOMContentLoaded', qsForcePagerStyle);
+
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.querySelector('.qs-search-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = form.querySelector('.qs-search-input');
+      qsRunSearch(QS_CURRENT_MODE, input ? input.value : '', 1);
+    });
+  }
+
+  document.querySelectorAll('.qs-mode-link').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      qsRunSearch(a.getAttribute('data-mode'), QS_CURRENT_Q, 1);
+    });
+  });
+});
+
+// تفويض حدث واحد على مستوى الصفحة لروابط الترقيم (لأنها تُستبدَل
+// ديناميكياً باستمرار، فلا يمكن ربط مستمع لكل رابط فردياً عند التحميل)
+document.addEventListener('click', function (e) {
+  var pageLink = e.target.closest('[data-ajax-page]');
+  if (!pageLink) return;
+  if (pageLink.classList.contains('disabled')) { e.preventDefault(); return; }
+  e.preventDefault();
+  var p = parseInt(pageLink.getAttribute('data-ajax-page'), 10);
+  if (p > 0) {
+    qsRunSearch(QS_CURRENT_MODE, QS_CURRENT_Q, p);
+    window.scrollTo({ top: document.getElementById('qsResultsContainer').offsetTop - 20, behavior: 'smooth' });
+  }
+});
+
+// نفس نمط الكوكيز المُعتمَد تماماً في aya-page.html (sq_aya_reciter) —
+// نُعيد تحميل الصفحة كي يُعاد بناء كل روابط الصوت من الخادم بالقارئ
+// الجديد لكل النتائج معاً، بدل تكرار خريطة قرّاء/مجلدات هنا في JS
+function qsChangeReciter(val) {
+  document.cookie = 'sq_aya_reciter=' + encodeURIComponent(val) + ';path=/;max-age=' + (86400 * 365);
+  window.location.reload();
+}
+
+var qsAudioEl = null;
+var qsActiveBtn = null;
+
+function qsResetBtn(btn) {
+  if (!btn) return;
+  btn.classList.remove('playing');
+  var playIcon = btn.querySelector('.qs-icon-play');
+  var pauseIcon = btn.querySelector('.qs-icon-pause');
+  if (playIcon) playIcon.style.display = '';
+  if (pauseIcon) pauseIcon.style.display = 'none';
+}
+
+function qsTogglePlay(btn) {
+  var url = btn.getAttribute('data-audio');
+  if (!url) return;
+
+  if (qsActiveBtn === btn) {
+    if (qsAudioEl) qsAudioEl.pause();
+    qsResetBtn(btn);
+    qsActiveBtn = null;
+    return;
+  }
+
+  if (qsActiveBtn) qsResetBtn(qsActiveBtn);
+
+  if (!qsAudioEl) {
+    qsAudioEl = new Audio();
+    qsAudioEl.addEventListener('ended', function () {
+      if (qsActiveBtn) qsResetBtn(qsActiveBtn);
+      qsActiveBtn = null;
+    });
+  }
+
+  qsAudioEl.src = "url;.html"
+  qsAudioEl.play();
+  btn.classList.add('playing');
+  var playIcon = btn.querySelector('.qs-icon-play');
+  var pauseIcon = btn.querySelector('.qs-icon-pause');
+  if (playIcon) playIcon.style.display = 'none';
+  if (pauseIcon) pauseIcon.style.display = '';
+  qsActiveBtn = btn;
+}
+</script>
+
+</body>
+</html>

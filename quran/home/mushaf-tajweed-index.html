@@ -1,0 +1,956 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<meta name="theme-color" content="#0f2e20">
+<title>مصحف التجويد الملوَّن — فهرس السور ودليل أحكام التجويد الكامل</title>
+<meta name="description" content="مصحف تفاعلي مُلوَّن الأحكام التجويدية لكل سور القرآن الكريم، مع دليل تعليمي شامل لكل أحكام التجويد: المخارج والصفات، الإدغام، أحكام النون والميم، المدود، الراءات، الوقف، ومتون التجويد.">
+
+
+
+
+
+<noscript></noscript>
+
+<link rel=stylesheet href="../css/bootstrap.css">
+<link rel=stylesheet href="../css/main.css">
+<style>
+:root{--qs-green:#0f2e20;--qs-teal:#1d6a5a;--qs-gold:#c8973a;--qs-gold-l:#e6b75a;--qs-ivory:#fdf8f0;--qs-ink:#1c1c1a;--qs-muted:#6b6456;--qs-border:#e2d9c8;--qs-paper:#fffdf8;}
+*{box-sizing:border-box;}
+body{background:var(--qs-ivory);font-family:"Scheherazade New","Scheherazade Fallback",serif;margin:0;color:var(--qs-ink);}
+@font-face{font-family:"Scheherazade Fallback";src:local("Traditional Arabic"),local("Times New Roman"),local("Arial");ascent-override:112%;descent-override:38%;line-gap-override:0%;size-adjust:112%;}
+.mti-hero{background:radial-gradient(120% 100% at 20% 0%,#194432,var(--qs-green) 55%,#173d2c);padding:116px 16px 40px;text-align:center;position:relative;overflow:hidden;}
+.mti-hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 38px,rgba(230,183,90,.05) 38px 39px);pointer-events:none;}
+.mti-hero-crest{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;opacity:.55;}
+.mti-hero-crest span{height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--qs-gold-l));}
+.mti-hero-crest span:last-child{background:linear-gradient(90deg,var(--qs-gold-l),transparent);}
+.mti-hero-crest i{width:6px;height:6px;border-radius:50%;background:var(--qs-gold-l);flex-shrink:0;}
+@media(max-width:520px){.mti-hero{padding:88px 16px 32px;}}
+.mti-hero h1{font-family:"Scheherazade New",serif;font-weight:700;font-size:32px;color:#fff;margin:0 0 10px;position:relative;}
+.mti-hero p{color:rgba(255,255,255,.78);font-size:16px;line-height:1.95;max-width:620px;margin:0 auto;position:relative;}
+.mti-main{max-width:980px;margin:0 auto;padding:36px 18px 70px;}
+.mti-block-title{font-family:"Scheherazade New",serif;font-size:23px;color:var(--qs-green);margin:0 0 8px;font-weight:700;}
+.mti-block-sub{font-size:15px;color:var(--qs-muted);margin:0 0 20px;line-height:1.9;}
+.mti-legend{background:var(--qs-paper);border:1px solid var(--qs-border);border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:11px 22px;margin-bottom:52px;}
+.mti-legend-item{font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;}
+.mti-legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.mti-surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin-bottom:56px;}
+.mti-surah-card{position:relative;overflow:hidden;background:linear-gradient(150deg,#fff,var(--qs-ivory));border:1px solid var(--qs-border);border-radius:11px;padding:9px 13px;text-decoration:none;color:inherit;display:flex;align-items:center;gap:11px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+.mti-surah-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(200,151,58,.045) 22px 23px);pointer-events:none;}
+.mti-surah-card:hover{border-color:var(--qs-gold);transform:translateY(-2px);box-shadow:0 8px 16px rgba(200,151,58,.16);}
+.mti-surah-num{position:relative;width:29px;height:29px;flex-shrink:0;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);background:linear-gradient(150deg,var(--qs-gold-l),var(--qs-gold) 75%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:Inter,sans-serif;box-shadow:0 2px 5px rgba(200,151,58,.4);transition:transform .3s ease;}
+.mti-surah-card:hover .mti-surah-num{transform:rotate(90deg);}
+.mti-surah-info{position:relative;min-width:0;display:flex;align-items:baseline;gap:7px;}
+.mti-surah-info .name{font-family:"Scheherazade New",serif;font-size:17px;color:var(--qs-green);font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mti-surah-info .ayat{font-size:11px;color:var(--qs-muted);flex-shrink:0;white-space:nowrap;}
+.mti-surah-info .ayat::before{content:"·";margin-inline-end:7px;color:var(--qs-border);font-weight:900;}
+.mti-edu-section{margin-bottom:26px;background:var(--qs-paper);border:1px solid var(--qs-border);border-radius:16px;padding:20px 22px;}
+.mti-edu-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.mti-edu-header i{color:var(--qs-gold);font-size:17px;width:22px;text-align:center;}
+.mti-edu-header h3{font-family:"Scheherazade New",serif;font-size:20px;color:var(--qs-green);margin:0;font-weight:700;}
+.mti-edu-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.mti-edu-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--qs-border);border-radius:999px;padding:8px 15px;text-decoration:none;color:var(--qs-ink);}
+.mti-edu-link:hover{border-color:var(--qs-teal);color:var(--qs-teal);}
+.mti-edu-link i{color:var(--qs-teal);font-size:11px;}
+
+/* ================================================================
+   توافق مع نظام أوضاع الموقع (.simple-dark-mode)
+   ================================================================ */
+.simple-dark-mode .mti-legend,
+.simple-dark-mode .mti-surah-card,
+.simple-dark-mode .mti-edu-section,
+.simple-dark-mode .mti-edu-link{background:#1e1e1e!important;border-color:rgba(224,224,224,.18)!important;color:#e0e0e0!important;}
+.simple-dark-mode .mti-surah-info .name,
+.simple-dark-mode .mti-block-sub,
+.simple-dark-mode .mti-edu-header h3{color:#e0e0e0!important;}
+.simple-dark-mode .mti-surah-info .ayat{color:#a8a8a8!important;}
+</style></head><body style="text-align:right;">
+
+
+<header id=header role=banner>
+<div class="container main-menu"><div class="row align-items-center justify-content-between d-flex">
+<div id=logo><a href="../index.html" aria-label="الصفحة الرئيسية — القرآن الكريم"><img loading=lazy width="150" height="40" src="../img/logo2.svg" alt="الصفحة الرئيسية — القرآن الكريم" /></a></div>
+<nav id=nav-menu-container><ul class=nav-menu>
+<li><a href="fahras.html">فهرس القرآن</a></li><li><a href="quran_topic.html">مواضيع الآيات</a></li><li><a href="Dua-and-Dhikr.html">الأذكار والأدعية</a></li><li><a href="quran-ar.html">قراءة القرآن الكريم</a></li><li><a href="quran-mp3-ar.html">القرآن الكريم MP3</a></li><li><a href="quran-pdf-ar.html">القرآن الكريم PDF</a></li><li class=menu-has-children><a href=#>المزيد</a><ul><li><a href="hifz-ar.html">حفظ القرآن الكريم</a></li><li><a href="quran-quiz-ar.html">اختبار القرآن الكريم</a></li><li><a href="verse-of-the-day-ar.html">آية اليوم</a></li><li><a href="mushaf-page-1-ar.html">القرآن الكريم الصفحة</a></li><li><a href="search-ar.html">الباحث القرآني</a></li><li><a href="mutashabihat-ar.html">متشابهات القرآن الكريم</a></li><li><a href="mushaf-qeraat-index.html">مصحف القراءات العشر التفاعلي</a></li><li><a href="mushaf-tajweed-index.html">مصحف التجويد الملوَّن</a></li><li><a href="quran-word.html">معجم الكلمات القرآنية</a></li><li><a href="Arabic-names.html">موسوعة أسماء المواليد</a></li></ul></li><li class=menu-has-children><a href=#>سورة</a><ul><li><a href="../index.html">القرآن الكريم</a></li><li><a href="surah-1-ar.html">الفاتحة</a></li><li><a href="surah-2-ar.html">البقرة</a></li><li><a href="surah-3-ar.html">آل عمران</a></li><li><a href="surah-4-ar.html">النساء</a></li><li><a href="surah-5-ar.html">المائدة</a></li><li><a href="surah-6-ar.html">الأنعام</a></li><li><a href="surah-18-ar.html">الكهف</a></li><li><a href="surah-19-ar.html">مريم</a></li><li><a href="surah-20-ar.html">طه</a></li><li><a href="surah-36-ar.html">يس</a></li><li><a href="surah-55-ar.html">الرحمن</a></li><li><a href="surah-56-ar.html">الواقعة</a></li><li><a href="surah-67-ar.html">الملك</a></li><li><a href="surah-76-ar.html">الإنسان</a></li><li><a href="surah-78-ar.html">النبأ</a></li><li><a href="surah-87-ar.html">الأعلى</a></li><li><a href="surah-88-ar.html">الغاشية</a></li><li><a href="surah-93-ar.html">الضحى</a></li><li><a href="surah-112-ar.html">الإخلاص</a></li><li><a href="surah-113-ar.html">الفلق</a></li><li><a href="surah-114-ar.html">الناس</a></li></ul></li></ul></nav></div></div></header>
+
+<div class="mti-hero">
+<div class="mti-hero-crest"><span></span><i></i><span></span></div>
+<h1>مصحف التجويد الملوَّن</h1>
+<p>كل سور القرآن الكريم مُلوَّنة الأحكام التجويدية حرفاً بحرف، مع شرح تفصيلي لكل آية، تلاوة صوتية، وجولة إرشادية تفاعلية — بالإضافة لدليل تعليمي شامل لعلم التجويد كاملاً.</p>
+</div>
+
+<section class="post-content-area single-post-area" style="direction: rtl;">
+<div class=container><div class=row><div class="col-lg-8 posts-list"><div class="single-post row"><div class=col-lg-12><div class=feature-img>
+
+<div class="mti-main">
+
+<h2 class="mti-block-title">دليل الألوان</h2>
+<p class="mti-block-sub">كل لون يُمثِّل حكماً تجويدياً مختلفاً في المصحف — هذا الدليل نفسه مُتاح أعلى كل صفحة سورة.</p>
+<div class="mti-legend">
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#8891a0"></span>حروف صامتة (همزة وصل، لام شمسية)</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#e35c4d"></span>مدّ طبيعي</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#9c1710"></span>مدّ لازم</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#c93b2a"></span>مدّ واجب متصل / جائز منفصل</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#189050"></span>غنّة</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#2478c4"></span>قلقلة</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#4cb87a"></span>إدغام بغنّة / بلا غنّة</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#e0862a"></span>إخفاء (حقيقي وشفوي)</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#8a4bc9"></span>إقلاب</span>
+<span class="mti-legend-item"><span class="mti-legend-dot" style="background:#b8894a"></span>مدّ عوض / ألف محذوفة</span>
+</div>
+
+<h2 class="mti-block-title">فهرس السور الـ114</h2>
+<p class="mti-block-sub">اضغط أي سورة لفتح مصحف التجويد الملوَّن الخاص بها.</p>
+<div class="mti-surah-grid">
+<a href="mushaf-tajweed-1.html" class="mti-surah-card">
+<span class="mti-surah-num">1</span>
+<span class="mti-surah-info"><span class="name">الفاتحة</span><span class="ayat">7 آية</span></span>
+</a>
+<a href="mushaf-tajweed-2.html" class="mti-surah-card">
+<span class="mti-surah-num">2</span>
+<span class="mti-surah-info"><span class="name">البقرة</span><span class="ayat">286 آية</span></span>
+</a>
+<a href="mushaf-tajweed-3.html" class="mti-surah-card">
+<span class="mti-surah-num">3</span>
+<span class="mti-surah-info"><span class="name">آل عمران</span><span class="ayat">200 آية</span></span>
+</a>
+<a href="mushaf-tajweed-4.html" class="mti-surah-card">
+<span class="mti-surah-num">4</span>
+<span class="mti-surah-info"><span class="name">النساء</span><span class="ayat">176 آية</span></span>
+</a>
+<a href="mushaf-tajweed-5.html" class="mti-surah-card">
+<span class="mti-surah-num">5</span>
+<span class="mti-surah-info"><span class="name">المائدة</span><span class="ayat">120 آية</span></span>
+</a>
+<a href="mushaf-tajweed-6.html" class="mti-surah-card">
+<span class="mti-surah-num">6</span>
+<span class="mti-surah-info"><span class="name">الأنعام</span><span class="ayat">165 آية</span></span>
+</a>
+<a href="mushaf-tajweed-7.html" class="mti-surah-card">
+<span class="mti-surah-num">7</span>
+<span class="mti-surah-info"><span class="name">الأعراف</span><span class="ayat">206 آية</span></span>
+</a>
+<a href="mushaf-tajweed-8.html" class="mti-surah-card">
+<span class="mti-surah-num">8</span>
+<span class="mti-surah-info"><span class="name">الأنفال</span><span class="ayat">75 آية</span></span>
+</a>
+<a href="mushaf-tajweed-9.html" class="mti-surah-card">
+<span class="mti-surah-num">9</span>
+<span class="mti-surah-info"><span class="name">التوبة</span><span class="ayat">129 آية</span></span>
+</a>
+<a href="mushaf-tajweed-10.html" class="mti-surah-card">
+<span class="mti-surah-num">10</span>
+<span class="mti-surah-info"><span class="name">يونس</span><span class="ayat">109 آية</span></span>
+</a>
+<a href="mushaf-tajweed-11.html" class="mti-surah-card">
+<span class="mti-surah-num">11</span>
+<span class="mti-surah-info"><span class="name">هود</span><span class="ayat">123 آية</span></span>
+</a>
+<a href="mushaf-tajweed-12.html" class="mti-surah-card">
+<span class="mti-surah-num">12</span>
+<span class="mti-surah-info"><span class="name">يوسف</span><span class="ayat">111 آية</span></span>
+</a>
+<a href="mushaf-tajweed-13.html" class="mti-surah-card">
+<span class="mti-surah-num">13</span>
+<span class="mti-surah-info"><span class="name">الرعد</span><span class="ayat">43 آية</span></span>
+</a>
+<a href="mushaf-tajweed-14.html" class="mti-surah-card">
+<span class="mti-surah-num">14</span>
+<span class="mti-surah-info"><span class="name">إبراهيم</span><span class="ayat">52 آية</span></span>
+</a>
+<a href="mushaf-tajweed-15.html" class="mti-surah-card">
+<span class="mti-surah-num">15</span>
+<span class="mti-surah-info"><span class="name">الحجر</span><span class="ayat">99 آية</span></span>
+</a>
+<a href="mushaf-tajweed-16.html" class="mti-surah-card">
+<span class="mti-surah-num">16</span>
+<span class="mti-surah-info"><span class="name">النحل</span><span class="ayat">128 آية</span></span>
+</a>
+<a href="mushaf-tajweed-17.html" class="mti-surah-card">
+<span class="mti-surah-num">17</span>
+<span class="mti-surah-info"><span class="name">الإسراء</span><span class="ayat">111 آية</span></span>
+</a>
+<a href="mushaf-tajweed-18.html" class="mti-surah-card">
+<span class="mti-surah-num">18</span>
+<span class="mti-surah-info"><span class="name">الكهف</span><span class="ayat">110 آية</span></span>
+</a>
+<a href="mushaf-tajweed-19.html" class="mti-surah-card">
+<span class="mti-surah-num">19</span>
+<span class="mti-surah-info"><span class="name">مريم</span><span class="ayat">98 آية</span></span>
+</a>
+<a href="mushaf-tajweed-20.html" class="mti-surah-card">
+<span class="mti-surah-num">20</span>
+<span class="mti-surah-info"><span class="name">طه</span><span class="ayat">135 آية</span></span>
+</a>
+<a href="mushaf-tajweed-21.html" class="mti-surah-card">
+<span class="mti-surah-num">21</span>
+<span class="mti-surah-info"><span class="name">الأنبياء</span><span class="ayat">112 آية</span></span>
+</a>
+<a href="mushaf-tajweed-22.html" class="mti-surah-card">
+<span class="mti-surah-num">22</span>
+<span class="mti-surah-info"><span class="name">الحج</span><span class="ayat">78 آية</span></span>
+</a>
+<a href="mushaf-tajweed-23.html" class="mti-surah-card">
+<span class="mti-surah-num">23</span>
+<span class="mti-surah-info"><span class="name">المؤمنون</span><span class="ayat">118 آية</span></span>
+</a>
+<a href="mushaf-tajweed-24.html" class="mti-surah-card">
+<span class="mti-surah-num">24</span>
+<span class="mti-surah-info"><span class="name">النور</span><span class="ayat">64 آية</span></span>
+</a>
+<a href="mushaf-tajweed-25.html" class="mti-surah-card">
+<span class="mti-surah-num">25</span>
+<span class="mti-surah-info"><span class="name">الفرقان</span><span class="ayat">77 آية</span></span>
+</a>
+<a href="mushaf-tajweed-26.html" class="mti-surah-card">
+<span class="mti-surah-num">26</span>
+<span class="mti-surah-info"><span class="name">الشعراء</span><span class="ayat">227 آية</span></span>
+</a>
+<a href="mushaf-tajweed-27.html" class="mti-surah-card">
+<span class="mti-surah-num">27</span>
+<span class="mti-surah-info"><span class="name">النمل</span><span class="ayat">93 آية</span></span>
+</a>
+<a href="mushaf-tajweed-28.html" class="mti-surah-card">
+<span class="mti-surah-num">28</span>
+<span class="mti-surah-info"><span class="name">القصص</span><span class="ayat">88 آية</span></span>
+</a>
+<a href="mushaf-tajweed-29.html" class="mti-surah-card">
+<span class="mti-surah-num">29</span>
+<span class="mti-surah-info"><span class="name">العنكبوت</span><span class="ayat">69 آية</span></span>
+</a>
+<a href="mushaf-tajweed-30.html" class="mti-surah-card">
+<span class="mti-surah-num">30</span>
+<span class="mti-surah-info"><span class="name">الروم</span><span class="ayat">60 آية</span></span>
+</a>
+<a href="mushaf-tajweed-31.html" class="mti-surah-card">
+<span class="mti-surah-num">31</span>
+<span class="mti-surah-info"><span class="name">لقمان</span><span class="ayat">34 آية</span></span>
+</a>
+<a href="mushaf-tajweed-32.html" class="mti-surah-card">
+<span class="mti-surah-num">32</span>
+<span class="mti-surah-info"><span class="name">السجدة</span><span class="ayat">30 آية</span></span>
+</a>
+<a href="mushaf-tajweed-33.html" class="mti-surah-card">
+<span class="mti-surah-num">33</span>
+<span class="mti-surah-info"><span class="name">الأحزاب</span><span class="ayat">73 آية</span></span>
+</a>
+<a href="mushaf-tajweed-34.html" class="mti-surah-card">
+<span class="mti-surah-num">34</span>
+<span class="mti-surah-info"><span class="name">سبأ</span><span class="ayat">54 آية</span></span>
+</a>
+<a href="mushaf-tajweed-35.html" class="mti-surah-card">
+<span class="mti-surah-num">35</span>
+<span class="mti-surah-info"><span class="name">فاطر</span><span class="ayat">45 آية</span></span>
+</a>
+<a href="mushaf-tajweed-36.html" class="mti-surah-card">
+<span class="mti-surah-num">36</span>
+<span class="mti-surah-info"><span class="name">يس</span><span class="ayat">83 آية</span></span>
+</a>
+<a href="mushaf-tajweed-37.html" class="mti-surah-card">
+<span class="mti-surah-num">37</span>
+<span class="mti-surah-info"><span class="name">الصافات</span><span class="ayat">182 آية</span></span>
+</a>
+<a href="mushaf-tajweed-38.html" class="mti-surah-card">
+<span class="mti-surah-num">38</span>
+<span class="mti-surah-info"><span class="name">ص</span><span class="ayat">88 آية</span></span>
+</a>
+<a href="mushaf-tajweed-39.html" class="mti-surah-card">
+<span class="mti-surah-num">39</span>
+<span class="mti-surah-info"><span class="name">الزمر</span><span class="ayat">75 آية</span></span>
+</a>
+<a href="mushaf-tajweed-40.html" class="mti-surah-card">
+<span class="mti-surah-num">40</span>
+<span class="mti-surah-info"><span class="name">غافر</span><span class="ayat">85 آية</span></span>
+</a>
+<a href="mushaf-tajweed-41.html" class="mti-surah-card">
+<span class="mti-surah-num">41</span>
+<span class="mti-surah-info"><span class="name">فصلت</span><span class="ayat">54 آية</span></span>
+</a>
+<a href="mushaf-tajweed-42.html" class="mti-surah-card">
+<span class="mti-surah-num">42</span>
+<span class="mti-surah-info"><span class="name">الشورى</span><span class="ayat">53 آية</span></span>
+</a>
+<a href="mushaf-tajweed-43.html" class="mti-surah-card">
+<span class="mti-surah-num">43</span>
+<span class="mti-surah-info"><span class="name">الزخرف</span><span class="ayat">89 آية</span></span>
+</a>
+<a href="mushaf-tajweed-44.html" class="mti-surah-card">
+<span class="mti-surah-num">44</span>
+<span class="mti-surah-info"><span class="name">الدخان</span><span class="ayat">59 آية</span></span>
+</a>
+<a href="mushaf-tajweed-45.html" class="mti-surah-card">
+<span class="mti-surah-num">45</span>
+<span class="mti-surah-info"><span class="name">الجاثية</span><span class="ayat">37 آية</span></span>
+</a>
+<a href="mushaf-tajweed-46.html" class="mti-surah-card">
+<span class="mti-surah-num">46</span>
+<span class="mti-surah-info"><span class="name">الأحقاف</span><span class="ayat">35 آية</span></span>
+</a>
+<a href="mushaf-tajweed-47.html" class="mti-surah-card">
+<span class="mti-surah-num">47</span>
+<span class="mti-surah-info"><span class="name">محمد</span><span class="ayat">38 آية</span></span>
+</a>
+<a href="mushaf-tajweed-48.html" class="mti-surah-card">
+<span class="mti-surah-num">48</span>
+<span class="mti-surah-info"><span class="name">الفتح</span><span class="ayat">29 آية</span></span>
+</a>
+<a href="mushaf-tajweed-49.html" class="mti-surah-card">
+<span class="mti-surah-num">49</span>
+<span class="mti-surah-info"><span class="name">الحجرات</span><span class="ayat">18 آية</span></span>
+</a>
+<a href="mushaf-tajweed-50.html" class="mti-surah-card">
+<span class="mti-surah-num">50</span>
+<span class="mti-surah-info"><span class="name">ق</span><span class="ayat">45 آية</span></span>
+</a>
+<a href="mushaf-tajweed-51.html" class="mti-surah-card">
+<span class="mti-surah-num">51</span>
+<span class="mti-surah-info"><span class="name">الذاريات</span><span class="ayat">60 آية</span></span>
+</a>
+<a href="mushaf-tajweed-52.html" class="mti-surah-card">
+<span class="mti-surah-num">52</span>
+<span class="mti-surah-info"><span class="name">الطور</span><span class="ayat">49 آية</span></span>
+</a>
+<a href="mushaf-tajweed-53.html" class="mti-surah-card">
+<span class="mti-surah-num">53</span>
+<span class="mti-surah-info"><span class="name">النجم</span><span class="ayat">62 آية</span></span>
+</a>
+<a href="mushaf-tajweed-54.html" class="mti-surah-card">
+<span class="mti-surah-num">54</span>
+<span class="mti-surah-info"><span class="name">القمر</span><span class="ayat">55 آية</span></span>
+</a>
+<a href="mushaf-tajweed-55.html" class="mti-surah-card">
+<span class="mti-surah-num">55</span>
+<span class="mti-surah-info"><span class="name">الرحمن</span><span class="ayat">78 آية</span></span>
+</a>
+<a href="mushaf-tajweed-56.html" class="mti-surah-card">
+<span class="mti-surah-num">56</span>
+<span class="mti-surah-info"><span class="name">الواقعة</span><span class="ayat">96 آية</span></span>
+</a>
+<a href="mushaf-tajweed-57.html" class="mti-surah-card">
+<span class="mti-surah-num">57</span>
+<span class="mti-surah-info"><span class="name">الحديد</span><span class="ayat">29 آية</span></span>
+</a>
+<a href="mushaf-tajweed-58.html" class="mti-surah-card">
+<span class="mti-surah-num">58</span>
+<span class="mti-surah-info"><span class="name">المجادلة</span><span class="ayat">22 آية</span></span>
+</a>
+<a href="mushaf-tajweed-59.html" class="mti-surah-card">
+<span class="mti-surah-num">59</span>
+<span class="mti-surah-info"><span class="name">الحشر</span><span class="ayat">24 آية</span></span>
+</a>
+<a href="mushaf-tajweed-60.html" class="mti-surah-card">
+<span class="mti-surah-num">60</span>
+<span class="mti-surah-info"><span class="name">الممتحنة</span><span class="ayat">13 آية</span></span>
+</a>
+<a href="mushaf-tajweed-61.html" class="mti-surah-card">
+<span class="mti-surah-num">61</span>
+<span class="mti-surah-info"><span class="name">الصف</span><span class="ayat">14 آية</span></span>
+</a>
+<a href="mushaf-tajweed-62.html" class="mti-surah-card">
+<span class="mti-surah-num">62</span>
+<span class="mti-surah-info"><span class="name">الجمعة</span><span class="ayat">11 آية</span></span>
+</a>
+<a href="mushaf-tajweed-63.html" class="mti-surah-card">
+<span class="mti-surah-num">63</span>
+<span class="mti-surah-info"><span class="name">المنافقون</span><span class="ayat">11 آية</span></span>
+</a>
+<a href="mushaf-tajweed-64.html" class="mti-surah-card">
+<span class="mti-surah-num">64</span>
+<span class="mti-surah-info"><span class="name">التغابن</span><span class="ayat">18 آية</span></span>
+</a>
+<a href="mushaf-tajweed-65.html" class="mti-surah-card">
+<span class="mti-surah-num">65</span>
+<span class="mti-surah-info"><span class="name">الطلاق</span><span class="ayat">12 آية</span></span>
+</a>
+<a href="mushaf-tajweed-66.html" class="mti-surah-card">
+<span class="mti-surah-num">66</span>
+<span class="mti-surah-info"><span class="name">التحريم</span><span class="ayat">12 آية</span></span>
+</a>
+<a href="mushaf-tajweed-67.html" class="mti-surah-card">
+<span class="mti-surah-num">67</span>
+<span class="mti-surah-info"><span class="name">الملك</span><span class="ayat">30 آية</span></span>
+</a>
+<a href="mushaf-tajweed-68.html" class="mti-surah-card">
+<span class="mti-surah-num">68</span>
+<span class="mti-surah-info"><span class="name">القلم</span><span class="ayat">52 آية</span></span>
+</a>
+<a href="mushaf-tajweed-69.html" class="mti-surah-card">
+<span class="mti-surah-num">69</span>
+<span class="mti-surah-info"><span class="name">الحاقة</span><span class="ayat">52 آية</span></span>
+</a>
+<a href="mushaf-tajweed-70.html" class="mti-surah-card">
+<span class="mti-surah-num">70</span>
+<span class="mti-surah-info"><span class="name">المعارج</span><span class="ayat">44 آية</span></span>
+</a>
+<a href="mushaf-tajweed-71.html" class="mti-surah-card">
+<span class="mti-surah-num">71</span>
+<span class="mti-surah-info"><span class="name">نوح</span><span class="ayat">28 آية</span></span>
+</a>
+<a href="mushaf-tajweed-72.html" class="mti-surah-card">
+<span class="mti-surah-num">72</span>
+<span class="mti-surah-info"><span class="name">الجن</span><span class="ayat">28 آية</span></span>
+</a>
+<a href="mushaf-tajweed-73.html" class="mti-surah-card">
+<span class="mti-surah-num">73</span>
+<span class="mti-surah-info"><span class="name">المزمل</span><span class="ayat">20 آية</span></span>
+</a>
+<a href="mushaf-tajweed-74.html" class="mti-surah-card">
+<span class="mti-surah-num">74</span>
+<span class="mti-surah-info"><span class="name">المدثر</span><span class="ayat">56 آية</span></span>
+</a>
+<a href="mushaf-tajweed-75.html" class="mti-surah-card">
+<span class="mti-surah-num">75</span>
+<span class="mti-surah-info"><span class="name">القيامة</span><span class="ayat">40 آية</span></span>
+</a>
+<a href="mushaf-tajweed-76.html" class="mti-surah-card">
+<span class="mti-surah-num">76</span>
+<span class="mti-surah-info"><span class="name">الإنسان</span><span class="ayat">31 آية</span></span>
+</a>
+<a href="mushaf-tajweed-77.html" class="mti-surah-card">
+<span class="mti-surah-num">77</span>
+<span class="mti-surah-info"><span class="name">المرسلات</span><span class="ayat">50 آية</span></span>
+</a>
+<a href="mushaf-tajweed-78.html" class="mti-surah-card">
+<span class="mti-surah-num">78</span>
+<span class="mti-surah-info"><span class="name">النبأ</span><span class="ayat">40 آية</span></span>
+</a>
+<a href="mushaf-tajweed-79.html" class="mti-surah-card">
+<span class="mti-surah-num">79</span>
+<span class="mti-surah-info"><span class="name">النازعات</span><span class="ayat">46 آية</span></span>
+</a>
+<a href="mushaf-tajweed-80.html" class="mti-surah-card">
+<span class="mti-surah-num">80</span>
+<span class="mti-surah-info"><span class="name">عبس</span><span class="ayat">42 آية</span></span>
+</a>
+<a href="mushaf-tajweed-81.html" class="mti-surah-card">
+<span class="mti-surah-num">81</span>
+<span class="mti-surah-info"><span class="name">التكوير</span><span class="ayat">29 آية</span></span>
+</a>
+<a href="mushaf-tajweed-82.html" class="mti-surah-card">
+<span class="mti-surah-num">82</span>
+<span class="mti-surah-info"><span class="name">الإنفطار</span><span class="ayat">19 آية</span></span>
+</a>
+<a href="mushaf-tajweed-83.html" class="mti-surah-card">
+<span class="mti-surah-num">83</span>
+<span class="mti-surah-info"><span class="name">المطففين</span><span class="ayat">36 آية</span></span>
+</a>
+<a href="mushaf-tajweed-84.html" class="mti-surah-card">
+<span class="mti-surah-num">84</span>
+<span class="mti-surah-info"><span class="name">الإنشقاق</span><span class="ayat">25 آية</span></span>
+</a>
+<a href="mushaf-tajweed-85.html" class="mti-surah-card">
+<span class="mti-surah-num">85</span>
+<span class="mti-surah-info"><span class="name">البروج</span><span class="ayat">22 آية</span></span>
+</a>
+<a href="mushaf-tajweed-86.html" class="mti-surah-card">
+<span class="mti-surah-num">86</span>
+<span class="mti-surah-info"><span class="name">الطارق</span><span class="ayat">17 آية</span></span>
+</a>
+<a href="mushaf-tajweed-87.html" class="mti-surah-card">
+<span class="mti-surah-num">87</span>
+<span class="mti-surah-info"><span class="name">الأعلى</span><span class="ayat">19 آية</span></span>
+</a>
+<a href="mushaf-tajweed-88.html" class="mti-surah-card">
+<span class="mti-surah-num">88</span>
+<span class="mti-surah-info"><span class="name">الغاشية</span><span class="ayat">26 آية</span></span>
+</a>
+<a href="mushaf-tajweed-89.html" class="mti-surah-card">
+<span class="mti-surah-num">89</span>
+<span class="mti-surah-info"><span class="name">الفجر</span><span class="ayat">30 آية</span></span>
+</a>
+<a href="mushaf-tajweed-90.html" class="mti-surah-card">
+<span class="mti-surah-num">90</span>
+<span class="mti-surah-info"><span class="name">البلد</span><span class="ayat">20 آية</span></span>
+</a>
+<a href="mushaf-tajweed-91.html" class="mti-surah-card">
+<span class="mti-surah-num">91</span>
+<span class="mti-surah-info"><span class="name">الشمس</span><span class="ayat">15 آية</span></span>
+</a>
+<a href="mushaf-tajweed-92.html" class="mti-surah-card">
+<span class="mti-surah-num">92</span>
+<span class="mti-surah-info"><span class="name">الليل</span><span class="ayat">21 آية</span></span>
+</a>
+<a href="mushaf-tajweed-93.html" class="mti-surah-card">
+<span class="mti-surah-num">93</span>
+<span class="mti-surah-info"><span class="name">الضحى</span><span class="ayat">11 آية</span></span>
+</a>
+<a href="mushaf-tajweed-94.html" class="mti-surah-card">
+<span class="mti-surah-num">94</span>
+<span class="mti-surah-info"><span class="name">الشرح</span><span class="ayat">8 آية</span></span>
+</a>
+<a href="mushaf-tajweed-95.html" class="mti-surah-card">
+<span class="mti-surah-num">95</span>
+<span class="mti-surah-info"><span class="name">التين</span><span class="ayat">8 آية</span></span>
+</a>
+<a href="mushaf-tajweed-96.html" class="mti-surah-card">
+<span class="mti-surah-num">96</span>
+<span class="mti-surah-info"><span class="name">العلق</span><span class="ayat">19 آية</span></span>
+</a>
+<a href="mushaf-tajweed-97.html" class="mti-surah-card">
+<span class="mti-surah-num">97</span>
+<span class="mti-surah-info"><span class="name">القدر</span><span class="ayat">5 آية</span></span>
+</a>
+<a href="mushaf-tajweed-98.html" class="mti-surah-card">
+<span class="mti-surah-num">98</span>
+<span class="mti-surah-info"><span class="name">البينة</span><span class="ayat">8 آية</span></span>
+</a>
+<a href="mushaf-tajweed-99.html" class="mti-surah-card">
+<span class="mti-surah-num">99</span>
+<span class="mti-surah-info"><span class="name">الزلزلة</span><span class="ayat">8 آية</span></span>
+</a>
+<a href="mushaf-tajweed-100.html" class="mti-surah-card">
+<span class="mti-surah-num">100</span>
+<span class="mti-surah-info"><span class="name">العاديات</span><span class="ayat">11 آية</span></span>
+</a>
+<a href="mushaf-tajweed-101.html" class="mti-surah-card">
+<span class="mti-surah-num">101</span>
+<span class="mti-surah-info"><span class="name">القارعة</span><span class="ayat">11 آية</span></span>
+</a>
+<a href="mushaf-tajweed-102.html" class="mti-surah-card">
+<span class="mti-surah-num">102</span>
+<span class="mti-surah-info"><span class="name">التكاثر</span><span class="ayat">8 آية</span></span>
+</a>
+<a href="mushaf-tajweed-103.html" class="mti-surah-card">
+<span class="mti-surah-num">103</span>
+<span class="mti-surah-info"><span class="name">العصر</span><span class="ayat">3 آية</span></span>
+</a>
+<a href="mushaf-tajweed-104.html" class="mti-surah-card">
+<span class="mti-surah-num">104</span>
+<span class="mti-surah-info"><span class="name">الهمزة</span><span class="ayat">9 آية</span></span>
+</a>
+<a href="mushaf-tajweed-105.html" class="mti-surah-card">
+<span class="mti-surah-num">105</span>
+<span class="mti-surah-info"><span class="name">الفيل</span><span class="ayat">5 آية</span></span>
+</a>
+<a href="mushaf-tajweed-106.html" class="mti-surah-card">
+<span class="mti-surah-num">106</span>
+<span class="mti-surah-info"><span class="name">قريش</span><span class="ayat">4 آية</span></span>
+</a>
+<a href="mushaf-tajweed-107.html" class="mti-surah-card">
+<span class="mti-surah-num">107</span>
+<span class="mti-surah-info"><span class="name">الماعون</span><span class="ayat">7 آية</span></span>
+</a>
+<a href="mushaf-tajweed-108.html" class="mti-surah-card">
+<span class="mti-surah-num">108</span>
+<span class="mti-surah-info"><span class="name">الكوثر</span><span class="ayat">3 آية</span></span>
+</a>
+<a href="mushaf-tajweed-109.html" class="mti-surah-card">
+<span class="mti-surah-num">109</span>
+<span class="mti-surah-info"><span class="name">الكافرون</span><span class="ayat">6 آية</span></span>
+</a>
+<a href="mushaf-tajweed-110.html" class="mti-surah-card">
+<span class="mti-surah-num">110</span>
+<span class="mti-surah-info"><span class="name">النصر</span><span class="ayat">3 آية</span></span>
+</a>
+<a href="mushaf-tajweed-111.html" class="mti-surah-card">
+<span class="mti-surah-num">111</span>
+<span class="mti-surah-info"><span class="name">المسد</span><span class="ayat">5 آية</span></span>
+</a>
+<a href="mushaf-tajweed-112.html" class="mti-surah-card">
+<span class="mti-surah-num">112</span>
+<span class="mti-surah-info"><span class="name">الإخلاص</span><span class="ayat">4 آية</span></span>
+</a>
+<a href="mushaf-tajweed-113.html" class="mti-surah-card">
+<span class="mti-surah-num">113</span>
+<span class="mti-surah-info"><span class="name">الفلق</span><span class="ayat">5 آية</span></span>
+</a>
+<a href="mushaf-tajweed-114.html" class="mti-surah-card">
+<span class="mti-surah-num">114</span>
+<span class="mti-surah-info"><span class="name">الناس</span><span class="ayat">6 آية</span></span>
+</a>
+</div>
+
+<h2 class="mti-block-title">دليل أحكام التجويد الكامل</h2>
+<p class="mti-block-sub">تعلَّم كل قاعدة بالتفصيل — من المقدّمات إلى متون التجويد المُحفَّظة.</p>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-book-open"></i><h3>مقدّمات علم التجويد</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/virtue-reading-quran.html" class="mti-edu-link"><i class="fas fa-quran"></i>فضل قراءة القرآن</a>
+<a href="Tajweed/Tajweed-Science.html" class="mti-edu-link"><i class="fas fa-graduation-cap"></i>علم التجويد</a>
+<a href="Tajweed/Levels-Quran-recitation.html" class="mti-edu-link"><i class="fas fa-layer-group"></i>مراتب القراءة</a>
+<a href="Tajweed/lahn-telawah.html" class="mti-edu-link"><i class="fas fa-exclamation-triangle"></i>اللحن في التلاوة</a>
+<a href="Tajweed/seven-letters.html" class="mti-edu-link"><i class="fas fa-font"></i>الأحرف السبعة</a>
+<a href="Tajweed/alqiraat.html" class="mti-edu-link"><i class="fas fa-book-reader"></i>علم القراءات</a>
+<a href="Tajweed/Etiquette-reciting-Quran.html" class="mti-edu-link"><i class="fas fa-hands"></i>آداب التلاوة</a>
+<a href="Tajweed/Istihaadah-basmalah.html" class="mti-edu-link"><i class="fas fa-pray"></i>الاستعاذة والبسملة</a>
+<a href="Tajweed/surahs-ayat.html" class="mti-edu-link"><i class="fas fa-list"></i>أقسام القرآن</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-microphone-alt"></i><h3>مخارج وصفات الحروف</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/letter-exits.html" class="mti-edu-link"><i class="fas fa-volume-up"></i>مخرج الحرف</a>
+<a href="Tajweed/Letters-names.html" class="mti-edu-link"><i class="fas fa-signature"></i>ألقاب الحروف</a>
+<a href="Tajweed/capital-letter-exits.html" class="mti-edu-link"><i class="fas fa-map-marker-alt"></i>المخارج الرئيسية</a>
+<a href="Tajweed/qualities-letters.html" class="mti-edu-link"><i class="fas fa-sliders-h"></i>صفات الحروف</a>
+<a href="Tajweed/adjectives-antonyms.html" class="mti-edu-link"><i class="fas fa-balance-scale"></i>الصفات المتضادة</a>
+<a href="Tajweed/adjectives-not-antonyms.html" class="mti-edu-link"><i class="fas fa-circle"></i>صفات لا ضدّ لها</a>
+<a href="Tajweed/letter-exits-sifat.html" class="mti-edu-link"><i class="fas fa-table"></i>جدول المخارج</a>
+<a href="Tajweed/tafkheem.html" class="mti-edu-link"><i class="fas fa-weight-hanging"></i>حروف الاستعلاء</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-wave-square"></i><h3>القلقلة وأحكام اللام</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/qalqalah.html" class="mti-edu-link"><i class="fas fa-wave-square"></i>القلقلة</a>
+<a href="Tajweed/ahkam-allam.html" class="mti-edu-link"><i class="fas fa-adjust"></i>أحكام اللام</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-compress-alt"></i><h3>إدغام الحروف</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/idgham.html" class="mti-edu-link"><i class="fas fa-info-circle"></i>تعريف الإدغام</a>
+<a href="Tajweed/idgham-kabeer.html" class="mti-edu-link"><i class="fas fa-sitemap"></i>أقسام الإدغام</a>
+<a href="Tajweed/almutamathilin.html" class="mti-edu-link"><i class="fas fa-equals"></i>إدغام المتماثلين</a>
+<a href="Tajweed/almutaqaribin.html" class="mti-edu-link"><i class="fas fa-arrows-alt-h"></i>إدغام المتقاربين</a>
+<a href="Tajweed/almutajanisin.html" class="mti-edu-link"><i class="fas fa-object-group"></i>إدغام المتجانسين</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-pause-circle"></i><h3>أحكام النون الساكنة والتنوين</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/noon-sakenah.html" class="mti-edu-link"><i class="fas fa-play-circle"></i>النون الساكنة والتنوين</a>
+<a href="Tajweed/idhar.html" class="mti-edu-link"><i class="fas fa-eye"></i>الإظهار</a>
+<a href="Tajweed/idgaam-noon.html" class="mti-edu-link"><i class="fas fa-compress-alt"></i>الإدغام</a>
+<a href="Tajweed/iqlaab.html" class="mti-edu-link"><i class="fas fa-exchange-alt"></i>الإقلاب</a>
+<a href="Tajweed/ikhfaa.html" class="mti-edu-link"><i class="fas fa-low-vision"></i>الإخفاء</a>
+<a href="Tajweed/ghonnah.html" class="mti-edu-link"><i class="fas fa-music"></i>الغنّة</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-pause-circle"></i><h3>أحكام الميم الساكنة</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/meem-sakenah.html" class="mti-edu-link"><i class="fas fa-play-circle"></i>الميم الساكنة</a>
+<a href="Tajweed/‏‏meem-idgham.html" class="mti-edu-link"><i class="fas fa-compress-alt"></i>الإدغام الشفوي</a>
+<a href="Tajweed/‏‏meem-ikhfaa.html" class="mti-edu-link"><i class="fas fa-low-vision"></i>الإخفاء الشفوي</a>
+<a href="Tajweed/‏‏meem-idhar.html" class="mti-edu-link"><i class="fas fa-eye"></i>الإظهار الشفوي</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-arrows-alt-h"></i><h3>أحكام المدّ</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/almodood.html" class="mti-edu-link"><i class="fas fa-sitemap"></i>أقسام المدّ</a>
+<a href="Tajweed/mad-asli.html" class="mti-edu-link"><i class="fas fa-leaf"></i>المدّ الطبيعي</a>
+<a href="Tajweed/mad-albadal.html" class="mti-edu-link"><i class="fas fa-exchange-alt"></i>مدّ البدل</a>
+<a href="Tajweed/mad-mottasel.html" class="mti-edu-link"><i class="fas fa-link"></i>المدّ الواجب المتصل</a>
+<a href="Tajweed/‏‏mad-monfasel.html" class="mti-edu-link"><i class="fas fa-unlink"></i>المدّ الجائز المنفصل</a>
+<a href="Tajweed/mad-lazem.html" class="mti-edu-link"><i class="fas fa-grip-lines"></i>المدّ اللازم</a>
+<a href="Tajweed/mad-aredh-lilsokon.html" class="mti-edu-link"><i class="fas fa-pause"></i>المدّ العارض للسكون</a>
+<a href="Tajweed/mad-selah.html" class="mti-edu-link"><i class="fas fa-wave-square"></i>مدّ الصلة</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-font"></i><h3>أحكام الراءات</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/ahkam-alraa.html" class="mti-edu-link"><i class="fas fa-info-circle"></i>أحكام الراء</a>
+<a href="Tajweed/tafkheem-alraa.html" class="mti-edu-link"><i class="fas fa-weight-hanging"></i>تفخيم الراء</a>
+<a href="Tajweed/tarqeeq-alraa.html" class="mti-edu-link"><i class="fas fa-feather-alt"></i>ترقيق الراء</a>
+<a href="Tajweed/jawaz-tafkheem-tarqeeq.html" class="mti-edu-link"><i class="fas fa-random"></i>جواز الوجهين</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-stop-circle"></i><h3>أحكام الوقف والابتداء</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/alwaqf.html" class="mti-edu-link"><i class="fas fa-info-circle"></i>أحكام الوقف</a>
+<a href="Tajweed/alsakt.html" class="mti-edu-link"><i class="fas fa-pause"></i>السكت</a>
+<a href="Tajweed/waqf-kafi-tam-hasan.html" class="mti-edu-link"><i class="fas fa-sitemap"></i>أنواع الوقف</a>
+<a href="Tajweed/rawam-ishmam.html" class="mti-edu-link"><i class="fas fa-volume-mute"></i>الروم والإشمام</a>
+<a href="Tajweed/hamzat-alwasl.html" class="mti-edu-link"><i class="fas fa-font"></i>همزتا القطع والوصل</a>
+<a href="Tajweed/waqf-quran.html" class="mti-edu-link"><i class="fas fa-map-signs"></i>علامات الوقف</a>
+</div>
+</div>
+<div class="mti-edu-section">
+<div class="mti-edu-header"><i class="fas fa-scroll"></i><h3>متون التجويد</h3></div>
+<div class="mti-edu-grid">
+<a href="Tajweed/aljazariah.html" class="mti-edu-link"><i class="fas fa-book"></i>متن الجزرية</a>
+<a href="Tajweed/tohfat-alatfal.html" class="mti-edu-link"><i class="fas fa-book"></i>متن تحفة الأطفال</a>
+<a href="Tajweed/alshatibieah.html" class="mti-edu-link"><i class="fas fa-book"></i>متن الشاطبية</a>
+</div>
+</div>
+
+</div>
+
+<br />
+<center> <a href="quran-search/index.html"><p class="p4l">الباحث القرآني | البحث في القرآن الكريم</p></a>
+<br />
+Wednesday, December  2, 2026 <br />
+<p class="p5">لا تنسنا من دعوة صالحة بظهر الغيب</p>
+</center>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4 sidebar-widgets">
+<div class="widget-wrap">
+<div class="single-sidebar-widget search-widget">
+<form class="search-form" action="quran-search/search.html">
+<input placeholder="البحث في القرآن" type="text" id="search_box" name="search_word" class='search_box' value="" />
+<button type="submit" title="بحث"><span class="lnr lnr-magnifier"></span></button>
+</form>
+</div>
+<div class="single-sidebar-widget user-info-widget">
+<img loading="lazy" src="../img/blog/quran.png" alt="القرآن الكريم">
+<a href="fahras.html"><p class="p4l">القرآن الكريم كاملا</p></a>
+<p>
+المصحف الشريف
+</p>
+</div>
+<div class="single-sidebar-widget popular-post-widget">
+<p class="popular-title p4">قراء مميزون</p>
+<div class="popular-post-list">
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/Al-Ghamdi.html"><img loading="lazy" class="img-fluid" src="../img/external/8527cf694f379425e43b9a4fe54b6cfb.jpg" alt="سعد الغامدي"></a>
+</div>
+<div class="details">
+<a href="mp3/Al-Ghamdi.html"><p class="p6">سعد الغامدي القرآن الكريم mp3</p></a>
+<p>المصحف كامل</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/Abdulbaset.html"><img loading="lazy" class="img-fluid" src="../img/external/5295ae7c08e4ebdc7eda3ddb5c6c0a19.jpg" alt="عبد الباسط عبد الصمد"></a>
+</div>
+<div class="details">
+<a href="mp3/Abdulbaset.html"><p class="p6">الشيخ عبد الباسط عبد الصمد mp3</p></a>
+<p>المصحف المجود كامل</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/maher.html"><img loading="lazy" class="img-fluid" src="../img/external/abcc9949d0419ef1f0963a54aef06397.jpg" alt="ماهر المعيقلي"></a>
+</div>
+<div class="details">
+<a href="mp3/maher.html"><p class="p6">القرآن الكريم ماهر المعيقلي mp3</p></a>
+<p>المصحف كامل</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/Al-Dosari/index.html"><img loading="lazy" class="img-fluid" src="../img/external/323e173f4833680898f51240bedd4973.jpg" alt="ياسر الدوسري"></a>
+</div>
+<div class="details">
+<a href="mp3/Al-Dosari/index.html"><p class="p6">الشيخ ياسر الدوسري mp3</p></a>
+<p>المصحف المرتل</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="quran-mp3-qari-1.html"><img loading="lazy" class="img-fluid" src="../img/external/8e9dbe0ed53280be5398167d1ccc8b7b.jpg" alt="اسلام صبحي"></a>
+</div>
+<div class="details">
+<a href="quran-mp3-qari-1.html"><p class="p6">الشيخ اسلام صبحي mp3</p></a>
+<p>تلاوات خاشعة</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/aljalil.html"><img loading="lazy" class="img-fluid" src="../img/external/9b2636f5bbf7ef72abdb817018e96a4d.jpg" alt="خالد الجليل"></a>
+</div>
+<div class="details">
+<a href="mp3/aljalil.html"><p class="p6">الشيخ خالد الجليل القرآن mp3</p></a>
+<p>المصحف كامل</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/Fares.html"><img loading="lazy" class="img-fluid" src="../img/external/2b28aef3f9678b7cd89315d5ffceba2f.jpg" alt="فارس عباد"></a>
+</div>
+<div class="details">
+<a href="mp3/Fares.html"><p class="p6">فارس عباد القرآن الكريم mp3</p></a>
+<p>المصحف كامل</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/Hassan-Saleh/index.html"><img loading="lazy" class="img-fluid" src="../img/external/de016366fb22e40d2db58a122305c05e.jpg" alt="حسن صالح"></a>
+</div>
+<div class="details">
+<a href="mp3/Hassan-Saleh/index.html"><p class="p6">الشيخ حسن صالح mp3</p></a>
+<p>المصحف المرتل</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="mp3/Al-Ajmy.html"><img loading="lazy" class="img-fluid" src="../img/external/b19f03a9f2f09c46afbfd4f03727aee7.jpg" alt="احمد العجمي"></a>
+</div>
+<div class="details">
+<a href="mp3/Al-Ajmy.html"><p class="p6">الشيخ احمد العجمي mp3</p></a>
+<p>المصحف كامل</p>
+</div>
+</div>
+</div>
+</div>
+<div class="single-sidebar-widget post-category-widget">
+<p class="category-title p4">اخترنا لكم</p>
+<ul class="cat-list">
+<li>
+<a href="quran-search/quran.html" class="d-flex justify-content-between">
+<p>سور القران الكريم مكتوبة</p>
+<p>114</p>
+</a>
+</li>
+<li>
+<a href="Radio-Quran-Cairo.html" class="d-flex justify-content-between">
+<p>اذاعة القران الكريم من القاهرة بث مباشر</p>
+<p>راديو</p>
+</a>
+</li>
+<li>
+<a href="quran-mp3-english.html" class="d-flex justify-content-between">
+<p>quran mp3 download</p>
+<p>english</p>
+</a>
+</li>
+<li>
+<a href="aya-56-sora-33.html" class="d-flex justify-content-between">
+<p>إن الله وملائكته يصلون على النبي </p>
+</a>
+</li>
+<li>
+<a href="aya-35-sora-24.html" class="d-flex justify-content-between">
+<p>الله نور السموات والأرض </p>
+<p>آية النور</p>
+</a>
+</li>
+<li>
+<a href="quran-search/chapter-30.html" class="d-flex justify-content-between">
+<p>جزء عم مكتوب - الجزء 30</p>
+<p>كامل</p>
+</a>
+</li>
+<li>
+<a href="Ayat-alKursi.html" class="d-flex justify-content-between">
+<p>آية الكرسي مكتوبة</p>
+<p>كاملة</p>
+</a>
+</li>
+<li>
+<a href="surah-baqarah-last-ayat.html" class="d-flex justify-content-between">
+<p>اواخر سورة البقرة</p>
+<p>مكتوبة</p>
+</a>
+</li>
+</ul>
+</div>
+<div class="single-sidebar-widget tag-cloud-widget">
+<p class="tagcloud-title p4">سور للقراءة</p>
+<ul>
+<li><a href="2.html">سورة البقرة</a></li>
+<li><a href="3.html">آل عمران</a></li>
+<li><a href="4.html">النساء</a></li>
+<li><a href="5.html">المائدة</a></li>
+<li><a href="12.html">يوسف</a></li>
+<li><a href="14.html">ابراهيم</a></li>
+<li><a href="15.html">الحجر</a></li>
+<li><a href="18.html">سورة الكهف</a></li>
+<li><a href="19.html">مريم</a></li>
+<li><a href="22.html">الحج</a></li>
+<li><a href="28.html">القصص</a></li>
+<li><a href="29.html">العنكبوت</a></li>
+<li><a href="32.html">السجدة</a></li>
+<li><a href="36.html">سورة يس</a></li>
+<li><a href="44.html">الدخان</a></li>
+<li><a href="48.html">الفتح</a></li>
+<li><a href="49.html">الحجرات</a></li>
+<li><a href="50.html">سورة ق</a></li>
+<li><a href="53.html">النجم</a></li>
+<li><a href="55.html">الرحمن</a></li>
+<li><a href="56.html">الواقعة</a></li>
+<li><a href="59.html">الحشر</a></li>
+<li><a href="67.html">سورة الملك</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="cta-one-area relative section-gap">
+<div class="container">
+<div class="overlay overlay-bg"></div>
+<div class="row justify-content-center">
+<div class="wrap">
+<b style="color:#fff!important;font-size:36px;font-weight:bold;position:relative">الحمد والشكر لله ﷻ</b>
+<p>
+تم تأسيس موقع سورة قرآن كبادرة متواضعة بهدف خدمة الكتاب العزيز والسنة المطهرة والدعوة إلى الله وتيسير العلوم الشرعية على منهاج القرآن والسنة, نحمد الله تعالى ونشكره على فضله, ونسأله سبحانه أن يتقبل منا ويجعل أعمالنا خالصة لوجهه الكريم وأن يرزقنا دوام التوفيق والنجاح، إنه هو الولي الحميد.<BR>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer-area section-gap">
+<div class="container">
+<div class="row">
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">صفحات مهمة</p>
+<ul>
+<li><a href="privacy.html">سياسة الخصوصية</a></li>
+<li><a href="terms.html">شروط الاستخدام</a></li>
+<li><a href="about.html">نبذة عن موقعنا</a></li>
+<li><a href="contact.html">الاتصال بنا</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">أقسام الموقع</p>
+<ul>
+<li><a href="quran-search/index.html">الباحث القرآني</a></li>
+<li><a href="Hadiths.html">أحاديث نبوية</a></li>
+<li><a href="Surah-translation/Translating-meanings-Quran.html">ترجمات القرآن</a></li>
+<li><a href="Download-Quran-mp3.html">القرآن الكريم mp3</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">فهارس القرآن</p>
+<ul>
+<li><a href="fahras.html">فهرس القرآن</a></li>
+<li><a href="quran-search/chapter.html">فهرس الأجزاء</a></li>
+<li><a href="Ahzab-alquran.html">فهرس الأحزاب</a></li>
+<li><a href="pages.html">فهرس الصفحات</a></li> </ul>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">روابط تهمكم</p>
+<ul>
+<li><a href="quran-pdf.html">القرآن الكريم pdf</a></li>
+<li><a href="quran-search/quran.html">سور القرآن الكريم</a></li>
+<li><a href="Tajweed/index.html">أحكام التجويد</a></li>
+<li><a href="irabu-alquran.html">إعراب القرآن الكريم</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-4 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<p class="p4w">نبذة عن موقعنا</p>
+<p>إن موقع سورة قرآن هو موقع اسلامي على منهاج الكتاب و السنة , يقدم القرآن الكريم مكتوب بالرسم العثماني بعدة روايات بالاضافة للعديد من التفاسير و ترجمات المعاني مع امكانية الاستماع و التحميل للقرآن الكريم بصوت أشهر قراء العالم الاسلامي .</p>
+</div>
+</div>
+</div>
+<div class="footer-bottom row align-items-center justify-content-between">
+<p class="footer-text m-0 col-lg-6 col-md-12">
+الحقوق محفوظة لكل مسلم &copy;2016 - 2026 موقع <a href="" target="_blank">القرآن الكريم</a></p>
+</div>
+</div>
+</footer>
+<link rel="stylesheet" href="../css/linearicons.css">
+<link rel="stylesheet" href="../css/font-awesome.min.css">
+<link rel="stylesheet" href="../page/fonts.css" type="text/css" charset="utf-8" />
+
+<script src="../js/vendor/jquery-3.7.1.min.js"></script>
+<script src="../js/superfish.min.js"></script>
+
+
+<script src="../js/main.js"></script><script src="../service-worker.js"></script>
+<link rel="stylesheet" href="templates/lite1/css/c-css.html" type="text/css" media="screen" />
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$("#reciter_ayates").change(function(){src="../$(this).val();var" a=$("#player");$("#mp3ppl").attr("src",src);a[0].pause();a[0].load();a[0].play()})});/*]]>*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){if(!$.fn.mediaelementplayer)return;$("audio").mediaelementplayer({features:["playpause","progress","current","duration","volume"],audioVolume:"horizontal",audioWidth:400,audioHeight:45});$("#reciter_ayates").on("change",function(a){player.pause();player.setSrc($(this).val());player.play();src="$(this).val()})});/*]].html">*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$(".sura_sel").change(function(){var b=$(this).val();var a="id="+b;$.ajax({type:"POST",url:"ajax_aya.php",data:a,cache:false,success:function(c){$(".aya_sel").html(c)}})})});/*]]>*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$("legend").click(function(){$(this).children("b").toggleClass("collapsed");$(this).nextAll("div.content").slideToggle(500)});$("fieldset.topleft1 legend").children("b").addClass("collapsed");$("fieldset.topleft1 legend").nextAll("div.content").hide();$("fieldset.topleft2 legend").children("b").addClass("collapsed");$("fieldset.topleft2 legend").nextAll("div.content").hide()});/*]]>*/</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63be19f3974adfb',t:'MTc5NjIzMDc1OA=='};var l=window.parent.location,o;try{o=new url("../l.origin").origin}catch(e){try{o=new url("../new URL(l.href").origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63be19f3974adfb',a=document.createElement('script');a.src="o.html" url("../u,o").href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html></body></html>

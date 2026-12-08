@@ -1,0 +1,4021 @@
+<!DOCTYPE html>
+<html lang=ru dir=ltr class=no-js>
+<head>
+<meta name=viewport content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel=icon href="../img/favicon.png" type=image/png>
+<link rel=apple-touch-icon sizes=180x180 href="../img/icon/apple-touch-icon.png">
+<link rel=icon type=image/png sizes=32x32 href="../img/icon/32x32.png">
+<link rel=icon type=image/png sizes=16x16 href="../img/icon/16x16.png">
+<link rel=manifest href="../img/icon/manifest.json">
+<meta name=theme-color content=#218756>
+<meta charset=UTF-8>
+<title>99 имён Аллаха (Асмауль-Хусна) – значения и транслитерация</title>
+<meta name=description content="99 прекрасных имён Аллаха (Асмауль-Хусна) из Корана с арабским текстом, транслитерацией и значением на русском.">
+<meta name=keywords content="99 имён Аллаха,Асмауль-Хусна,прекрасные имена Аллаха,имена Аллаха значение,имена Аллаха в Коране">
+<link rel=canonical href="99-Names-of-Allah-ru.html" />
+<link rel=stylesheet href="../css/bootstrap.css">
+<link rel=stylesheet href="../css/main.css">
+<link rel=stylesheet href="../templates/lite1/css/img.css" type=text/css media=screen />
+
+
+
+<style>
+:root {
+  --em-dark:   #0d2318;
+  --em-mid:    #1a3a2a;
+  --em-gold:   #b8860b;
+  --em-gold-l: #d4af37;
+  --em-ivory:  #fdf8f0;
+  --em-ink:    #1a1a18;
+  --em-muted:  #6b6456;
+  --em-accent: #1d6a5a;
+  --em-shadow: 0 2px 12px rgba(13,35,24,.10), 0 8px 32px rgba(13,35,24,.06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--em-ivory); color: var(--em-ink); }
+
+/* ---- Section wrapper ---- */
+.names-section {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+.names-section-title {
+  font-family: "Scheherazade New", "Traditional Arabic", tahoma, serif;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  color: var(--em-accent);
+  text-align: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  position: relative;
+}
+.names-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--em-gold-l), transparent);
+}
+.names-intro-text {
+  text-align: center;
+  color: var(--em-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 820px;
+  margin: 8px auto 30px;
+  background: #fff;
+  border: 1px solid #e8ddc8;
+  border-radius: 12px;
+  padding: 14px 20px;
+}
+
+/* ---- Names grid 2 cols ---- */
+.names-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 600px) { .names-grid { grid-template-columns: 1fr; } }
+
+.name-hex-card {
+  background: #fff;
+  border: 1px solid #e8ddc8;
+  border-radius: 12px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--em-ink);
+  transition: all .22s ease;
+  box-shadow: 0 1px 4px rgba(13,35,24,.05);
+  position: relative;
+  overflow: hidden;
+}
+[dir="rtl"] .name-hex-card { border-right: 4px solid var(--em-gold); }
+[dir="ltr"] .name-hex-card { border-left: 4px solid var(--em-gold); }
+.name-hex-card:hover {
+  border-color: var(--em-gold-l);
+  box-shadow: 0 4px 18px rgba(180,134,11,.18);
+  transform: translateY(-2px);
+  color: var(--em-ink);
+  text-decoration: none;
+}
+.name-hex-num {
+  min-width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--em-accent), #2d8a72);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  flex-shrink: 0;
+}
+/* الاسم العربي الرئيسي — كبير ومميّز دائماً */
+.name-hex-primary {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--em-dark);
+  line-height: 1.2;
+  flex: 1;
+  min-width: 0;
+}
+/* الاسم الثانوي: الترجمة أو الاسم الإنجليزي */
+.name-hex-secondary {
+  font-size: 18px;
+  font-family: "Scheherazade New", "Traditional Arabic", tahoma, serif;
+  color: var(--em-accent);
+  font-weight: 600;
+  max-width: 120px;
+  flex-shrink: 0;
+  text-align: center;
+  background: var(--em-ivory);
+  border-radius: 8px;
+  padding: 3px 8px;
+  word-break: break-word;
+}
+
+/* ---- Compound names ---- */
+.compound-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 700px) { .compound-grid { grid-template-columns: repeat(2,1fr) !important; } }
+@media (max-width: 600px) { .compound-num {display: none !important; } .compound-arabic  {font-size: 19px !important;} }
+
+.compound-item {
+  background: #fff;
+  border: 1px solid #e8ddc8;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: background .18s, box-shadow .18s;
+}
+.compound-item:hover {
+  background: #fef5e8;
+  box-shadow: 0 3px 12px rgba(180,134,11,.12);
+}
+.compound-num {
+  font-size: 11px;
+  color: #fff;
+  background: var(--em-gold);
+  font-weight: 700;
+  min-width: 28px; height: 24px;
+  border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.compound-content { flex: 1; min-width: 0; }
+/* الاسم العربي المركّب — كبير ومميّز دائماً */
+.compound-arabic {
+  font-family: "Scheherazade New", "Traditional Arabic", tahoma, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--em-dark);
+  line-height: 1.5;
+  direction: rtl;
+  display: block;
+  margin-bottom: 2px;
+}
+/* الترجمة أسفل الاسم العربي للغات الأخرى */
+.compound-trans {
+  font-size: 13px;
+  color: var(--em-muted);
+  font-style: italic;
+  line-height: 1.5;
+  display: block;
+}
+
+/* ---- Sunnah grid ---- */
+.sunnah-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 700px) { .sunnah-grid { grid-template-columns: repeat(2,1fr); } }
+
+.sunnah-item {
+  background: #fff;
+  border: 1px solid #e8ddc8;
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+  transition: all .2s;
+}
+.sunnah-item:hover {
+  background: linear-gradient(135deg, #fef5e8, #fff8f0);
+  box-shadow: 0 3px 12px rgba(180,134,11,.12);
+}
+/* الاسم العربي من السنة — كبير مميّز دائماً */
+.sunnah-arabic {
+  font-family: "Scheherazade New", "Traditional Arabic", tahoma, serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--em-accent);
+  direction: rtl;
+  display: block;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+/* الترجمة للغات الأخرى تحت الاسم العربي */
+.sunnah-trans {
+  font-size: 12px;
+  color: var(--em-muted);
+  font-style: italic;
+  line-height: 1.5;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ---- Detail cards ---- */
+.detail-card {
+  background: #fff;
+  border: 1px solid #e8ddc8;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: var(--em-shadow);
+  scroll-margin-top: 80px;
+}
+.detail-card-head {
+  background: linear-gradient(135deg, var(--em-mid) 0%, var(--em-accent) 100%);
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.detail-card-num {
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  font-size: 12px; font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 12px;
+  flex-shrink: 0;
+}
+.detail-card-arabic {
+  font-family: "Scheherazade New", "Traditional Arabic", tahoma, serif;
+  font-size: 30px; font-weight: 700;
+  color: var(--em-gold-l);
+  flex: 1; text-align: center; direction: rtl;
+}
+.detail-card-trans {
+  font-size: 15px; font-weight: 600;
+  color: rgba(255,255,255,.85);
+  text-align: center;
+  flex: 1;
+}
+.detail-card-body { padding: 20px 22px; }
+
+/* النطق الصوتي */
+.detail-phonetic {
+  background: linear-gradient(135deg, #f0f7f4, #e8f3ef);
+  border: 1px solid #c8ddd6;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  direction: ltr;
+}
+.detail-phonetic-label {
+  font-size: 11px; font-weight: 700;
+  color: var(--em-accent);
+  text-transform: uppercase; letter-spacing: 1px;
+  display: block; margin-bottom: 4px;
+}
+.detail-phonetic-text {
+  font-family: "Inter", sans-serif;
+  font-size: 17px; color: #2d4a40;
+  font-style: italic; letter-spacing: .5px; line-height: 1.6;
+}
+
+/* المعنى */
+.detail-meaning {
+  background: var(--em-ivory);
+  border: 1px solid #e8ddc8;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.detail-meaning-label {
+  font-size: 11px; font-weight: 700;
+  color: var(--em-gold);
+  text-transform: uppercase; letter-spacing: 1px;
+  display: block; margin-bottom: 8px;
+}
+.detail-meaning-text {
+  font-family: "Scheherazade New", "Traditional Arabic", tahoma, serif;
+  font-size: 20px; line-height: 1.9; color: var(--em-ink);
+}
+[dir="rtl"] .detail-meaning-text { text-align: right; }
+[dir="ltr"] .detail-meaning-text { text-align: left; }
+
+/* ---- مبدّل اللغة ---- */
+.lang-switcher {
+  background: #fff;
+  border: 1px solid #e8ddc8;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+}
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 15px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #d8cdb8;
+  color: var(--em-muted);
+  background: var(--em-ivory);
+  transition: all .2s;
+}
+.lang-btn:hover, .lang-btn.active {
+  background: var(--em-accent); color: #fff;
+  border-color: var(--em-accent); text-decoration: none;
+}
+
+/* ---- Divider ---- */
+.em-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 38px 0 26px;
+}
+.em-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d8cdb8); }
+.em-divider-line.r { background: linear-gradient(90deg, #d8cdb8, transparent); }
+.em-divider-icon { color: var(--em-gold-l); font-size: 18px; flex-shrink: 0; }
+
+/* ---- Back to top ---- */
+.back-top {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 14px; border-radius: 999px;
+  background: var(--em-accent); color: #fff;
+  text-decoration: none; font-size: 12px; font-weight: 600;
+  transition: background .2s;
+}
+.back-top:hover { background: var(--em-dark); color: #fff; text-decoration: none; }
+
+@media (max-width: 700px) {
+  .detail-card-arabic { font-size: 26px; }
+  .names-section { padding: 0 10px; }
+  .name-hex-primary { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+.detail-meaning-en {
+    background: #f0f7ff;
+    border: 1px solid #c8d8e8;
+    border-radius: 10px;
+	text-align: left;
+    padding: 14px 18px;
+    margin-top: 10px;
+}
+.detail-meaning-en-label {
+    font-size: 11px; font-weight: 700;
+    color: #2a6b8a;
+    text-transform: uppercase; letter-spacing: 1px;
+    display: block; margin-bottom: 8px;
+}
+.detail-meaning-en-text {
+    font-size: 15px; line-height: 1.9; color: var(--em-ink);
+}
+.sidebar-widgets {
+    display: none;
+}
+</style>
+
+<link rel="stylesheet" href="../css/sq-polish.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="سورة قرآن"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="99 имён Аллаха (Асмауль-Хусна) – значения и транслитерация"><meta property="og:description" content="99 прекрасных имён Аллаха (Асмауль-Хусна) из Корана с арабским текстом, транслитерацией и значением на русском."><meta property="og:url" content="/99-Names-of-Allah-ru.html"><meta property="og:image" content="/img/icon/apple-touch-icon.png"><meta name="twitter:card" content="summary">
+
+</head>
+<body style="text-align:left;"><script>if(localStorage.getItem('theme')=='dark')document.body.className+=' simple-dark-mode'</script>
+
+
+<header id=header role=banner>
+<div class="container main-menu">
+<div class="row align-items-center justify-content-between d-flex">
+<div id=logo>
+<a href="quran-russian.html"><img loading=lazy src="../img/logo2.svg" alt="Священный Коран" /></a>
+</div>
+<nav id=nav-menu-container>
+<ul class=nav-menu>
+<li><a href="quran-russian.html">Священный Коран</a></li>
+<li><a href="99-Names-of-Allah-ru.html">99 имён Аллаха</a></li>
+<li class=menu-has-children><a href=#>&#127760; ru</a><ul>
+<li><a href="99-Names-of-Allah-ar.html" >العربية</a></li>
+<li><a href="99-Names-of-Allah-en.html" >English</a></li>
+<li><a href="99-Names-of-Allah-tr.html" >Türkçe</a></li>
+<li><a href="99-Names-of-Allah-ru.html" style="font-weight:bold;color:#218756;">Русский</a></li>
+<li><a href="99-Names-of-Allah-id.html" >Bahasa Indonesia</a></li>
+<li><a href="99-Names-of-Allah-fa.html" >فارسی</a></li>
+<li><a href="99-Names-of-Allah-fr.html" >Français</a></li>
+<li><a href="99-Names-of-Allah-ur.html" >اردو</a></li>
+<li><a href="99-Names-of-Allah-bn.html" >বাংলা</a></li>
+</ul></li>
+</ul>
+</nav>
+</div>
+</div>
+</header>
+
+<section class="banner-area relative" id=home>
+<div class="overlay overlay-bg"></div>
+<div class=container>
+<div class="row d-flex align-items-center justify-content-center">
+<div class="about-content col-lg-12">
+<h1 style=font-size:28px class=text-white>99 имён Аллаха – Асмауль-Хусна</h1>
+<p class="text-white link-nav">
+<a href="quran-russian.html">Священный Коран</a>
+<span class="lnr lnr-arrow-left"></span>
+<a>99 имён Аллаха</a>
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="post-content-area single-post-area" style="direction: ltr;">
+<div class=container>
+<div class="names-section">
+
+<h2 class="names-section-title">Прекрасные имена Аллаха в Священном Коране</h2>
+
+<p class="names-intro-text" dir="ltr">99 прекрасных имён Аллаха (Асмауль-Хусна) из Священного Корана с арабским текстом, транслитерацией и значением на русском. «У Аллаха есть девяносто девять имён, тот, кто запомнит их, войдёт в Рай.» — Сахих аль-Бухари</p>
+
+<div class="names-grid">
+<a class="name-hex-card" href="#الله">
+  <span class="name-hex-num">1</span>
+    <span class="name-hex-primary">Аллах</span>
+    <span class="name-hex-secondary">الله</span>
+
+</a>
+<a class="name-hex-card" href="#الرحمن">
+  <span class="name-hex-num">2</span>
+    <span class="name-hex-primary">Ар-Рахман</span>
+    <span class="name-hex-secondary">الرحمن</span>
+
+</a>
+<a class="name-hex-card" href="#الرحيم">
+  <span class="name-hex-num">3</span>
+    <span class="name-hex-primary">Ар-Рахим</span>
+    <span class="name-hex-secondary">الرحيم</span>
+
+</a>
+<a class="name-hex-card" href="#الملك">
+  <span class="name-hex-num">4</span>
+    <span class="name-hex-primary">Аль-Малик</span>
+    <span class="name-hex-secondary">الملك</span>
+
+</a>
+<a class="name-hex-card" href="#القدوس">
+  <span class="name-hex-num">5</span>
+    <span class="name-hex-primary">Аль-Куддус</span>
+    <span class="name-hex-secondary">القدوس</span>
+
+</a>
+<a class="name-hex-card" href="#السلام">
+  <span class="name-hex-num">6</span>
+    <span class="name-hex-primary">Ас-Салям</span>
+    <span class="name-hex-secondary">السلام</span>
+
+</a>
+<a class="name-hex-card" href="#المؤمن">
+  <span class="name-hex-num">7</span>
+    <span class="name-hex-primary">Аль-Му'мин</span>
+    <span class="name-hex-secondary">المؤمن</span>
+
+</a>
+<a class="name-hex-card" href="#المهيمن">
+  <span class="name-hex-num">8</span>
+    <span class="name-hex-primary">Аль-Мухаймин</span>
+    <span class="name-hex-secondary">المهيمن</span>
+
+</a>
+<a class="name-hex-card" href="#العزيز">
+  <span class="name-hex-num">9</span>
+    <span class="name-hex-primary">Аль-Азиз</span>
+    <span class="name-hex-secondary">العزيز</span>
+
+</a>
+<a class="name-hex-card" href="#الجبار">
+  <span class="name-hex-num">10</span>
+    <span class="name-hex-primary">Аль-Джаббар</span>
+    <span class="name-hex-secondary">الجبار</span>
+
+</a>
+<a class="name-hex-card" href="#المتكبر">
+  <span class="name-hex-num">11</span>
+    <span class="name-hex-primary">Аль-Мутакаббир</span>
+    <span class="name-hex-secondary">المتكبر</span>
+
+</a>
+<a class="name-hex-card" href="#الخالق">
+  <span class="name-hex-num">12</span>
+    <span class="name-hex-primary">Аль-Халик</span>
+    <span class="name-hex-secondary">الخالق</span>
+
+</a>
+<a class="name-hex-card" href="#البارئ">
+  <span class="name-hex-num">13</span>
+    <span class="name-hex-primary">Аль-Бари</span>
+    <span class="name-hex-secondary">البارئ</span>
+
+</a>
+<a class="name-hex-card" href="#المصور">
+  <span class="name-hex-num">14</span>
+    <span class="name-hex-primary">Аль-Мусаввир</span>
+    <span class="name-hex-secondary">المصور</span>
+
+</a>
+<a class="name-hex-card" href="#الأول">
+  <span class="name-hex-num">15</span>
+    <span class="name-hex-primary">Аль-Авваль</span>
+    <span class="name-hex-secondary">الأول</span>
+
+</a>
+<a class="name-hex-card" href="#الآخر">
+  <span class="name-hex-num">16</span>
+    <span class="name-hex-primary">Аль-Ахир</span>
+    <span class="name-hex-secondary">الآخر</span>
+
+</a>
+<a class="name-hex-card" href="#الظاهر">
+  <span class="name-hex-num">17</span>
+    <span class="name-hex-primary">Аз-Захир</span>
+    <span class="name-hex-secondary">الظاهر</span>
+
+</a>
+<a class="name-hex-card" href="#الباطن">
+  <span class="name-hex-num">18</span>
+    <span class="name-hex-primary">Аль-Батын</span>
+    <span class="name-hex-secondary">الباطن</span>
+
+</a>
+<a class="name-hex-card" href="#المالك">
+  <span class="name-hex-num">19</span>
+    <span class="name-hex-primary">Аль-Малик</span>
+    <span class="name-hex-secondary">المالك</span>
+
+</a>
+<a class="name-hex-card" href="#المليك">
+  <span class="name-hex-num">20</span>
+    <span class="name-hex-primary">Аль-Малик</span>
+    <span class="name-hex-secondary">المليك</span>
+
+</a>
+<a class="name-hex-card" href="#الهادي">
+  <span class="name-hex-num">21</span>
+    <span class="name-hex-primary">Аль-Хади</span>
+    <span class="name-hex-secondary">الهادي</span>
+
+</a>
+<a class="name-hex-card" href="#السميع">
+  <span class="name-hex-num">22</span>
+    <span class="name-hex-primary">Ас-Сами'</span>
+    <span class="name-hex-secondary">السميع</span>
+
+</a>
+<a class="name-hex-card" href="#البصير">
+  <span class="name-hex-num">23</span>
+    <span class="name-hex-primary">Аль-Басыр</span>
+    <span class="name-hex-secondary">البصير</span>
+
+</a>
+<a class="name-hex-card" href="#الواسع">
+  <span class="name-hex-num">24</span>
+    <span class="name-hex-primary">Аль-Васи'</span>
+    <span class="name-hex-secondary">الواسع</span>
+
+</a>
+<a class="name-hex-card" href="#المحيط">
+  <span class="name-hex-num">25</span>
+    <span class="name-hex-primary">Аль-Мухит</span>
+    <span class="name-hex-secondary">المحيط</span>
+
+</a>
+<a class="name-hex-card" href="#علّام الغيوب">
+  <span class="name-hex-num">26</span>
+    <span class="name-hex-primary">Аллям аль-Гуюб</span>
+    <span class="name-hex-secondary">علّام الغيوب</span>
+
+</a>
+<a class="name-hex-card" href="#الشاكر">
+  <span class="name-hex-num">27</span>
+    <span class="name-hex-primary">Аш-Шаакир</span>
+    <span class="name-hex-secondary">الشاكر</span>
+
+</a>
+<a class="name-hex-card" href="#البر">
+  <span class="name-hex-num">28</span>
+    <span class="name-hex-primary">Аль-Барр</span>
+    <span class="name-hex-secondary">البر</span>
+
+</a>
+<a class="name-hex-card" href="#التواب">
+  <span class="name-hex-num">29</span>
+    <span class="name-hex-primary">Ат-Тавваб</span>
+    <span class="name-hex-secondary">التواب</span>
+
+</a>
+<a class="name-hex-card" href="#الرؤوف">
+  <span class="name-hex-num">30</span>
+    <span class="name-hex-primary">Ар-Рауф</span>
+    <span class="name-hex-secondary">الرؤوف</span>
+
+</a>
+<a class="name-hex-card" href="#الولي">
+  <span class="name-hex-num">31</span>
+    <span class="name-hex-primary">Аль-Вали</span>
+    <span class="name-hex-secondary">الولي</span>
+
+</a>
+<a class="name-hex-card" href="#المولى">
+  <span class="name-hex-num">32</span>
+    <span class="name-hex-primary">Аль-Мауля</span>
+    <span class="name-hex-secondary">المولى</span>
+
+</a>
+<a class="name-hex-card" href="#الرب">
+  <span class="name-hex-num">33</span>
+    <span class="name-hex-primary">Ар-Рабб</span>
+    <span class="name-hex-secondary">الرب</span>
+
+</a>
+<a class="name-hex-card" href="#الخلاق">
+  <span class="name-hex-num">34</span>
+    <span class="name-hex-primary">Аль-Халляк</span>
+    <span class="name-hex-secondary">الخلاق</span>
+
+</a>
+<a class="name-hex-card" href="#القدير">
+  <span class="name-hex-num">35</span>
+    <span class="name-hex-primary">Аль-Кадир</span>
+    <span class="name-hex-secondary">القدير</span>
+
+</a>
+<a class="name-hex-card" href="#النصير">
+  <span class="name-hex-num">36</span>
+    <span class="name-hex-primary">Ан-Насир</span>
+    <span class="name-hex-secondary">النصير</span>
+
+</a>
+<a class="name-hex-card" href="#الغني">
+  <span class="name-hex-num">37</span>
+    <span class="name-hex-primary">Аль-Гани</span>
+    <span class="name-hex-secondary">الغني</span>
+
+</a>
+<a class="name-hex-card" href="#الحميد">
+  <span class="name-hex-num">38</span>
+    <span class="name-hex-primary">Аль-Хамид</span>
+    <span class="name-hex-secondary">الحميد</span>
+
+</a>
+<a class="name-hex-card" href="#المجيد">
+  <span class="name-hex-num">39</span>
+    <span class="name-hex-primary">Аль-Маджид</span>
+    <span class="name-hex-secondary">المجيد</span>
+
+</a>
+<a class="name-hex-card" href="#الحق">
+  <span class="name-hex-num">40</span>
+    <span class="name-hex-primary">Аль-Хакк</span>
+    <span class="name-hex-secondary">الحق</span>
+
+</a>
+<a class="name-hex-card" href="#المبين">
+  <span class="name-hex-num">41</span>
+    <span class="name-hex-primary">Аль-Мубин</span>
+    <span class="name-hex-secondary">المبين</span>
+
+</a>
+<a class="name-hex-card" href="#القوي">
+  <span class="name-hex-num">42</span>
+    <span class="name-hex-primary">Аль-Кавий</span>
+    <span class="name-hex-secondary">القوي</span>
+
+</a>
+<a class="name-hex-card" href="#المتين">
+  <span class="name-hex-num">43</span>
+    <span class="name-hex-primary">Аль-Метин</span>
+    <span class="name-hex-secondary">المتين</span>
+
+</a>
+<a class="name-hex-card" href="#المنتقم">
+  <span class="name-hex-num">44</span>
+    <span class="name-hex-primary">Аль-Мунтаким</span>
+    <span class="name-hex-secondary">المنتقم</span>
+
+</a>
+<a class="name-hex-card" href="#العفو">
+  <span class="name-hex-num">45</span>
+    <span class="name-hex-primary">Аль-Афувв</span>
+    <span class="name-hex-secondary">العفو</span>
+
+</a>
+<a class="name-hex-card" href="#الغفور">
+  <span class="name-hex-num">46</span>
+    <span class="name-hex-primary">Аль-Гафур</span>
+    <span class="name-hex-secondary">الغفور</span>
+
+</a>
+<a class="name-hex-card" href="#الحليم">
+  <span class="name-hex-num">47</span>
+    <span class="name-hex-primary">Аль-Халим</span>
+    <span class="name-hex-secondary">الحليم</span>
+
+</a>
+<a class="name-hex-card" href="#القريب">
+  <span class="name-hex-num">48</span>
+    <span class="name-hex-primary">Аль-Кариб</span>
+    <span class="name-hex-secondary">القريب</span>
+
+</a>
+<a class="name-hex-card" href="#المجيب">
+  <span class="name-hex-num">49</span>
+    <span class="name-hex-primary">Аль-Муджиб</span>
+    <span class="name-hex-secondary">المجيب</span>
+
+</a>
+<a class="name-hex-card" href="#الحي">
+  <span class="name-hex-num">50</span>
+    <span class="name-hex-primary">Аль-Хайй</span>
+    <span class="name-hex-secondary">الحي</span>
+
+</a>
+<a class="name-hex-card" href="#القيوم">
+  <span class="name-hex-num">51</span>
+    <span class="name-hex-primary">Аль-Кайюм</span>
+    <span class="name-hex-secondary">القيوم</span>
+
+</a>
+<a class="name-hex-card" href="#العلي">
+  <span class="name-hex-num">52</span>
+    <span class="name-hex-primary">Аль-Алийй</span>
+    <span class="name-hex-secondary">العلي</span>
+
+</a>
+<a class="name-hex-card" href="#العظيم">
+  <span class="name-hex-num">53</span>
+    <span class="name-hex-primary">Аль-Азим</span>
+    <span class="name-hex-secondary">العظيم</span>
+
+</a>
+<a class="name-hex-card" href="#الكبير">
+  <span class="name-hex-num">54</span>
+    <span class="name-hex-primary">Аль-Кабир</span>
+    <span class="name-hex-secondary">الكبير</span>
+
+</a>
+<a class="name-hex-card" href="#المتعال">
+  <span class="name-hex-num">55</span>
+    <span class="name-hex-primary">Аль-Мута'али</span>
+    <span class="name-hex-secondary">المتعال</span>
+
+</a>
+<a class="name-hex-card" href="#اللطيف">
+  <span class="name-hex-num">56</span>
+    <span class="name-hex-primary">Аль-Лятиф</span>
+    <span class="name-hex-secondary">اللطيف</span>
+
+</a>
+<a class="name-hex-card" href="#الخبير">
+  <span class="name-hex-num">57</span>
+    <span class="name-hex-primary">Аль-Хабир</span>
+    <span class="name-hex-secondary">الخبير</span>
+
+</a>
+<a class="name-hex-card" href="#الوهاب">
+  <span class="name-hex-num">58</span>
+    <span class="name-hex-primary">Аль-Ваххаб</span>
+    <span class="name-hex-secondary">الوهاب</span>
+
+</a>
+<a class="name-hex-card" href="#الرزاق">
+  <span class="name-hex-num">59</span>
+    <span class="name-hex-primary">Ар-Раззак</span>
+    <span class="name-hex-secondary">الرزاق</span>
+
+</a>
+<a class="name-hex-card" href="#الحسيب">
+  <span class="name-hex-num">60</span>
+    <span class="name-hex-primary">Аль-Хасиб</span>
+    <span class="name-hex-secondary">الحسيب</span>
+
+</a>
+<a class="name-hex-card" href="#الرقيب">
+  <span class="name-hex-num">61</span>
+    <span class="name-hex-primary">Ар-Ракиб</span>
+    <span class="name-hex-secondary">الرقيب</span>
+
+</a>
+<a class="name-hex-card" href="#الشهيد">
+  <span class="name-hex-num">62</span>
+    <span class="name-hex-primary">Аш-Шахид</span>
+    <span class="name-hex-secondary">الشهيد</span>
+
+</a>
+<a class="name-hex-card" href="#المقيت">
+  <span class="name-hex-num">63</span>
+    <span class="name-hex-primary">Аль-Мукъит</span>
+    <span class="name-hex-secondary">المقيت</span>
+
+</a>
+<a class="name-hex-card" href="#الفتاح">
+  <span class="name-hex-num">64</span>
+    <span class="name-hex-primary">Аль-Фаттах</span>
+    <span class="name-hex-secondary">الفتاح</span>
+
+</a>
+<a class="name-hex-card" href="#العليم">
+  <span class="name-hex-num">65</span>
+    <span class="name-hex-primary">Аль-Алим</span>
+    <span class="name-hex-secondary">العليم</span>
+
+</a>
+<a class="name-hex-card" href="#الحكيم">
+  <span class="name-hex-num">66</span>
+    <span class="name-hex-primary">Аль-Хаким</span>
+    <span class="name-hex-secondary">الحكيم</span>
+
+</a>
+<a class="name-hex-card" href="#الجامع">
+  <span class="name-hex-num">67</span>
+    <span class="name-hex-primary">Аль-Джами'</span>
+    <span class="name-hex-secondary">الجامع</span>
+
+</a>
+<a class="name-hex-card" href="#القادر">
+  <span class="name-hex-num">68</span>
+    <span class="name-hex-primary">Аль-Кадир</span>
+    <span class="name-hex-secondary">القادر</span>
+
+</a>
+<a class="name-hex-card" href="#المقتدر">
+  <span class="name-hex-num">69</span>
+    <span class="name-hex-primary">Аль-Муктадир</span>
+    <span class="name-hex-secondary">المقتدر</span>
+
+</a>
+<a class="name-hex-card" href="#فاطر السموات والأرض">
+  <span class="name-hex-num">70</span>
+    <span class="name-hex-primary">Фатир ас-Самавати валь-Ард</span>
+    <span class="name-hex-secondary">فاطر السموات والأرض</span>
+
+</a>
+<a class="name-hex-card" href="#عالم الغيب والشهادة">
+  <span class="name-hex-num">71</span>
+    <span class="name-hex-primary">Алим аль-Гайб ва аш-Шахада</span>
+    <span class="name-hex-secondary">عالم الغيب والشهادة</span>
+
+</a>
+<a class="name-hex-card" href="#بديع السموات والأرض">
+  <span class="name-hex-num">72</span>
+    <span class="name-hex-primary">Бади'ус-Самавати валь-Ард</span>
+    <span class="name-hex-secondary">بديع السموات والأرض</span>
+
+</a>
+<a class="name-hex-card" href="#نور السماوات والأرض">
+  <span class="name-hex-num">73</span>
+    <span class="name-hex-primary">Нур ас-Самавати валь-Ард</span>
+    <span class="name-hex-secondary">نور السماوات والأرض</span>
+
+</a>
+<a class="name-hex-card" href="#الواحد">
+  <span class="name-hex-num">74</span>
+    <span class="name-hex-primary">Аль-Вахид</span>
+    <span class="name-hex-secondary">الواحد</span>
+
+</a>
+<a class="name-hex-card" href="#الأحد">
+  <span class="name-hex-num">75</span>
+    <span class="name-hex-primary">Аль-Ахад</span>
+    <span class="name-hex-secondary">الأحد</span>
+
+</a>
+<a class="name-hex-card" href="#الصمد">
+  <span class="name-hex-num">76</span>
+    <span class="name-hex-primary">Ас-Самад</span>
+    <span class="name-hex-secondary">الصمد</span>
+
+</a>
+<a class="name-hex-card" href="#القاهر">
+  <span class="name-hex-num">77</span>
+    <span class="name-hex-primary">Аль-Кахир</span>
+    <span class="name-hex-secondary">القاهر</span>
+
+</a>
+<a class="name-hex-card" href="#القهار">
+  <span class="name-hex-num">78</span>
+    <span class="name-hex-primary">Аль-Каххар</span>
+    <span class="name-hex-secondary">القهار</span>
+
+</a>
+<a class="name-hex-card" href="#العالم">
+  <span class="name-hex-num">79</span>
+    <span class="name-hex-primary">Аль-Алим</span>
+    <span class="name-hex-secondary">العالم</span>
+
+</a>
+<a class="name-hex-card" href="#الحكم">
+  <span class="name-hex-num">80</span>
+    <span class="name-hex-primary">Аль-Хакам</span>
+    <span class="name-hex-secondary">الحكم</span>
+
+</a>
+<a class="name-hex-card" href="#الإله">
+  <span class="name-hex-num">81</span>
+    <span class="name-hex-primary">Аль-Илях</span>
+    <span class="name-hex-secondary">الإله</span>
+
+</a>
+<a class="name-hex-card" href="#الحفي">
+  <span class="name-hex-num">82</span>
+    <span class="name-hex-primary">Аль-Хафий</span>
+    <span class="name-hex-secondary">الحفي</span>
+
+</a>
+<a class="name-hex-card" href="#الودود">
+  <span class="name-hex-num">83</span>
+    <span class="name-hex-primary">Аль-Вадуд</span>
+    <span class="name-hex-secondary">الودود</span>
+
+</a>
+<a class="name-hex-card" href="#الحافظ">
+  <span class="name-hex-num">84</span>
+    <span class="name-hex-primary">Аль-Хафиз</span>
+    <span class="name-hex-secondary">الحافظ</span>
+
+</a>
+<a class="name-hex-card" href="#الحفيظ">
+  <span class="name-hex-num">85</span>
+    <span class="name-hex-primary">Аль-Хафиз</span>
+    <span class="name-hex-secondary">الحفيظ</span>
+
+</a>
+<a class="name-hex-card" href="#الغالب">
+  <span class="name-hex-num">86</span>
+    <span class="name-hex-primary">Аль-Галиб</span>
+    <span class="name-hex-secondary">الغالب</span>
+
+</a>
+<a class="name-hex-card" href="#الكافي">
+  <span class="name-hex-num">87</span>
+    <span class="name-hex-primary">Аль-Кафи</span>
+    <span class="name-hex-secondary">الكافي</span>
+
+</a>
+<a class="name-hex-card" href="#المنّان">
+  <span class="name-hex-num">88</span>
+    <span class="name-hex-primary">Аль-Маннан</span>
+    <span class="name-hex-secondary">المنّان</span>
+
+</a>
+<a class="name-hex-card" href="#المستعان">
+  <span class="name-hex-num">89</span>
+    <span class="name-hex-primary">Аль-Муста'ан</span>
+    <span class="name-hex-secondary">المستعان</span>
+
+</a>
+<a class="name-hex-card" href="#الوارث">
+  <span class="name-hex-num">90</span>
+    <span class="name-hex-primary">Аль-Варис</span>
+    <span class="name-hex-secondary">الوارث</span>
+
+</a>
+<a class="name-hex-card" href="#الكفيل">
+  <span class="name-hex-num">91</span>
+    <span class="name-hex-primary">Аль-Кафиль</span>
+    <span class="name-hex-secondary">الكفيل</span>
+
+</a>
+<a class="name-hex-card" href="#الوكيل">
+  <span class="name-hex-num">92</span>
+    <span class="name-hex-primary">Аль-Вакиль</span>
+    <span class="name-hex-secondary">الوكيل</span>
+
+</a>
+<a class="name-hex-card" href="#الغفار">
+  <span class="name-hex-num">93</span>
+    <span class="name-hex-primary">Аль-Гаффар</span>
+    <span class="name-hex-secondary">الغفار</span>
+
+</a>
+<a class="name-hex-card" href="#الكريم">
+  <span class="name-hex-num">94</span>
+    <span class="name-hex-primary">Аль-Карим</span>
+    <span class="name-hex-secondary">الكريم</span>
+
+</a>
+<a class="name-hex-card" href="#الشكور">
+  <span class="name-hex-num">95</span>
+    <span class="name-hex-primary">Аш-Шакур</span>
+    <span class="name-hex-secondary">الشكور</span>
+
+</a>
+<a class="name-hex-card" href="#الأعلى">
+  <span class="name-hex-num">96</span>
+    <span class="name-hex-primary">Аль-А'ля</span>
+    <span class="name-hex-secondary">الأعلى</span>
+
+</a>
+<a class="name-hex-card" href="#الأكرم">
+  <span class="name-hex-num">97</span>
+    <span class="name-hex-primary">Аль-Акрам</span>
+    <span class="name-hex-secondary">الأكرم</span>
+
+</a>
+<a class="name-hex-card" href="#مالك الملك">
+  <span class="name-hex-num">98</span>
+    <span class="name-hex-primary">Малик-уль-Мульк</span>
+    <span class="name-hex-secondary">مالك الملك</span>
+
+</a>
+<a class="name-hex-card" href="#ذو الجلال والإكرام">
+  <span class="name-hex-num">99</span>
+    <span class="name-hex-primary">Зуль-Джаляли валь-Икрам</span>
+    <span class="name-hex-secondary">ذو الجلال والإكرام</span>
+
+</a>
+</div>
+
+<div class="em-divider"><span class="em-divider-line"></span><span class="em-divider-icon">☽</span><span class="em-divider-line r"></span></div>
+<h2 class="names-section-title">Составные имена Аллаха в Священном Коране</h2>
+<div class="compound-grid">
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">غافر الذنب</span>
+    <span class="compound-trans">Гафиру-з-Занб</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">قابل التوب</span>
+    <span class="compound-trans">Кабилу-т-Тавб</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">رفيع الدرجات</span>
+    <span class="compound-trans">Рафиу-д-Дараджат</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">أحسن الخالقين</span>
+    <span class="compound-trans">Ахсану-ль-Халикин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خالق كل شيء</span>
+    <span class="compound-trans">Халик Кулли Шай'</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">أسرع الحاسبين</span>
+    <span class="compound-trans">Асра'у-ль-Хасибин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">سريع الحساب</span>
+    <span class="compound-trans">Сари'у-ль-Хисаб</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">سريع العقاب</span>
+    <span class="compound-trans">Сари'у-ль-'Икаб</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">شديد العقاب</span>
+    <span class="compound-trans">Шадиду-ль-'Икаб</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">شديد المحال</span>
+    <span class="compound-trans">Шадиду-ль-Михаль</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">فالق الحب والنوى</span>
+    <span class="compound-trans">Фалику-ль-Хабб ва-н-Навa</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">فالق الإصباح</span>
+    <span class="compound-trans">Фалику-ль-Исбах</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">القائم بالقسط</span>
+    <span class="compound-trans">Аль-Каим би-ль-Кист</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">أهل التقوى</span>
+    <span class="compound-trans">Ахлу-т-Таква</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">أهل المغفرة</span>
+    <span class="compound-trans">Ахлу-ль-Магфира</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">أرحم الراحمين</span>
+    <span class="compound-trans">Архам ар-Рахимин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">أحكم الحاكمين</span>
+    <span class="compound-trans">Ахкам аль-Хакимин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">فعال لما يريد</span>
+    <span class="compound-trans">Фа''аль ли-ма Йурид</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو الفضل</span>
+    <span class="compound-trans">Зу-ль-Фадль</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو الرحمة</span>
+    <span class="compound-trans">Зу-р-Рахма</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو المغفرة</span>
+    <span class="compound-trans">Зу-ль-Магфира</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو القوة</span>
+    <span class="compound-trans">Зу-ль-Куввах</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو العرش</span>
+    <span class="compound-trans">Зу-ль-'Арш</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو انتقام</span>
+    <span class="compound-trans">Зу Интикам</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو الطول</span>
+    <span class="compound-trans">Зу-т-Тавль</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">ذو المعارج</span>
+    <span class="compound-trans">Зу-ль-Ма'аридж</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الناصرين</span>
+    <span class="compound-trans">Хайр ан-Насирин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الرازقين</span>
+    <span class="compound-trans">Хайр ар-Разикин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الفاصلين</span>
+    <span class="compound-trans">Хайр аль-Фасилин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الحاكمين</span>
+    <span class="compound-trans">Хайр аль-Хакимин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الفاتحين</span>
+    <span class="compound-trans">Хайр аль-Фатихин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الغافرين</span>
+    <span class="compound-trans">Хайр аль-Гафирин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الوارثين</span>
+    <span class="compound-trans">Хайр аль-Варисин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير الراحمين</span>
+    <span class="compound-trans">Хайр ар-Рахимин</span>
+  </div>
+</div>
+<div class="compound-item">
+  <span class="compound-num"></span>
+  <div class="compound-content">
+    <span class="compound-arabic">خير المنزلين</span>
+    <span class="compound-trans">Хайр аль-Мунзилин</span>
+  </div>
+</div>
+</div>
+
+<div class="em-divider"><span class="em-divider-line"></span><span class="em-divider-icon">✦</span><span class="em-divider-line r"></span></div>
+<h2 class="names-section-title">Имена Аллаха из достоверной Сунны</h2>
+<div class="sunnah-grid">
+<div class="sunnah-item">
+  <span class="sunnah-arabic">القابض</span>
+  <span class="sunnah-trans">Аль-Кабид (Сжимающий)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">الباسط</span>
+  <span class="sunnah-trans">Аль-Басит (Расширяющий)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">الجميل</span>
+  <span class="sunnah-trans">Аль-Джамиль (Прекрасный)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">السُّبُّوحُ</span>
+  <span class="sunnah-trans">Ас-Суббух (Преславный)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">المُقَدِّمُ</span>
+  <span class="sunnah-trans">Аль-Мукаддим (Выдвигающий)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">المُؤَخِّرُ</span>
+  <span class="sunnah-trans">Аль-Муаххир (Задерживающий)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">السَّيِّدُ</span>
+  <span class="sunnah-trans">Ас-Сайид (Господин)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">الدَّيَّانُ</span>
+  <span class="sunnah-trans">Ад-Даййан (Судья)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">الرفيق</span>
+  <span class="sunnah-trans">Ар-Рафик (Мягкий)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">الشافي</span>
+  <span class="sunnah-trans">Аш-Шафи (Исцеляющий)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">السَّتِيرُ</span>
+  <span class="sunnah-trans">Ас-Саттир (Скрывающий)</span>
+</div>
+<div class="sunnah-item">
+  <span class="sunnah-arabic">الحَيِيُّ</span>
+  <span class="sunnah-trans">Аль-Хайий (Стыдливый)</span>
+</div>
+</div>
+
+<div class="em-divider"><span class="em-divider-line"></span><span class="em-divider-icon">◆</span><span class="em-divider-line r"></span></div>
+<h2 class="names-section-title">Значение и объяснение 99 имён Аллаха</h2>
+
+<div class="detail-card" id="الله">
+  <div class="detail-card-head">
+    <span class="detail-card-num">1</span>
+    <span class="detail-card-arabic">الله</span>
+        <span class="detail-card-trans">Аллах</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ал-ЛАХ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%84%D9%87.html">الله</a>: 
+        Аллах - Единственный Бог, достойный поклонения, к Которому обращаются рабы в бедах и нуждах, Творец и Управитель всего сущего, Священное Имя, которое не носит никто другой.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الرحمن">
+  <div class="detail-card-head">
+    <span class="detail-card-num">2</span>
+    <span class="detail-card-arabic">الرحمن</span>
+        <span class="detail-card-trans">Ар-Рахман</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ар-РАХ-ман</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86.html">الرحمن</a>: 
+        Всемилостивый - Тот, чья милость объемлет все творения в этом мире и в вечности, имя, принадлежащее только Всевышнему Аллаху.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الرحيم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">3</span>
+    <span class="detail-card-arabic">الرحيم</span>
+        <span class="detail-card-trans">Ар-Рахим</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ар-ра-ХИМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B1%D8%AD%D9%8A%D9%85.html">الرحيم</a>: 
+        Милостивый - Тот, кто дарует особую милость верующим, одаривая их Своей благодатью, руководством и раем
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الملك">
+  <div class="detail-card-head">
+    <span class="detail-card-num">4</span>
+    <span class="detail-card-arabic">الملك</span>
+        <span class="detail-card-trans">Аль-Малик</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-МА-лик</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%84%D9%83.html">الملك</a>: 
+        Властелин - Тот, Кто обладает абсолютным, совершенным и вечным владычеством, которое не прекращается, не исчезает, не меняется и не проходит. Он - Истинный Царь, Которому покоряются все шеи, и небеса, земля и всё, что на них, подчиняются Ему. Он распоряжается Своим царством, как пожелает, и правит, как хочет. Всё, что Он дарует Своим рабам, является временным, преходящим и исчезающим владычеством. Все Его рабы покорны Ему и находятся под властью Его царства. Ничего не остаётся, кроме Его владычества, слава Ему: (В тот день, когда они предстанут, ничто из них не скроется от Аллаха. Кому принадлежит власть в этот день? Аллаху, Единому, Всемогущему!) Доказательством имени Аль-Малик являются Его слова: (Превыше всего Аллах, Истинный Царь).
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القدوس">
+  <div class="detail-card-head">
+    <span class="detail-card-num">5</span>
+    <span class="detail-card-arabic">القدوس</span>
+        <span class="detail-card-trans">Аль-Куддус</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-КУД-дус</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D8%AF%D9%88%D8%B3.html">القدوس</a>: 
+        Пресвятой - Тот, кто свободен от всех недостатков и очищен от всякого изъяна, кто обладает всеми атрибутами величия, совершенства, славы и красоты, кто превыше любого описания, не подобающего Его величию; все творения нуждаются в Нём, и Он одаривает их щедростью и милостью; Его прекрасные имена святы; Он освящает, кого пожелает, и избирает из Своих посланников и творений, кого пожелает.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="السلام">
+  <div class="detail-card-head">
+    <span class="detail-card-num">6</span>
+    <span class="detail-card-arabic">السلام</span>
+        <span class="detail-card-trans">Ас-Салям</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ас-Са-ЛЯМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85.html">السلام</a>: 
+        Пречистый, Источник мира и безопасности - Тот, Кто свободен от любого недостатка, изъяна и бедствия; Самодостаточный для всех творений; Тот, Кто дарует мир и безопасность; Тот, Кто превыше страха, слабости и унижения; Тот, Кто дарует безопасность Своим верующим рабам в День Воскресения и вводит их в Обитель Мира (Рай), где они защищены от смерти. Он - Мир, от Него исходит мир, и к Нему возвращается мир. Его рабы и приближённые обретают безопасность через познание Его, не испытывая страха и печали. Доказательством этого имени служат Его слова: 'Он - Аллах, кроме Которого нет иного божества, Властелин, Святой, Пречистый, Дарующий безопасность, Хранитель, Могущественный, Всемогущий, Превознесённый. Аллах превыше того, что они приобщают к Нему в сотоварищи.' [Аль-Хашр: 23]
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المؤمن">
+  <div class="detail-card-head">
+    <span class="detail-card-num">7</span>
+    <span class="detail-card-arabic">المؤمن</span>
+        <span class="detail-card-trans">Аль-Му'мин</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-МУ'мин</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%A4%D9%85%D9%86.html">المؤمن</a>: 
+        Дарующий безопасность - Тот, Кто дарует безопасность Своим рабам и подтверждает истинность Своих посланников
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المهيمن">
+  <div class="detail-card-head">
+    <span class="detail-card-num">8</span>
+    <span class="detail-card-arabic">المهيمن</span>
+        <span class="detail-card-trans">Аль-Мухаймин</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-му-ХАЙ-мин</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%87%D9%8A%D9%85%D9%86.html">المهيمن</a>: 
+        Всеконтролирующий, Всевидящий, Всесвидетельствующий, Доверенный над всем; всё подчинено Его власти, всё сущее смиренно и покорно под Его величием и всемогуществом, Он вершит суд и управление вселенной, Всеобъемлющий Наблюдатель и Контролёр над каждым движением и покоем в бытии.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="العزيز">
+  <div class="detail-card-head">
+    <span class="detail-card-num">9</span>
+    <span class="detail-card-arabic">العزيز</span>
+        <span class="detail-card-trans">Аль-Азиз</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А-ЗИЗ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2.html">العزيز</a>: 
+        Всемогущий - Обладатель абсолютного могущества, силы и непобедимости; Тот, Кто подчиняет всё, дарует честь, кому пожелает, и унижает, кого пожелает; ничто не невозможно для Него.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الجبار">
+  <div class="detail-card-head">
+    <span class="detail-card-num">10</span>
+    <span class="detail-card-arabic">الجبار</span>
+        <span class="detail-card-trans">Аль-Джаббар</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-джаб-БААР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D8%B1.html">الجبار</a>: 
+        Всемогущий - Обладатель абсолютной силы и величия, Подчиняющий всё творение, Чья воля непреодолима; но Он же исправляет сломленное, обогащает бедного, облегчает трудности и утешает опечаленных.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المتكبر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">11</span>
+    <span class="detail-card-arabic">المتكبر</span>
+        <span class="detail-card-trans">Аль-Мутакаббир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Му-та-КАБ-бир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A8%D8%B1.html">المتكبر</a>: 
+        Обладающий высшим величием и гордостью - Тот, Кто обладает абсолютной гордостью и величием, превознесён над качествами творений, одолевающий упрямых грешников, единственный в божественности и господстве, перед чьей гордостью склоняется всё в небесах и на земле, и Кто сказал в священном хадисе: 'Гордость - Моя накидка, а величие - Мой изар, кто поспорит со Мной в чём-либо из них, того Я брошу в Ад.'
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الخالق">
+  <div class="detail-card-head">
+    <span class="detail-card-num">12</span>
+    <span class="detail-card-arabic">الخالق</span>
+        <span class="detail-card-trans">Аль-Халик</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ХА-лик</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AE%D8%A7%D9%84%D9%82.html">الخالق</a>: 
+        Творец - Тот, кто создал всё из небытия, изобрёл всё сущее и образовал всё с совершенной мудростью и могуществом.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="البارئ">
+  <div class="detail-card-head">
+    <span class="detail-card-num">13</span>
+    <span class="detail-card-arabic">البارئ</span>
+        <span class="detail-card-trans">Аль-Бари</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-БА-ри</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D8%A6.html">البارئ</a>: 
+        Создатель - Тот, Кто творит из ничего и приводит в бытие то, что предопределил, даруя жизнь каждому живому существу, и делает творение совершенным и отличным друг от друга без изъяна.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المصور">
+  <div class="detail-card-head">
+    <span class="detail-card-num">14</span>
+    <span class="detail-card-arabic">المصور</span>
+        <span class="detail-card-trans">Аль-Мусаввир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Мусав-Вир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%B5%D9%88%D8%B1.html">المصور</a>: 
+        Образователь - Тот, кто создает и формирует все вещи в их уникальных образах и формах, придавая каждому творению его отличительный облик и характеристики
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الأول">
+  <div class="detail-card-head">
+    <span class="detail-card-num">15</span>
+    <span class="detail-card-arabic">الأول</span>
+        <span class="detail-card-trans">Аль-Авваль</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-АВ-валь</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A3%D9%88%D9%84.html">الأول</a>: 
+        Первый - Предвечный без начала, Тот, до Которого ничего не было, и ничто не предшествует Ему.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الآخر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">16</span>
+    <span class="detail-card-arabic">الآخر</span>
+        <span class="detail-card-trans">Аль-Ахир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А́хир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A2%D8%AE%D8%B1.html">الآخر</a>: 
+        Последний - Тот, после Кого нет ничего, Вечный без конца, когда все исчезает, к Кому возвращается все и к Кому приходят все дела Его творений; Он - конечная цель, к которой стремятся в страхе и надежде.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الظاهر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">17</span>
+    <span class="detail-card-arabic">الظاهر</span>
+        <span class="detail-card-trans">Аз-Захир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аз-ЗАА-хир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1.html">الظاهر</a>: 
+        Явный - Тот, Кто превыше всего, и нет ничего выше Него; Всевышний над всеми вещами; Победоносный, Которого ничто не может одолеть; Тот, Чьи знамения могущества проявляются во всём сущем, так что всё в нём является свидетельством Его проявления и бытия.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الباطن">
+  <div class="detail-card-head">
+    <span class="detail-card-num">18</span>
+    <span class="detail-card-arabic">الباطن</span>
+        <span class="detail-card-trans">Аль-Батын</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-БА-тын</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A8%D8%A7%D8%B7%D9%86.html">الباطن</a>: 
+        Скрытый - Тот, Кто сокрыт от Своих творений, знающий сокровенное, ничто не утаится от Него, и Он ближе ко всему, чем что-либо иное.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المالك">
+  <div class="detail-card-head">
+    <span class="detail-card-num">19</span>
+    <span class="detail-card-arabic">المالك</span>
+        <span class="detail-card-trans">Аль-Малик</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-МА-лик</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83.html">المالك</a>: 
+        Владыка - истинный Владелец, Которому принадлежит всё сущее, и Он имеет абсолютное право распоряжаться этим по Своей воле.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المليك">
+  <div class="detail-card-head">
+    <span class="detail-card-num">20</span>
+    <span class="detail-card-arabic">المليك</span>
+        <span class="detail-card-trans">Аль-Малик</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-МА-лик</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%84%D9%8A%D9%83.html">المليك</a>: 
+        Царь - великий и могущественный Царь, Владыка могущественного и обширного владения, Который владеет всем, ничто не лишает Его могущества, и Ему принадлежит всё; Он - Царь-Владыка, слава Ему, как указано в Его словах: 'В селении правды у Царя Всемогущего' (Коран 54:55).
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الهادي">
+  <div class="detail-card-head">
+    <span class="detail-card-num">21</span>
+    <span class="detail-card-arabic">الهادي</span>
+        <span class="detail-card-trans">Аль-Хади</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Хаа-ди</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A.html">الهادي</a>: 
+        Ведущий - Тот, Кто указывает на истину и веру, показывает Своим рабам путь добра и спасения и дарует им руководство по Своей милости.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="السميع">
+  <div class="detail-card-head">
+    <span class="detail-card-num">22</span>
+    <span class="detail-card-arabic">السميع</span>
+        <span class="detail-card-trans">Ас-Сами'</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>ас-са-МИ'</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B3%D9%85%D9%8A%D8%B9.html">السميع</a>: 
+        Всеслышащий - Тот, Кто слышит все голоса творений, Чей слух объемлет всё, не смешиваются для Него звуки, не различаются языки, слышит Он тайное и сокровенное, и знает явное и скрытое.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="البصير">
+  <div class="detail-card-head">
+    <span class="detail-card-num">23</span>
+    <span class="detail-card-arabic">البصير</span>
+        <span class="detail-card-trans">Аль-Басыр</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-Ба-СЫР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A8%D8%B5%D9%8A%D8%B1.html">البصير</a>: 
+        Всевидящий - Тот, Кто видит всё сущее, ничто не скрыто от Его взора, будь то малое или скрытое, и Он - Сведущий в делах и их последствиях, Знающий сокровенное.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الواسع">
+  <div class="detail-card-head">
+    <span class="detail-card-num">24</span>
+    <span class="detail-card-arabic">الواسع</span>
+        <span class="detail-card-trans">Аль-Васи'</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ВА-си'</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%88%D8%A7%D8%B3%D8%B9.html">الواسع</a>: 
+        Всеобъемлющий - Щедрый, обладающий безграничным богатством, обильный в даровании, чья щедрость, милость и удел охватывают все Его творения, и Его милость объемлет всё; Он расширяет удел Своим рабам по Своей щедрости и милости; Он Тот, Кто объемлет всё Своим знанием.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المحيط">
+  <div class="detail-card-head">
+    <span class="detail-card-num">25</span>
+    <span class="detail-card-arabic">المحيط</span>
+        <span class="detail-card-trans">Аль-Мухит</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-му-ХИТ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%AD%D9%8A%D8%B7.html">المحيط</a>: 
+        Всеобъемлющий - Тот, Чье знание, воля и могущество объемлют все вещи; ничто не скрыто от Него, ничто не ускользает от Его знания, мощи и воли.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="علّام الغيوب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">26</span>
+    <span class="detail-card-arabic">علّام الغيوب</span>
+        <span class="detail-card-trans">Аллям аль-Гуюб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ал-ЛЯМ аль-ГУ-юб</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%B9%D9%84%D9%91%D8%A7%D9%85+%D8%A7%D9%84%D8%BA%D9%8A%D9%88%D8%A8.html">علّام الغيوب</a>: 
+        Всеведающий сокровенное - Тот, Кто знает все скрытое, тайны и то, что сокрыто в сердцах; Он знает изменчивость взоров и то, что скрывают груди; ничто на небесах и на земле не скрыто от Него.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الشاكر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">27</span>
+    <span class="detail-card-arabic">الشاكر</span>
+        <span class="detail-card-trans">Аш-Шаакир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аш-ШАА-кир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B4%D8%A7%D9%83%D8%B1.html">الشاكر</a>: 
+        Благодарный - Тот, Кто принимает от Своих рабов малое и вознаграждает их многим, благодарит за добрые дела и умножает награду.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="البر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">28</span>
+    <span class="detail-card-arabic">البر</span>
+        <span class="detail-card-trans">Аль-Барр</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-БАРР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A8%D8%B1.html">البر</a>: 
+        Благодетельный - Тот, Кто добр к Своим рабам, мягок с ними и благодетельствует им; Чья доброта и благодеяние охватывают всё творение, и Он не лишает их Своего удела; правдивый в Своих обещаниях верующим рабам; Кто особо одаривает Своих приближённых Своей добротой, направляя их к мольбе к Нему, отвечая им и вводя их в Свой Рай по Своей милости и щедрости.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="التواب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">29</span>
+    <span class="detail-card-arabic">التواب</span>
+        <span class="detail-card-trans">Ат-Тавваб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ат-тав-ВААБ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%A8.html">التواب</a>: 
+        Принимающий покаяние - Тот, Кто многократно обращается к Своим рабам с милостью, принимает их покаяние, прощает грехи и направляет их к покаянию снова и снова.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الرؤوف">
+  <div class="detail-card-head">
+    <span class="detail-card-num">30</span>
+    <span class="detail-card-arabic">الرؤوف</span>
+        <span class="detail-card-trans">Ар-Рауф</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ар-Ра-УФ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B1%D8%A4%D9%88%D9%81.html">الرؤوف</a>: 
+        Всемилостивый, Сострадательный - Тот, Кто проявляет крайнюю доброту, милосердие и сострадание к Своим рабам, полностью заботится о них, обращается с ними мягко и с сочувствием, не возлагает на них то, что им не под силу, и облегчает им в их слабости
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الولي">
+  <div class="detail-card-head">
+    <span class="detail-card-num">31</span>
+    <span class="detail-card-arabic">الولي</span>
+        <span class="detail-card-trans">Аль-Вали</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ва-ЛИЙ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%88%D9%84%D9%8A.html">الولي</a>: 
+        Покровитель - Тот, Кто любит повинующихся Ему, помогает Своим рабам, сохраняет их, оказывает им поддержку, управляет их делами, направляет их к тому, что приносит им пользу в этом мире и в Вечной жизни, и берет на себя их вознаграждение и воздаяние в День воскресения; Тот, Кто поддерживает их, дарует им успех, руководство, приносит им пользу и отводит от них вред.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المولى">
+  <div class="detail-card-head">
+    <span class="detail-card-num">32</span>
+    <span class="detail-card-arabic">المولى</span>
+        <span class="detail-card-trans">Аль-Мауля</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-МАУ-ля</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%88%D9%84%D9%89.html">المولى</a>: 
+        Владыка, Покровитель, Тот, Кто управляет делами всех творений и распоряжается их положением; Он — Царь и Обладатель власти над творениями, и нет власти ни у кого, кроме Него; Он — Тот, от Кого ожидают победы и помощи.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الرب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">33</span>
+    <span class="detail-card-arabic">الرب</span>
+        <span class="detail-card-trans">Ар-Рабб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ар-Рабб</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B1%D8%A8.html">الرب</a>: 
+        Господь, Владыка, Воспитатель, Обладатель всего, Тот, Кто поддерживает и управляет всем творением
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الخلاق">
+  <div class="detail-card-head">
+    <span class="detail-card-num">34</span>
+    <span class="detail-card-arabic">الخلاق</span>
+        <span class="detail-card-trans">Аль-Халляк</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-Хал-ЛЯК</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%82.html">الخلاق</a>: 
+        Великий Творец - Тот, кто создаёт все вещи из небытия, изобретает их с точным определением без какого-либо предшествующего образца, начинает творение, затем повторяет его, творит, что пожелает, когда пожелает, как пожелает, творение за творением, и никогда не бывает бессилен перед любым творением.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القدير">
+  <div class="detail-card-head">
+    <span class="detail-card-num">35</span>
+    <span class="detail-card-arabic">القدير</span>
+        <span class="detail-card-trans">Аль-Кадир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ка-ДИР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D8%B1.html">القدير</a>: 
+        Всемогущий - Тот, Кто обладает совершенной и полной властью над всем сущим, для Него нет ничего невозможного, Тот, Кто предопределяет все дела по Своему знанию и мудрости, обладающий великим могуществом и абсолютной силой, свободный от любой слабости или бессилия.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="النصير">
+  <div class="detail-card-head">
+    <span class="detail-card-num">36</span>
+    <span class="detail-card-arabic">النصير</span>
+        <span class="detail-card-trans">Ан-Насир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ан-на-СИР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%86%D8%B5%D9%8A%D8%B1.html">النصير</a>: 
+        Помощник - Тот, Кто поддерживает и помогает Своим верующим рабам, никогда не оставляя их, даруя им победу и силу, одолевая высокомерных и являясь прибежищем угнетённых.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الغني">
+  <div class="detail-card-head">
+    <span class="detail-card-num">37</span>
+    <span class="detail-card-arabic">الغني</span>
+        <span class="detail-card-trans">Аль-Гани</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-га-НИ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%BA%D9%86%D9%8A.html">الغني</a>: 
+        Богатый - Тот, Кто не нуждается ни в ком, в то время как все творения нуждаются в Нем
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحميد">
+  <div class="detail-card-head">
+    <span class="detail-card-num">38</span>
+    <span class="detail-card-arabic">الحميد</span>
+        <span class="detail-card-trans">Аль-Хамид</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ХА-мид</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF.html">الحميد</a>: 
+        Достохвальный - Тот, Кто заслуживает всякой хвалы и благодарности, Кто восхваляем за Свои совершенные качества и действия, Кто прославляем за каждое прекрасное и величественное свойство, Кому принадлежит вся хвала, Кто любит восхваляющих Его и вознаграждает их.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المجيد">
+  <div class="detail-card-head">
+    <span class="detail-card-num">39</span>
+    <span class="detail-card-arabic">المجيد</span>
+        <span class="detail-card-trans">Аль-Маджид</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ма-ДЖИД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%AF.html">المجيد</a>: 
+        Обладающий всей Славой - Тот, Кто описан величием, возвышенностью, превосходством и грандиозностью, Возвышенный в Своём достоинстве, Прославленный в Своей власти и царстве, Тот, Кто заслуживает славы, возвеличивания, величия и почитания. Он сказал: 'Обладатель Трона, Славный, Вершитель того, что пожелает.'
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحق">
+  <div class="detail-card-head">
+    <span class="detail-card-num">40</span>
+    <span class="detail-card-arabic">الحق</span>
+        <span class="detail-card-trans">Аль-Хакк</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ХАКК</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%82.html">الحق</a>: 
+        Истина - Тот, чьё существование абсолютно и неопровержимо, Истинный и Справедливый, от Которого исходят вся истина и справедливость.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المبين">
+  <div class="detail-card-head">
+    <span class="detail-card-num">41</span>
+    <span class="detail-card-arabic">المبين</span>
+        <span class="detail-card-trans">Аль-Мубин</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-му-БИН</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D9%86.html">المبين</a>: 
+        Ясный, Очевидный - Тот, Кто очевиден и ясен через Свои знамения, Кто делает истину ясной и понятной для Своих рабов
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القوي">
+  <div class="detail-card-head">
+    <span class="detail-card-num">42</span>
+    <span class="detail-card-arabic">القوي</span>
+        <span class="detail-card-trans">Аль-Кавий</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-КА-вий</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D9%88%D9%8A.html">القوي</a>: 
+        Всесильный - Обладающий абсолютной силой, совершенной мощью и непоколебимой решимостью; ничто не может превзойти Его, ничто не может противостоять Ему, и все творения слабы и беспомощны перед Его силой, могуществом и волей.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المتين">
+  <div class="detail-card-head">
+    <span class="detail-card-num">43</span>
+    <span class="detail-card-arabic">المتين</span>
+        <span class="detail-card-trans">Аль-Метин</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ме-ТИН</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%AA%D9%8A%D9%86.html">المتين</a>: 
+        Крепкий, Сильный - Тот, Кто обладает совершенной, несокрушимой силой, чья мощь никогда не убывает, Кого не касается усталость или изнеможение.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المنتقم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">44</span>
+    <span class="detail-card-arabic">المنتقم</span>
+        <span class="detail-card-trans">Аль-Мунтаким</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-МУН-та-ким</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%82%D9%85.html">المنتقم</a>: 
+        Мстящий - Тот, кто карает тиранов и ослушников, сокрушает хребты высокомерных и угнетателей, мучает закоренелых преступников, обеспечивает победу Своим верующим рабам и возмездие несправедливым, даже если спустя время. Доказательством имени Аль-Мунтаким являются Его слова: 'В тот день Мы нанесём величайший удар; поистине, Мы отомстим.'
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="العفو">
+  <div class="detail-card-head">
+    <span class="detail-card-num">45</span>
+    <span class="detail-card-arabic">العفو</span>
+        <span class="detail-card-trans">Аль-Афувв</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А-фувв</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B9%D9%81%D9%88.html">العفو</a>: 
+        Прощающий - Тот, Кто прощает грехи Своих рабов и стирает их прегрешения
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الغفور">
+  <div class="detail-card-head">
+    <span class="detail-card-num">46</span>
+    <span class="detail-card-arabic">الغفور</span>
+        <span class="detail-card-trans">Аль-Гафур</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Га-ФУР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%BA%D9%81%D9%88%D8%B1.html">الغفور</a>: 
+        Всепрощающий - Тот, Кто много прощает и покрывает грехи Своих рабов, прощает и извиняет прегрешения, скрывает недостатки и стирает ошибки Своей милостью.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحليم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">47</span>
+    <span class="detail-card-arabic">الحليم</span>
+        <span class="detail-card-trans">Аль-Халим</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ха-ЛИМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85.html">الحليم</a>: 
+        Кроткий, Снисходительный - Тот, Кто не спешит с наказанием, прощает и проявляет терпение, и не лишает Своих рабов Своих щедрот, несмотря на их грехи, давая им отсрочку для покаяния.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القريب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">48</span>
+    <span class="detail-card-arabic">القريب</span>
+        <span class="detail-card-trans">Аль-Кариб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ка-РИБ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D8%B1%D9%8A%D8%A8.html">القريب</a>: 
+        Близкий - Тот, Кто близок к Своим рабам Своим знанием, слышит их тайны и шепоты, ничто не скрыто от Него; Он знает предательство глаз и то, что скрывают сердца; Он близок к тем, кто взывает к Нему, отвечая на их молитвы и удовлетворяя их нужды, скорый в ответе, всеведущий о нуждах Своего творения, никогда не отвергающий просящего; нет ничего подобного Ему, преславен Он.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المجيب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">49</span>
+    <span class="detail-card-arabic">المجيب</span>
+        <span class="detail-card-trans">Аль-Муджиб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Му-ДЖИБ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%AC%D9%8A%D8%A8.html">المجيب</a>: 
+        Отвечающий - Тот, Кто отвечает молящимся, даёт просящим и устраняет зло от нуждающихся; Он отвечает на молитву дарованием, а на просьбу - принятием.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحي">
+  <div class="detail-card-head">
+    <span class="detail-card-num">50</span>
+    <span class="detail-card-arabic">الحي</span>
+        <span class="detail-card-trans">Аль-Хайй</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ХАЙй</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%8A.html">الحي</a>: 
+        Вечно Живой - Тот, Кто обладает совершенной жизнью, не имеющей начала и конца, Кто не умирает, не исчезает и не прекращается, дарующий жизнь всему живому
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القيوم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">51</span>
+    <span class="detail-card-arabic">القيوم</span>
+        <span class="detail-card-trans">Аль-Кайюм</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-КАй-юм</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D9%8A%D9%88%D9%85.html">القيوم</a>: 
+        Самодостаточный, Поддерживающий всё сущее - Тот, Кто не нуждается ни в ком, и на Ком держится существование и пропитание всего творения.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="العلي">
+  <div class="detail-card-head">
+    <span class="detail-card-num">52</span>
+    <span class="detail-card-arabic">العلي</span>
+        <span class="detail-card-trans">Аль-Алийй</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А-ЛИЙЙ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B9%D9%84%D9%8A.html">العلي</a>: 
+        Всевышний - Тот, Кто превыше всего, Возвышенный в Своей сущности, атрибутах и могуществе, превыше Которого нет никого.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="العظيم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">53</span>
+    <span class="detail-card-arabic">العظيم</span>
+        <span class="detail-card-trans">Аль-Азим</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А-ЗИМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B9%D8%B8%D9%8A%D9%85.html">العظيم</a>: 
+        Великий - Обладающий величественным положением, величием по Своей сути, Кого боятся творения, прославляют и поклоняются Ему; Обладающий властью, гордостью и могуществом над всем.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الكبير">
+  <div class="detail-card-head">
+    <span class="detail-card-num">54</span>
+    <span class="detail-card-arabic">الكبير</span>
+        <span class="detail-card-trans">Аль-Кабир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ка-БИР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1.html">الكبير</a>: 
+        Величайший - Тот, Кто велик в Своей сущности, атрибутах и власти, свободен от любого сходства с творением, обладает абсолютным величием и славой, и нет ничего более великого, чем Он.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المتعال">
+  <div class="detail-card-head">
+    <span class="detail-card-num">55</span>
+    <span class="detail-card-arabic">المتعال</span>
+        <span class="detail-card-trans">Аль-Мута'али</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Му-та-АЛИ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%84.html">المتعال</a>: 
+        Всевышний, Превознесённый - Тот, Кто возвышен над всем Своим могуществом и владычеством, Высочайший во всём, не имеющий подобия в Своём величии и власти, пречистый от качеств творений и подчиняющий их Своей совершенной силой.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="اللطيف">
+  <div class="detail-card-head">
+    <span class="detail-card-num">56</span>
+    <span class="detail-card-arabic">اللطيف</span>
+        <span class="detail-card-trans">Аль-Лятиф</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ля-ТИФ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%84%D8%B7%D9%8A%D9%81.html">اللطيف</a>: 
+        Мягкий, Добрый - Тот, Кто нежен и милостив к Своим творениям, дарует им Свои блага скрытыми и тонкими путями, и Кто знает мельчайшие детали всего сущего.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الخبير">
+  <div class="detail-card-head">
+    <span class="detail-card-num">57</span>
+    <span class="detail-card-arabic">الخبير</span>
+        <span class="detail-card-trans">Аль-Хабир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ха-БИР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AE%D8%A8%D9%8A%D8%B1.html">الخبير</a>: 
+        Всеведущий - Тот, Кто знает скрытые реальности всех вещей, Тот, Чьё знание охватывает явное и скрытое, Тот, Кто в совершенстве осведомлён о каждой детали.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الوهاب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">58</span>
+    <span class="detail-card-arabic">الوهاب</span>
+        <span class="detail-card-trans">Аль-Ваххаб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Вах-хаб</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8.html">الوهاب</a>: 
+        Дарующий - Щедрый, Милостивый, Который одаривает Свои творения дарами и благами, щедро и свободно, без ожидания вознаграждения или отчета; Его дары не иссякают, и сокровища Его милости не исчерпываются. Всевышний сказал: «Или у них есть сокровища милости твоего Господа, Могущественного, Дарующего?» (Коран 38:9)
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الرزاق">
+  <div class="detail-card-head">
+    <span class="detail-card-num">59</span>
+    <span class="detail-card-arabic">الرزاق</span>
+        <span class="detail-card-trans">Ар-Раззак</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ар-раз-ЗАК</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B1%D8%B2%D8%A7%D9%82.html">الرزاق</a>: 
+        Всеобеспечивающий - Тот, Кто создаёт и дарует все средства к существованию, питает все творения и обеспечивает их нужды, как явные, так и скрытые.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحسيب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">60</span>
+    <span class="detail-card-arabic">الحسيب</span>
+        <span class="detail-card-trans">Аль-Хасиб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ха-СИБ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D8%A8.html">الحسيب</a>: 
+        Достаточный - Тот, Кто достаточен для Своих рабов, Тот, Кто ведет счет всем деяниям и воздает по справедливости, Всеведущий о каждой мелочи, Хранитель и Свидетель над всем, и Достаточный для тех, кто уповает на Него.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الرقيب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">61</span>
+    <span class="detail-card-arabic">الرقيب</span>
+        <span class="detail-card-trans">Ар-Ракиб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ар-Ра-КИБ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B1%D9%82%D9%8A%D8%A8.html">الرقيب</a>: 
+        Всевидящий Хранитель - Тот, Кто наблюдает и сохраняет всё сущее, ничто не ускользает от Его знания, слуха и зрения; Тот, Кто знает тайное и явное, и является Свидетелем над всем.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الشهيد">
+  <div class="detail-card-head">
+    <span class="detail-card-num">62</span>
+    <span class="detail-card-arabic">الشهيد</span>
+        <span class="detail-card-trans">Аш-Шахид</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аш-ша-ХИД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%AF.html">الشهيد</a>: 
+        Всевидящий Свидетель - Тот, Кто присутствует и знает всё, от Кого ничто не скрыто; Всеведущий о деяниях рабов и каждом событии среди Его творений; Тот, Кому свидетельствуют о единственности; Тот, Кто свидетельствует истиной; Тот, Кто наблюдает за всеми действиями творений.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المقيت">
+  <div class="detail-card-head">
+    <span class="detail-card-num">63</span>
+    <span class="detail-card-arabic">المقيت</span>
+        <span class="detail-card-trans">Аль-Мукъит</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-му-КЪИТ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%82%D9%8A%D8%AA.html">المقيت</a>: 
+        Всемогущий Хранитель, Создатель пропитания, Тот, Кто гарантирует его доставку всем творениям, Наблюдающий Воздаятель, Питающий, обеспечивающий пропитанием каждое существо.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الفتاح">
+  <div class="detail-card-head">
+    <span class="detail-card-num">64</span>
+    <span class="detail-card-arabic">الفتاح</span>
+        <span class="detail-card-trans">Аль-Фаттах</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Фат-тах</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%81%D8%AA%D8%A7%D8%AD.html">الفتاح</a>: 
+        Открывающий, Судья, Тот, Кто открывает врата блага, удела и победы для Своих рабов, разрешает затруднения и судит по истине.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="العليم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">65</span>
+    <span class="detail-card-arabic">العليم</span>
+        <span class="detail-card-trans">Аль-Алим</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А-ЛИМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D9%85.html">العليم</a>: 
+        Всеведущий - Тот, Чье знание объемлет все сущее, прошлое, настоящее и будущее, явное и скрытое, великое и малое, и ничто не ускользает от Его знания.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحكيم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">66</span>
+    <span class="detail-card-arabic">الحكيم</span>
+        <span class="detail-card-trans">Аль-Хаким</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ха-КИМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%83%D9%8A%D9%85.html">الحكيم</a>: 
+        Всемудрый - Тот, чьи действия совершенны, чье творение безупречно, чья речь похвальна, а замысел мудр; Тот, кто знает последствия всех дел и помещает каждую вещь на свое место с совершенной мудростью.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الجامع">
+  <div class="detail-card-head">
+    <span class="detail-card-num">67</span>
+    <span class="detail-card-arabic">الجامع</span>
+        <span class="detail-card-trans">Аль-Джами'</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Джа́-ми'</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9.html">الجامع</a>: 
+        Собирающий - Тот, Кто обладает властью собрать Свои творения, как пожелает и когда пожелает; Он собирает все творения в День Воскресения и собирает разрозненные части творений при воскрешении. Он - Тот, Кто собирает людей для Дня Суда, и собирает лицемеров и неверующих вместе в Аду. Он обладает всеми добродетелями и совершенными атрибутами, и Ему принадлежат полная сила и совершенная воля.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القادر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">68</span>
+    <span class="detail-card-arabic">القادر</span>
+        <span class="detail-card-trans">Аль-Кадир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-КА-дир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B1.html">القادر</a>: 
+        Всемогущий - Тот, кто способен на всё, кто может сделать всё, что пожелает, без слабости или усталости, ничто не ускользает от Его могущества.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المقتدر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">69</span>
+    <span class="detail-card-arabic">المقتدر</span>
+        <span class="detail-card-trans">Аль-Муктадир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Мук-та-дир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%82%D8%AA%D8%AF%D8%B1.html">المقتدر</a>: 
+        Всемогущий - Обладающий совершенным могуществом и полной силой, Которого никто не может одолеть. Он способен на всё, ничто не невозможно для Него, и ничто не ускользает от Его способности. Он управляет с мудростью и распоряжается всеми вещами Своей властью, Властелин, Которого нельзя победить, Контролёр, Господствующий, Совершенный над всем во вселенной.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="فاطر السموات والأرض">
+  <div class="detail-card-head">
+    <span class="detail-card-num">70</span>
+    <span class="detail-card-arabic">فاطر السموات والأرض</span>
+        <span class="detail-card-trans">Фатир ас-Самавати валь-Ард</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>ФА-тир ас-са-МА-ва-ти валь-АРД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D9%81%D8%A7%D8%B7%D8%B1+%D8%A7%D9%84%D8%B3%D9%85%D9%88%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%B6.html">فاطر السموات والأرض</a>: 
+        Творец небес и земли - Тот, Кто создал их, рассек их изначальное единство и положил начало их существованию без какого-либо предшествующего образца.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="عالم الغيب والشهادة">
+  <div class="detail-card-head">
+    <span class="detail-card-num">71</span>
+    <span class="detail-card-arabic">عالم الغيب والشهادة</span>
+        <span class="detail-card-trans">Алим аль-Гайб ва аш-Шахада</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аа-лим аль-Гайб ва аш-Шаха-да</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%B9%D8%A7%D9%84%D9%85+%D8%A7%D9%84%D8%BA%D9%8A%D8%A8+%D9%88%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A9.html">عالم الغيب والشهادة</a>: 
+        Знающий сокрытое и явное - Тот, Кто знает всё, что скрыто от творений и всё, что присутствует, объемлющий всё тайное и явное, ибо Его знание охватывает сокрытое (неведомое людям) так же, как и осязаемый и известный мир, воспринимаемый чувствами.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="بديع السموات والأرض">
+  <div class="detail-card-head">
+    <span class="detail-card-num">72</span>
+    <span class="detail-card-arabic">بديع السموات والأرض</span>
+        <span class="detail-card-trans">Бади'ус-Самавати валь-Ард</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ба-ДИ-ус са-МА-ва-ти валь-АРД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A8%D8%AF%D9%8A%D8%B9+%D8%A7%D9%84%D8%B3%D9%85%D9%88%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%B6.html">بديع السموات والأرض</a>: 
+        Несравненный Творец небес и земли - Единственный Создатель, который творит из ничего без какого-либо предшествующего образца, чье творчество и красота мастерства проявляются в разнообразии Его творений.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="نور السماوات والأرض">
+  <div class="detail-card-head">
+    <span class="detail-card-num">73</span>
+    <span class="detail-card-arabic">نور السماوات والأرض</span>
+        <span class="detail-card-trans">Нур ас-Самавати валь-Ард</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>НУР ас-са-МА-ва-ти валь-АРД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D9%86%D9%88%D8%B1+%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D9%88%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%B6.html">نور السماوات والأرض</a>: 
+        Свет небес и земли - Тот, Кто освещает небеса и землю, наставляет обитателей небес и земли, наполняет вселенную мудростью и руководством, так что они Его светом направляются к истине и Его руководством спасаются от заблуждения, Тот, чьим светом озарено бытие, украсивший небо солнцем, луной и звездами, а землю - пророками, учеными и верующими.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الواحد">
+  <div class="detail-card-head">
+    <span class="detail-card-num">74</span>
+    <span class="detail-card-arabic">الواحد</span>
+        <span class="detail-card-trans">Аль-Вахид</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ВА-хид</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF.html">الواحد</a>: 
+        Единый - Тот, Кто не имеет второго, нет равного Ему по сущности, нет подобного Ему, нет сотоварища и нет аналога; Он один обладает исключительностью в владычестве, суде, управлении и единственности.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الأحد">
+  <div class="detail-card-head">
+    <span class="detail-card-num">75</span>
+    <span class="detail-card-arabic">الأحد</span>
+        <span class="detail-card-trans">Аль-Ахад</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А-ХАД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF.html">الأحد</a>: 
+        Единый, Уникальный - Тот, Кто уникален в Своём величии, единственности и совершенстве атрибутов и величия, свободен от сотоварища или подобия
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الصمد">
+  <div class="detail-card-head">
+    <span class="detail-card-num">76</span>
+    <span class="detail-card-arabic">الصمد</span>
+        <span class="detail-card-trans">Ас-Самад</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Ас-Са-МАД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B5%D9%85%D8%AF.html">الصمد</a>: 
+        Вечный, Самодостаточный Господь, к Которому все творения обращаются за удовлетворением своих нужд, Совершенный Владыка, свободный от всяких потребностей и недостатков, Тот, Кто пребывает вечно и никогда не исчезает.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القاهر">
+  <div class="detail-card-head">
+    <span class="detail-card-num">77</span>
+    <span class="detail-card-arabic">القاهر</span>
+        <span class="detail-card-trans">Аль-Кахир</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-КАА-хир</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1.html">القاهر</a>: 
+        Подчиняющий - Тот, Кто господствует над Своим творением Своей мощью и властью, Единственный в управлении и творении, под чьей волей и предопределением все находятся в подчинении, Возвышенный над Своими рабами совершенной мощью и властью.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="القهار">
+  <div class="detail-card-head">
+    <span class="detail-card-num">78</span>
+    <span class="detail-card-arabic">القهار</span>
+        <span class="detail-card-trans">Аль-Каххар</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ках-ХАР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%82%D9%87%D8%A7%D8%B1.html">القهار</a>: 
+        Всепобеждающий - Тот, Кто господствует над всем Своим творением, Кто покоряет их смертью и уничтожением, Непобедимый, Которому невозможно противостоять, Обладатель абсолютной власти и полного контроля над всеми делами, Тот, Кому принадлежит верховное владычество над всем сущим. Всевышний сказал: 'В тот день, когда они появятся, ничто о них не скроется от Аллаха. Кому принадлежит власть сегодня? Аллаху, Единому, Всепобеждающему' (Коран 40:16).
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="العالم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">79</span>
+    <span class="detail-card-arabic">العالم</span>
+        <span class="detail-card-trans">Аль-Алим</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А-ЛИМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85.html">العالم</a>: 
+        Всеведущий - Тот, Чье знание объемлет все, скрытое и явное, прошлое, настоящее и будущее; ничто не ускользает от Его знания.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحكم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">80</span>
+    <span class="detail-card-arabic">الحكم</span>
+        <span class="detail-card-trans">Аль-Хакам</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ха-КАМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%83%D9%85.html">الحكم</a>: 
+        Судья - Тот, Кто судит по истине и справедливости, Ему одному принадлежит суд, Он судит между Своими творениями по Своей справедливости и мудрости, и различает истину и ложь.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الإله">
+  <div class="detail-card-head">
+    <span class="detail-card-num">81</span>
+    <span class="detail-card-arabic">الإله</span>
+        <span class="detail-card-trans">Аль-Илях</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-И-ЛЯХ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A5%D9%84%D9%87.html">الإله</a>: 
+        Единственный истинный Бог, Которого следует обожествлять; нет божества, кроме Него, и все остальные ложны. Аллах говорит: 'Ваш Бог – Бог Единый; нет божества, кроме Него, Милостивого, Милосердного' (Коран 2:163).
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحفي">
+  <div class="detail-card-head">
+    <span class="detail-card-num">82</span>
+    <span class="detail-card-arabic">الحفي</span>
+        <span class="detail-card-trans">Аль-Хафий</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ха-ФИЙ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%81%D9%8A.html">الحفي</a>: 
+        Всемилостивый и Нежный - Тот, Кто проявляет величайшую доброту и заботу к Своим рабам, удовлетворяет их нужды, оказывает им честь и отвечает на их молитвы.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الودود">
+  <div class="detail-card-head">
+    <span class="detail-card-num">83</span>
+    <span class="detail-card-arabic">الودود</span>
+        <span class="detail-card-trans">Аль-Вадуд</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ва-ДУД</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%88%D8%AF%D9%88%D8%AF.html">الودود</a>: 
+        Любящий - Тот, Кто любит Своих праведных рабов и любим ими, проявляя привязанность через милость и прощение.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحافظ">
+  <div class="detail-card-head">
+    <span class="detail-card-num">84</span>
+    <span class="detail-card-arabic">الحافظ</span>
+        <span class="detail-card-trans">Аль-Хафиз</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ХА-физ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D8%A7%D9%81%D8%B8.html">الحافظ</a>: 
+        Хранитель - Тот, Кто охраняет Своих рабов, заботится о них, сохраняет Своих приближенных, опекает их и отвращает от них зло по Своей милости. Он сохраняет того, кого пожелает, так что зло не достигает его, и Он сохраняет деяния творений, подсчитывает их слова, знает их намерения и то, что скрывают их сердца, и наблюдает за их движениями и покоем.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الحفيظ">
+  <div class="detail-card-head">
+    <span class="detail-card-num">85</span>
+    <span class="detail-card-arabic">الحفيظ</span>
+        <span class="detail-card-trans">Аль-Хафиз</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ха-ФИЗ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%AD%D9%81%D9%8A%D8%B8.html">الحفيظ</a>: 
+        Хранитель - Тот, Кто сохраняет все творения Своим знанием, защищает Своих рабов от зла и держит всё под Своим попечением
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الغالب">
+  <div class="detail-card-head">
+    <span class="detail-card-num">86</span>
+    <span class="detail-card-arabic">الغالب</span>
+        <span class="detail-card-trans">Аль-Галиб</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ГА-либ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%BA%D8%A7%D9%84%D8%A8.html">الغالب</a>: 
+        Побеждающий, Владычествующий, Тот, Кто одерживает верх над всем Своей мощью и волей, Чье решение никто не может отвратить, и Кто достигает Своей цели независимо от желаний людей.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الكافي">
+  <div class="detail-card-head">
+    <span class="detail-card-num">87</span>
+    <span class="detail-card-arabic">الكافي</span>
+        <span class="detail-card-trans">Аль-Кафи</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-КАА-фи</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%83%D8%A7%D9%81%D9%8A.html">الكافي</a>: 
+        Достаточный - Тот, Кто достаточен для Своих верующих рабов, защищая их от вреда и зла, и обеспечивая их всем необходимым в этом мире и в Вечности
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المنّان">
+  <div class="detail-card-head">
+    <span class="detail-card-num">88</span>
+    <span class="detail-card-arabic">المنّان</span>
+        <span class="detail-card-trans">Аль-Маннан</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ман-НАН</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D9%86%D9%91%D8%A7%D9%86.html">المنّان</a>: 
+        Дарующий бесчисленные блага - Щедрый, Тот, Кто дарует Своим творениям бесчисленные милости и блага без просьбы, и никто не имеет перед Ним никаких заслуг.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="المستعان">
+  <div class="detail-card-head">
+    <span class="detail-card-num">89</span>
+    <span class="detail-card-arabic">المستعان</span>
+        <span class="detail-card-trans">Аль-Муста'ан</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-мус-ТА-‘ан</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D8%A7%D9%86.html">المستعان</a>: 
+        Тот, у Кого просят помощи - Он один, к Кому обращаются за помощью и поддержкой, и Он дарует её по Своей милости и щедрости.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الوارث">
+  <div class="detail-card-head">
+    <span class="detail-card-num">90</span>
+    <span class="detail-card-arabic">الوارث</span>
+        <span class="detail-card-trans">Аль-Варис</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ВАА-рис</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%88%D8%A7%D8%B1%D8%AB.html">الوارث</a>: 
+        Наследующий - Тот, Кто остаётся после смерти всех творений и исчезновения созданий, к Кому возвращается всё имущество после гибели владельцев, Живой, Вечный, Кто наследует землю и всё, что на ней.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الكفيل">
+  <div class="detail-card-head">
+    <span class="detail-card-num">91</span>
+    <span class="detail-card-arabic">الكفيل</span>
+        <span class="detail-card-trans">Аль-Кафиль</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-ка-ФИЛЬ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%83%D9%81%D9%8A%D9%84.html">الكفيل</a>: 
+        Поручитель, Гарант, Тот, Кто берет на себя обеспечение и защиту Своих творений, и Свидетель над ними.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الوكيل">
+  <div class="detail-card-head">
+    <span class="detail-card-num">92</span>
+    <span class="detail-card-arabic">الوكيل</span>
+        <span class="detail-card-trans">Аль-Вакиль</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ва-КИЛЬ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%88%D9%83%D9%8A%D9%84.html">الوكيل</a>: 
+        Попечитель, Доверенный, Тот, на Кого полагаются все творения в своих делах и пропитании, Хранитель, Который управляет всеми делами наилучшим образом.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الغفار">
+  <div class="detail-card-head">
+    <span class="detail-card-num">93</span>
+    <span class="detail-card-arabic">الغفار</span>
+        <span class="detail-card-trans">Аль-Гаффар</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>аль-ГАФ-фар</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%BA%D9%81%D8%A7%D8%B1.html">الغفار</a>: 
+        Многопрощающий - Тот, Кто многократно прощает грехи и скрывает недостатки, покрывая безобразное и являя прекрасное, прощая все грехи, большие и малые, раз за разом, для тех, кто кается и отвращается от них, и скрывает их недостатки в этом мире и в Вечности. Аллах сказал: 'Господь небес и земли и того, что между ними, Могущественный, Многопрощающий' (Сура Сад, 38:66).
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الكريم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">94</span>
+    <span class="detail-card-arabic">الكريم</span>
+        <span class="detail-card-trans">Аль-Карим</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-Ка-РИМ</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85.html">الكريم</a>: 
+        Щедрейший - Тот, Кто обладает великой благостью, щедростью и дарует без вознаграждения и причины, не нуждается в средствах, не различает, верующий или неверующий получает, Кто прощает, когда может, исполняет обещания и умножает от Своей щедрости, Кто дарует блага до заслуг и одаривает без ожидания воздаяния.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الشكور">
+  <div class="detail-card-head">
+    <span class="detail-card-num">95</span>
+    <span class="detail-card-arabic">الشكور</span>
+        <span class="detail-card-trans">Аш-Шакур</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аш-ша-КУР</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%B4%D9%83%D9%88%D8%B1.html">الشكور</a>: 
+        Премногоблагодарный - Тот, Кто воздаёт много за малое, ценит малые дела послушания и дарует великую награду, восхваляет Своих верующих рабов и воздаёт добром за добро.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الأعلى">
+  <div class="detail-card-head">
+    <span class="detail-card-num">96</span>
+    <span class="detail-card-arabic">الأعلى</span>
+        <span class="detail-card-trans">Аль-А'ля</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-А'ля</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A3%D8%B9%D9%84%D9%89.html">الأعلى</a>: 
+        Всевышний - Тот, Кто превыше всего, Возвышенный и Благородный, Кто один обладает абсолютным превосходством, и ничто не выше Него. Он превыше всего, и ничто не может превзойти Его власть и суд. Он Всевышний, свободный от любого сотоварища, подобия или всего, что Ему не подобает. Он Высочайший в могуществе, знании, мудрости и величии. Аллах сказал: 'Прославляй имя Господа твоего Всевышнего' (Коран 87:1).
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="الأكرم">
+  <div class="detail-card-head">
+    <span class="detail-card-num">97</span>
+    <span class="detail-card-arabic">الأكرم</span>
+        <span class="detail-card-trans">Аль-Акрам</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Аль-АК-рам</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%A7%D9%84%D8%A3%D9%83%D8%B1%D9%85.html">الأكرم</a>: 
+        Щедрейший - Тот, чья щедрость превосходит всё, Наищедрейший, Кто дарует без меры и прощает с милостью
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="مالك الملك">
+  <div class="detail-card-head">
+    <span class="detail-card-num">98</span>
+    <span class="detail-card-arabic">مالك الملك</span>
+        <span class="detail-card-trans">Малик-уль-Мульк</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>МА-лик-уль-МУЛЬК</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D9%85%D8%A7%D9%84%D9%83+%D8%A7%D9%84%D9%85%D9%84%D9%83.html">مالك الملك</a>: 
+        Владыка всего царства - истинный Господин и абсолютный Владелец всей власти, Который распоряжается Своим царством как пожелает, Обладающий абсолютным контролем над всем, Властелин, Которому принадлежит всё явное и скрытое во вселенной.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+<div class="detail-card" id="ذو الجلال والإكرام">
+  <div class="detail-card-head">
+    <span class="detail-card-num">99</span>
+    <span class="detail-card-arabic">ذو الجلال والإكرام</span>
+        <span class="detail-card-trans">Зуль-Джаляли валь-Икрам</span>
+      </div>
+  <div class="detail-card-body">
+
+            <div class="detail-phonetic">
+      <span class="detail-phonetic-label">🔤 Транслитерация: <b>Зуль-Джа-ля-ли валь-Ик-рам</b></span>
+    </div>
+    
+           <div class="detail-meaning" dir="ltr">
+      <span class="detail-meaning-label">📖 Значение</span>
+            <div class="detail-meaning-text">
+	  <a href="Names-of-Allah-%D8%B0%D9%88+%D8%A7%D9%84%D8%AC%D9%84%D8%A7%D9%84+%D9%88%D8%A7%D9%84%D8%A5%D9%83%D8%B1%D8%A7%D9%85.html">ذو الجلال والإكرام</a>: 
+        Обладатель Величия и Щедрости - Тот, Кто описан абсолютным величием и великолепием, Кто дарует честь и щедрость Своим творениям, достоин почитания и благодарности.
+      </div>
+    </div>
+        <span class="overlay-bg" style="text-align:right;margin-top:10px;">
+      <a href="#" class="back-top">↑</a>
+    </span>
+  </div>
+</div>
+
+
+<h2 style=text-align:center;font-size:20px ><a href="99-Names-of-Allah-with-Meaning.html">أسماء الله الحسنى</a></h2>
+<br>
+<div class="lang-switcher overlay-bg" role=navigation>
+<a href="99-Names-of-Allah-ar.html" class="lang-btn ">العربية</a>
+<a href="99-Names-of-Allah-en.html" class="lang-btn ">English</a>
+<a href="99-Names-of-Allah-tr.html" class="lang-btn ">Türkçe</a>
+<a href="99-Names-of-Allah-ru.html" class="lang-btn active">Русский</a>
+<a href="99-Names-of-Allah-id.html" class="lang-btn ">Bahasa Indonesia</a>
+<a href="99-Names-of-Allah-fa.html" class="lang-btn ">فارسی</a>
+<a href="99-Names-of-Allah-fr.html" class="lang-btn ">Français</a>
+<a href="99-Names-of-Allah-ur.html" class="lang-btn ">اردو</a>
+<a href="99-Names-of-Allah-bn.html" class="lang-btn ">বাংলা</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<br />
+<center>
+Wednesday, December  2, 2026 <br />
+<p class="p5">Пожалуйста, помолитесь за нас хорошей молитвой.</p>
+</center>
+</div>
+</div>
+</div>
+</div>
+<div class="col-lg-4 sidebar-widgets">
+<div class="widget-wrap">
+<div class="single-sidebar-widget user-info-widget">
+<a href=""><img loading="lazy" src="../img/blog/quran.png" alt="Коран на русском"></a>
+<a href="quran-russian.html"><h4> Священный Коран</h4></a>
+<p>
+Коран на русском
+</p>
+</div>
+<div class="single-sidebar-widget popular-post-widget">
+<h4 class="popular-title">Заслуженный чтец</h4>
+<div class="popular-post-list">
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-44.html"><img loading="lazy" class="img-fluid" src="../img/external/8527cf694f379425e43b9a4fe54b6cfb.jpg" alt="Саад Аль-Гамди"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-44.html"><h6>Саад Аль-Гамди mp3 Коран слушать</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-64.html"><img loading="lazy" class="img-fluid" src="../img/external/5295ae7c08e4ebdc7eda3ddb5c6c0a19.jpg" alt="Абдул Басит Абдул Самад интонация"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-64.html"><h6>Абдул Басит Абдул Самад интонация</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-100.html"><img loading="lazy" class="img-fluid" src="../img/external/abcc9949d0419ef1f0963a54aef06397.jpg" alt="Махер Алмайкулай mp3 Коран слушать"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-100.html"><h6>Махер Алмайкулай mp3 Коран слушать</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-127.html"><img loading="lazy" class="img-fluid" src="../img/external/0a409ef09a55700877c20d7195fe9126.jpg" alt="Мишари Рашид Алафасы mp3"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-127.html"><h6>Мишари Рашид Алафасы mp3</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-22.html"><img loading="lazy" class="img-fluid" src="../img/external/3e27fa5bbbd4d19ee2f4b4975224913e.jpg" alt="Бандар Балила mp3"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-22.html"><h6>Бандар Балила mp3</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-35.html"><img loading="lazy" class="img-fluid" src="../img/external/9b2636f5bbf7ef72abdb817018e96a4d.jpg" alt="Халед Аль Джалиль mp3 Коран слушать"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-35.html"><h6>Халед Аль Джалиль mp3 Коран слушать</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-95.html"><img loading="lazy" class="img-fluid" src="../img/external/2b28aef3f9678b7cd89315d5ffceba2f.jpg" alt="Фарес Аббад mp3 Коран слушать"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-95.html"><h6>Фарес Аббад mp3 Коран слушать</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-136.html"><img loading="lazy" class="img-fluid" src="../img/external/e99e9020d1d7cd27beaaed7010086d4a.jpg" alt="Вадих Аль-Ямани mp3 Коран слушать"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-136.html"><h6>Вадих Аль-Ямани mp3 Коран слушать</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+<div class="d-flex flex-row align-items-center">
+<div class="aaa">
+<a href="sheikh-qari-russian-3.html"><img loading="lazy" class="img-fluid" src="../img/external/b19f03a9f2f09c46afbfd4f03727aee7.jpg" alt="Ахмед Аль-Аджми mp3 Коран слушать"></a>
+</div>
+<div class="details">
+<a href="sheikh-qari-russian-3.html"><h6>Ахмед Аль-Аджми mp3 Коран слушать</h6></a>
+<p>Священный Коран</p>
+</div>
+</div>
+</div>
+</div>
+<div class="single-sidebar-widget post-category-widget">
+<h4 class="category-title">Важные страницы</h4>
+<ul class="cat-list">
+<li>
+<a href="../index.html" class="d-flex justify-content-between">
+<p>القرآن الكريم</p>
+<p>مكتوب</p>
+</a>
+</li>
+<li>
+<a href="English/fahras.html" class="d-flex justify-content-between">
+<p> Holy Quran in English</p>
+<p>114</p>
+</a>
+</li>
+<li>
+<a href="quran-turkish.html" class="d-flex justify-content-between">
+<p>Holy Quran in Turkish </p>
+<p>lang</p>
+</a>
+</li>
+<li>
+<a href="sheikh-127-sora-2-mp3-ru.html" class="d-flex justify-content-between">
+<p>baqara surasi mp3</p>
+<p>скачать</p>
+</a>
+</li>
+<li>
+<a href="sheikh-127-sora-36-mp3-ru.html" class="d-flex justify-content-between">
+<p>yasin surasi mp3</p>
+<p>скачать</p>
+</a>
+</li>
+<li>
+<a href="sheikh-127-sora-18-mp3-ru.html" class="d-flex justify-content-between">
+<p>кахф сураси mp3</p>
+<p>kahf surasi</p>
+</a>
+</li>
+<li>
+<a href="sheikh-127-sora-1-mp3-ru.html" class="d-flex justify-content-between">
+<p>fotiha surasi mp3</p>
+<p>фотиха скачать</p>
+</a>
+</li>
+<li>
+<a href="sheikh-127-sora-67-mp3-ru.html" class="d-flex justify-content-between">
+<p>mulk surasi mp3</p>
+<p>taborak</p>
+</a>
+</li>
+</ul>
+</div>
+<div class="single-sidebar-widget tag-cloud-widget">
+<h4 class="tagcloud-title">Суры для чтения</h4>
+<ul>
+<li><a href="sorah-russian-2.html">Аль-Бакара</a></li>
+<li><a href="sorah-russian-3.html">Аль ИмрАн</a></li>
+<li><a href="sorah-russian-4.html">Аль ИмрАн</a></li>
+<li><a href="sorah-russian-5.html">Аль ИмрАн</a></li>
+<li><a href="sorah-russian-12.html">Аль ИмрАн</a></li>
+<li><a href="sorah-russian-14.html">Ибрахим</a></li>
+<li><a href="sorah-russian-15.html">Аль-Хиджр</a></li>
+<li><a href="sorah-russian-18.html">Аль-Кахф</a></li>
+<li><a href="sorah-russian-19.html">Марьям</a></li>
+<li><a href="sorah-russian-22.html">Аль-Хаджж</a></li>
+<li><a href="sorah-russian-28.html">Аль-Касас</a></li>
+<li><a href="sorah-russian-29.html">Аль-Анкабут</a></li>
+<li><a href="sorah-russian-32.html">Ас-Саджда</a></li>
+<li><a href="sorah-russian-36.html">Йа Син</a></li>
+<li><a href="sorah-russian-44.html">Ад-ДухАн</a></li>
+<li><a href="sorah-russian-48.html">Аль-Фатх</a></li>
+<li><a href="sorah-russian-49.html">Аль-Худжурат</a></li>
+<li><a href="sorah-russian-50.html">Каф</a></li>
+<li><a href="sorah-russian-53.html">Ан-Наджм</a></li>
+<li><a href="sorah-russian-55.html">Ар-РахмАн</a></li>
+<li><a href="sorah-russian-56.html"> Аль-Вакиа</a></li>
+<li><a href="sorah-russian-59.html"> Аль-Вакиа</a></li>
+<li><a href="sorah-russian-67.html"> Аль-Вакиа</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="cta-one-area relative section-gap">
+<div class="container">
+<div class="overlay overlay-bg"></div>
+<div class="row justify-content-center">
+<div class="wrap">
+<div style="color:#fff!important;font-size:36px;font-weight:bold;position:relative">Спасибо за поддержку </div>
+<p>
+Сайт суры Коран был создан как скромный жест для служения Священному Корану, Сунне, интересам студентов-естественников и облегчению изучения наук по учебной программе Корана и Сунны. Мы рады, что вы поддерживаете нас и ценим вашу заботу о нашем продолжении, и просим Бога принять нас и сделать нашу работу чистой.<BR></div>
+</div>
+</div>
+</section>
+<footer class="footer-area section-gap" style="direction:ltr">
+<div class="container">
+<div class="row">
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<h4>Важные страницы</h4>
+<ul>
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="about.html">About us</a></li>
+<li><a href="contact.html">позвони нам</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<h4>Разделы сайта</h4>
+<ul>
+<li><a href="quran-search/index.html">Искать в Коране</a></li>
+<li><a href="fahras.html">Указатель Корана</a></li>
+<li><a href="quran-mp3-russian.html">коран слушать</a></li>
+<li><a href="russian-aya-1-sora-2.html">алиф лям мим</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<h4>Индексы Коран</h4>
+<ul>
+<li><a href="qura.html">Чтецы Корана</a></li>
+<li><a href="quran-search/quran.html">Стихи Корана</a></li>
+<li><a href="quran-chapters-ru.html">Джузы Корана</a></li>
+<li><a href="pages.html">Страницы Корана</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-2 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<h4>Важные ссылки</h4>
+<ul>
+<li><a href="English/quran-pdf.html">Quran pdf</a></li>
+<li><a href="quran-videos-ru.html">Коран Видео</a></li>
+<li><a href="Hadiths.html">Пророческий хадис</a></li>
+<li><a href="listen-quran-live.html">Listen live</a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-4 col-md-6 col-sm-6">
+<div class="single-footer-widget">
+<h4>О нас</h4>
+<p>Сайт суры Коран – это исламский сайт, посвященный изучению Корана и Сунны. Священный Коран написан на османском рисунке в нескольких повествованиях, помимо множества толкований и переводов смыслов, с возможностью прослушивания и скачивания Священного Корана голосом самых известных читателей исламского мира.</p></div>
+</div>
+</div>
+<div class="footer-bottom row align-items-center justify-content-between">
+<p class="footer-text m-0 col-lg-6 col-md-12">
+Авторские права защищены для каждого мусульманина &copy;2016 - <span class="sq-year">2026</span> <a href="" target="_blank">القرآن الكريم</a></p>
+</div>
+</div>
+</footer>
+<link rel="stylesheet" href="../css/linearicons.css">
+<link rel="stylesheet" href="../css/font-awesome.min.css">
+<link rel="stylesheet" href="../page/fonts.css" type="text/css" charset="utf-8" />
+
+<script src="../js/vendor/jquery-3.7.1.min.js"></script>
+<script src="../js/superfish.min.js"></script>
+
+
+<script src="../js/main.js"></script><script src="../service-worker.js"></script>
+<link rel="stylesheet" href="templates/lite1/css/c-css.html" type="text/css" media="screen" />
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$("#reciter_ayates").change(function(){src="../$(this).val();var" a=$("#player");$("#mp3ppl").attr("src",src);a[0].pause();a[0].load();a[0].play()})});/*]]>*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){if(!$.fn.mediaelementplayer)return;$("audio").mediaelementplayer({features:["playpause","progress","current","duration","volume"],audioVolume:"horizontal",audioWidth:400,audioHeight:45});$("#reciter_ayates").on("change",function(a){player.pause();player.setSrc($(this).val());player.play();src="$(this).val()})});/*]].html">*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$(".sura_sel").change(function(){var b=$(this).val();var a="id="+b;$.ajax({type:"POST",url:"ajax_aya.php",data:a,cache:false,success:function(c){$(".aya_sel").html(c)}})})});/*]]>*/</script>
+<script type="text/javascript" charset="utf-8">/*<![CDATA[*/$(document).ready(function(){$("legend").click(function(){$(this).children("b").toggleClass("collapsed");$(this).nextAll("div.content").slideToggle(500)});$("fieldset.topleft1 legend").children("b").addClass("collapsed");$("fieldset.topleft1 legend").nextAll("div.content").hide();$("fieldset.topleft2 legend").children("b").addClass("collapsed");$("fieldset.topleft2 legend").nextAll("div.content").hide()});/*]]>*/</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63c556b0f44bc2d',t:'MTc5NjIzNTUwMQ=='};var l=window.parent.location,o;try{o=new url("../l.origin").origin}catch(e){try{o=new url("../new URL(l.href").origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63c556b0f44bc2d',a=document.createElement('script');a.src="o.html" url("../u,o").href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
